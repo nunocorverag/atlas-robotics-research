@@ -1,0 +1,1220 @@
+[
+  {
+    "name": "Mobileye",
+    "segment": "conduccion autonoma",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "sostenida",
+    "who_pays": "El integrador, que le vende a la armadora",
+    "capital_musd": null,
+    "years_to_first_paying_customer": 8,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Sí, cobra por unidad embarcada y crece con la producción de autos.",
+      "q3_sustituto": "El cliente grande puede dejar de comprar y fabricar su propio chip.",
+      "verdict": null
+    },
+    "notes": "Capital después de unidades embarcadas.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "ocho desde la fundación de la empresa"
+    },
+    "numeric_sources": {
+      "years_to_first_paying_customer": {
+        "file": "week_02/semana_2.md",
+        "quote": "ocho desde la fundación de la empresa"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Waymo",
+    "segment": "conduccion autonoma",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "sostenida",
+    "who_pays": "El pasajero, por viaje",
+    "capital_musd": null,
+    "years_to_first_paying_customer": 13,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "Trece años del paper al servicio comercial.",
+      "q2_venta_repetida": "Sí, el pasajero paga por viaje.",
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Capital interno de Google antes de la empresa.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "Trece años, del paper de 2006 al servicio comercial"
+    },
+    "numeric_sources": {
+      "years_to_first_paying_customer": {
+        "file": "week_02/semana_2.md",
+        "quote": "Trece años, del paper de 2006 al servicio comercial"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Velodyne",
+    "segment": "sensores y lidar",
+    "founded_year": null,
+    "end_year": 2022,
+    "outcome": "adquirida",
+    "who_pays": "Los desarrolladores de conducción autónoma, que eran pocos",
+    "capital_musd": 150,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": "El cliente principal dejó de comprar, fabricó y compitió.",
+      "verdict": null
+    },
+    "notes": "Fusionada con Ouster en 2022, 0.8204 acciones por acción, deslistada.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "levantando 150 millones de dólares"
+    },
+    "numeric_sources": {
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "levantando 150 millones de dólares"
+      },
+      "end_year": {
+        "file": "week_04/semana_4.md",
+        "quote": "Fusionada con Ouster en 2022"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Tesla",
+    "segment": "conduccion autonoma",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "sostenida",
+    "who_pays": "El comprador del auto y quien compra conducción asistida",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Sí, compra del auto y posible paquete de conducción asistida.",
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Caso de cliente que rompe a proveedores.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "El comprador del auto, y otra vez si compra el paquete"
+    },
+    "numeric_sources": {},
+    "method_source": null
+  },
+  {
+    "name": "Unitree",
+    "segment": "humanoides",
+    "founded_year": 2016,
+    "end_year": null,
+    "outcome": "sostenida",
+    "who_pays": "Primero la universidad, después la industria, después el consumidor",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": 3,
+    "environment": "semiestructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "Casi cero, universidades y centros de investigación compran mientras madura.",
+      "q2_venta_repetida": "Sí, escala de universidad a industria y consumidor.",
+      "q3_sustituto": null,
+      "verdict": "Bajó el precio generación tras generación para comprar volumen."
+    },
+    "notes": "El capital documentado está en yuanes, no se convierte.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "Dos millones de yuanes ... en 2016"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "Dos millones de yuanes de un inversionista individual de Beijing en 2016"
+      }
+    },
+    "method_source": {
+      "file": "week_03/semana_3.md",
+      "quote": "la tercera forma, el precio bajado a propósito para comprar volumen"
+    }
+  },
+  {
+    "name": "Olix",
+    "segment": "herramientas para robotica",
+    "founded_year": 2024,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "Por ahora, el inversionista",
+    "capital_musd": 312,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Primera entrega prevista para la segunda mitad de 2027.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "Ronda de 312 millones de dólares"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "MAPA.md",
+        "quote": "Fundada en marzo de 2024 como Flux Computing"
+      },
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "Ronda de 312 millones de dólares"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "PickNik",
+    "segment": "herramientas para robotica",
+    "founded_year": 2015,
+    "end_year": null,
+    "outcome": "sostenida",
+    "who_pays": "El gobierno como cliente y contratos federales",
+    "capital_musd": 2,
+    "years_to_first_paying_customer": null,
+    "method_id": 7,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Sí, consultoría y contratos federales.",
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "El monto no dilutivo no se suma al capital accionario.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "Nació en 2015 manteniendo MoveIt"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_04/semana_4.md",
+        "quote": "Nació en 2015 manteniendo MoveIt"
+      },
+      "capital_musd": {
+        "file": "week_04/semana_4.md",
+        "quote": "una ronda presemilla de 2 millones"
+      }
+    },
+    "method_source": {
+      "file": "week_04/semana_4.md",
+      "quote": "### 7. Servicios que financian el producto"
+    }
+  },
+  {
+    "name": "PSYONIC",
+    "segment": "protesis roboticas",
+    "founded_year": 2015,
+    "end_year": null,
+    "outcome": "sostenida",
+    "who_pays": "La aseguradora pública",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "semiestructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Capital reportado como más de diez millones, se deja sin cifra exacta.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "Fundada en 2015"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "Fundada en 2015"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Rerun",
+    "segment": "herramientas para robotica",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "Las empresas de robótica",
+    "capital_musd": 17,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Regala el kit y cobra catálogo y almacenamiento.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "levantó 17 millones en marzo de 2025"
+    },
+    "numeric_sources": {
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "levantó 17 millones"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "General Instinct",
+    "segment": "herramientas para robotica",
+    "founded_year": 2026,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "Las empresas de robótica",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Vende la capa de inferencia.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "se fundó en 2026"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "se fundó en 2026"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Physical Intelligence",
+    "segment": "herramientas para robotica",
+    "founded_year": 2024,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "El inversionista",
+    "capital_musd": 600,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Todavía no tiene producto terminado.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "la fundaron en 2024"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "la fundaron en 2024"
+      },
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "600 millones"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "CuspAI",
+    "segment": "herramientas para robotica",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "El inversionista",
+    "capital_musd": 450,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Ya tiene clientes que pagan, sin plazo numérico documentado.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "450 a 2,600 para la segunda"
+    },
+    "numeric_sources": {
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "450 a 2,600 para la segunda"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Agility Robotics",
+    "segment": "humanoides",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "El cliente, por renta o compra",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "semiestructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "Alrededor del mes 20 por robot rentado.",
+      "q2_venta_repetida": "La renta cobra en 60 mensualidades.",
+      "q3_sustituto": "Comprar el mismo robot deja más 76,000 de efectivo por robot en el primer año.",
+      "verdict": "Rentar deja menos 53,000, comprar deja más 76,000 en el primer año."
+    },
+    "notes": "El caso confirma que suscripción con flujo negativo no demuestra margen.",
+    "source": {
+      "file": "week_06/semana_6.md",
+      "quote": "Cada robot que Agility coloca rentado le cuesta 53,000 dólares"
+    },
+    "numeric_sources": {},
+    "method_source": null
+  },
+  {
+    "name": "RoboCurve",
+    "segment": "herramientas para robotica",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "El cliente que necesita medir inteligencia artificial física",
+    "capital_musd": 10,
+    "years_to_first_paying_customer": null,
+    "method_id": 8,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "El cliente absorbe la espera y se cobra antes de que demuestre nada.",
+      "q2_venta_repetida": null,
+      "q3_sustituto": "Sustituye el video de demostración sin verificar por una calificación reproducible.",
+      "verdict": "Método 8: la incertidumbre de sus clientes es su mercado."
+    },
+    "notes": "La medición se cobra antes de demostrar resultados.",
+    "source": {
+      "file": "MAPA.md",
+      "quote": "10 millones de ronda semilla"
+    },
+    "numeric_sources": {
+      "capital_musd": {
+        "file": "MAPA.md",
+        "quote": "10 millones de ronda semilla"
+      }
+    },
+    "method_source": {
+      "file": "week_06/semana_6.md",
+      "quote": "Es el método 8 en su forma más pura"
+    }
+  },
+  {
+    "name": "Synaptics",
+    "segment": "herramientas para robotica",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "sostenida",
+    "who_pays": "Fabricantes de equipo original",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": 8,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Vende procesadores y conectividad a fabricantes de equipo original.",
+      "q3_sustituto": "También vende conectividad al cliente que eligió cómputo de otro proveedor.",
+      "verdict": "Cobra contra entrega y acordó ser adquirida."
+    },
+    "notes": "Acordó ser adquirida al cierre de su ejercicio 2026.",
+    "source": {
+      "file": "MAPA.md",
+      "quote": "Vendidos a fabricantes de equipo original"
+    },
+    "numeric_sources": {},
+    "method_source": {
+      "file": "week_06/semana_6.md",
+      "quote": "El vendedor de herramientas no solo cobra primero"
+    }
+  },
+  {
+    "name": "Argo AI",
+    "segment": "conduccion autonoma",
+    "founded_year": 2016,
+    "end_year": 2022,
+    "outcome": "cerrada",
+    "who_pays": "Ford y Volkswagen, sus dos clientes e inversionistas",
+    "capital_musd": 3600,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": "Cuando Ford recalculó el plazo, perdió al único cliente que tenía."
+    },
+    "notes": "Los dos socios dejaron de financiarla el mismo mes.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2016-2022 | 3,600 millones"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2016-2022"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2016-2022"
+      },
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "3,600 millones de dólares"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Cruise",
+    "segment": "conduccion autonoma",
+    "founded_year": 2013,
+    "end_year": 2024,
+    "outcome": "cerrada",
+    "who_pays": "General Motors",
+    "capital_musd": 10000,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": "Tuvo pagador paciente y murió igual."
+    },
+    "notes": "GM se lo llevó a asistencia al conductor.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2013-2024 | 10,000 millones"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2013-2024"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2013-2024"
+      },
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "10,000 millones"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Zume",
+    "segment": "logistica y almacen",
+    "founded_year": 2015,
+    "end_year": 2023,
+    "outcome": "cerrada",
+    "who_pays": "Inversionistas, incluido SoftBank",
+    "capital_musd": 445,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "semiestructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": "El capital paciente no resolvió el ajuste producto y mercado."
+    },
+    "notes": "Cierre documentado.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2015-2023 | 445 millones"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2015-2023"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2015-2023"
+      },
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "445 millones"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Anki",
+    "segment": "robotica de consumo",
+    "founded_year": 2010,
+    "end_year": 2019,
+    "outcome": "cerrada",
+    "who_pays": "El consumidor",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "semiestructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Vendía un juguete una vez.",
+      "q3_sustituto": null,
+      "verdict": "Tenía ajuste producto y mercado, no economía para entregarlo a escala."
+    },
+    "notes": "Capital reportado como más de 200 millones, se deja sin cifra exacta.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2010-2019 | Más de 200 millones"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2010-2019"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2010-2019"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Rethink Robotics",
+    "segment": "brazos colaborativos",
+    "founded_year": 2008,
+    "end_year": 2018,
+    "outcome": "cerrada",
+    "who_pays": "Compradores de brazos colaborativos",
+    "capital_musd": 149.5,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "Nunca cruzó a unidad rentable.",
+      "q2_venta_repetida": null,
+      "q3_sustituto": "Brazo industrial que hacía el trabajo mejor.",
+      "verdict": "Tuvo capital paciente, producto y mercado, pero el pedido de China no se concretó."
+    },
+    "notes": "Monto aparece como más de 150 millones, se deja sin cifra exacta.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2008-2018 | Más de 150 millones"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2008-2018"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2008-2018"
+      },
+      "capital_musd": {
+        "file": "week_04/semana_4.md",
+        "quote": "Rethink Robotics levantó 149.5 millones de dólares"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Jibo",
+    "segment": "robotica de consumo",
+    "founded_year": 2012,
+    "end_year": 2018,
+    "outcome": "cerrada",
+    "who_pays": "El consumidor",
+    "capital_musd": 73,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Venta de activos, los servidores se apagaron en 2019.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2012-2018 | 73 millones"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2012-2018"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2012-2018"
+      },
+      "capital_musd": {
+        "file": "week_02/semana_2.md",
+        "quote": "73 millones"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Quanergy",
+    "segment": "sensores y lidar",
+    "founded_year": 2012,
+    "end_year": 2022,
+    "outcome": "cerrada",
+    "who_pays": "Mercado público antes del cierre",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": "El IPO antes de cerrar la unidad es el falso método."
+    },
+    "notes": "La cifra documentada es valuación de SPAC, no capital levantado.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2012-2022 | Capítulo 11 diez meses después"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2012-2022"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2012-2022"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Embark Trucks",
+    "segment": "conduccion autonoma",
+    "founded_year": 2016,
+    "end_year": 2023,
+    "outcome": "cerrada",
+    "who_pays": "Mercado público antes de la venta",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": "El IPO antes de cerrar la unidad es el falso método."
+    },
+    "notes": "La cifra documentada es valuación de salida a bolsa, no capital.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2016-2023 | Salida a bolsa"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2016-2023"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2016-2023"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Starsky Robotics",
+    "segment": "conduccion autonoma",
+    "founded_year": 2016,
+    "end_year": 2020,
+    "outcome": "cerrada",
+    "who_pays": "Inversionistas de una Serie B que se cayó",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "La ronda no cerró, por eso no se registra como capital.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2016-2020 | Serie B de 20 millones que se cayó"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2016-2020"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2016-2020"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "K-Scale Labs",
+    "segment": "humanoides",
+    "founded_year": 2024,
+    "end_year": 2025,
+    "outcome": "cerrada",
+    "who_pays": "Compradores de humanoides abiertos y baratos",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "environment": "semiestructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "Prototipos a más de 100 mil y precio de venta de 8 mil.",
+      "q2_venta_repetida": null,
+      "q3_sustituto": "Unitree, cuerpo a 4,900 dólares.",
+      "verdict": "Margen negativo documentado por un factor de doce."
+    },
+    "notes": "La cifra de 2.9 millones es ingreso, no capital.",
+    "source": {
+      "file": "week_02/semana_2.md",
+      "quote": "2024-2025 | Cierre con 400 mil dólares en caja"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2024-2025"
+      },
+      "end_year": {
+        "file": "week_02/semana_2.md",
+        "quote": "2024-2025"
+      }
+    },
+    "method_source": null
+  },
+  {
+    "name": "Universal Robots",
+    "segment": "brazos colaborativos",
+    "founded_year": 2005,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "Compradores de brazos colaborativos",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "method_source": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "La unidad cruzó a resultado bruto positivo en 2010 y la empresa tuvo su primer ejercicio completo con utilidad en 2011.",
+      "q2_venta_repetida": null,
+      "q3_sustituto": "Un brazo chino más barato que hace lo suficiente.",
+      "verdict": "Trece ejercicios con utilidad no la protegieron de una unidad más barata."
+    },
+    "notes": "Capital consumido: alrededor de USD 2M durante 2 años. Resultados en DKK: pérdida de 4,236,246 en 2010, 217.8M antes de impuestos en 2024 y 624.3M en 2025.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "Las cuentas de Universal Robots son públicas ... desde 2009 hasta 2025"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_04/semana_4.md",
+        "quote": "desde su fundación en octubre de 2005"
+      }
+    }
+  },
+  {
+    "name": "Robust AI",
+    "segment": "logistica y almacen",
+    "founded_year": 2019,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "Operadores de almacén y logística",
+    "capital_musd": 43,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "method_source": null,
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Más de 100 unidades desplegadas con clientes de logística.",
+      "q3_sustituto": "Carter no tiene capacidad de manipulación, donde estaba la complejidad y el costo de Rethink.",
+      "verdict": "Mismo fundador y mercado que Rethink, con 43M frente a 149.5M, pero sin cuentas públicas de rentabilidad."
+    },
+    "notes": "La empresa privada no publica cuentas, por lo que no hay dato de rentabilidad.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "Cuando cerró Rethink, Rodney Brooks fundó Robust AI en 2019"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_04/semana_4.md",
+        "quote": "fundó Robust AI en 2019"
+      },
+      "capital_musd": {
+        "file": "week_04/semana_4.md",
+        "quote": "lleva 43 millones de dólares levantados"
+      }
+    }
+  },
+  {
+    "name": "Manifold",
+    "segment": "logistica y almacen",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "El almacén, por pieza recogida",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": 4,
+    "method_source": {
+      "file": "week_03/semana_3.md",
+      "quote": "Estas cuatro no lo buscan: se quedan ellas con la espera, la financian, y cobran por resultado entregado"
+    },
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "Si la instalación tarda seis meses en afinarse, esos seis meses los paga Manifold.",
+      "q2_venta_repetida": "Cobra por pieza recogida.",
+      "q3_sustituto": "La persona que recoge la pieza.",
+      "verdict": "El cliente no espera nada porque no adelanta nada."
+    },
+    "notes": "No hay capital o año de fundación documentado.",
+    "source": {
+      "file": "week_03/semana_3.md",
+      "quote": "El cliente no paga nada por adelantado: paga por pieza recogida"
+    },
+    "numeric_sources": {}
+  },
+  {
+    "name": "Motion",
+    "segment": "humanoides",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "La planta, mediante una mensualidad",
+    "capital_musd": 2,
+    "years_to_first_paying_customer": null,
+    "method_id": 4,
+    "method_source": {
+      "file": "week_03/semana_3.md",
+      "quote": "Estas cuatro no lo buscan: se quedan ellas con la espera, la financian, y cobran por resultado entregado"
+    },
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Mensualidad que incluye financiamiento, seguro, mantenimiento y administración.",
+      "q3_sustituto": null,
+      "verdict": "No fabrica robots y toma para sí el balance."
+    },
+    "notes": "Cinco pilotos activos.",
+    "source": {
+      "file": "week_03/semana_3.md",
+      "quote": "dos millones de dólares presemilla"
+    },
+    "numeric_sources": {
+      "capital_musd": {
+        "file": "week_03/semana_3.md",
+        "quote": "dos millones de dólares presemilla"
+      }
+    }
+  },
+  {
+    "name": "Oddness",
+    "segment": "logistica y almacen",
+    "founded_year": 2021,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "Clientes bajo contrato, incluidos Coca-Cola Andina y Cencosud",
+    "capital_musd": 0.7,
+    "years_to_first_paying_customer": null,
+    "method_id": 4,
+    "method_source": {
+      "file": "week_03/semana_3.md",
+      "quote": "Estas cuatro no lo buscan: se quedan ellas con la espera, la financian, y cobran por resultado entregado"
+    },
+    "environment": "estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": "Compra de equipo y suscripción mensual, o robot como servicio.",
+      "q3_sustituto": null,
+      "verdict": "La segunda opción sigue la misma lógica que Motion y Manifold."
+    },
+    "notes": "Presemilla de USD 700,000.",
+    "source": {
+      "file": "week_03/semana_3.md",
+      "quote": "Chilena, fundada en 2021"
+    },
+    "numeric_sources": {
+      "founded_year": {
+        "file": "week_03/semana_3.md",
+        "quote": "fundada en 2021"
+      },
+      "capital_musd": {
+        "file": "week_03/semana_3.md",
+        "quote": "Presemilla de 700 mil dólares"
+      }
+    }
+  },
+  {
+    "name": "Aktoria",
+    "segment": "herramientas para robotica",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "Empresas de robótica que necesitan teleoperación",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": 8,
+    "method_source": {
+      "file": "week_04/semana_4.md",
+      "quote": "Aktoria es el caso de la semana anterior: le vende operadores humanos"
+    },
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": "Un equipo interno de teleoperación.",
+      "verdict": "La teleoperación es el precio de la espera."
+    },
+    "notes": "Las cifras de latencia y costo son declaraciones no verificadas por fuera.",
+    "source": {
+      "file": "week_03/semana_3.md",
+      "quote": "La teleoperación es literalmente el precio de la espera"
+    },
+    "numeric_sources": {}
+  },
+  {
+    "name": "Mentee Robotics",
+    "segment": "humanoides",
+    "founded_year": null,
+    "end_year": 2026,
+    "outcome": "adquirida",
+    "who_pays": "Mobileye, como comprador",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": 2,
+    "method_source": {
+      "file": "week_03/semana_3.md",
+      "quote": "Es la segunda de las tres formas del mapa, la del dueño con bolsillo propio"
+    },
+    "environment": "semiestructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "Dos años declarados entre la prueba y la producción en serie apuntada a 2028.",
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": "Fue adquirida por un dueño que puede esperar hasta 2028."
+    },
+    "notes": "Precio de adquisición de USD 900M, no registrado como capital levantado.",
+    "source": {
+      "file": "week_03/semana_3.md",
+      "quote": "la compra de Mentee Robotics por 900 millones de dólares"
+    },
+    "numeric_sources": {
+      "end_year": {
+        "file": "week_03/semana_3.md",
+        "quote": "Mobileye anunció el 6 de enero de 2026 la compra"
+      }
+    }
+  },
+  {
+    "name": "Luminar",
+    "segment": "sensores y lidar",
+    "founded_year": null,
+    "end_year": 2025,
+    "outcome": "cerrada",
+    "who_pays": "Volvo, cliente concentrado",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "method_source": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": "El margen por unidad nunca cerró.",
+      "q2_venta_repetida": "La venta no se repartía entre compradores.",
+      "q3_sustituto": null,
+      "verdict": "Cuando el único cliente se fue, no quedó ningún trimestre más."
+    },
+    "notes": "Tenía unos USD 25M en caja al entrar a capítulo 11, no es capital levantado.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "La cohorte de bolsa, medida"
+    },
+    "numeric_sources": {
+      "end_year": {
+        "file": "week_04/semana_4.md",
+        "quote": "Capítulo 11 el 15 de diciembre de 2025"
+      }
+    }
+  },
+  {
+    "name": "Cepton",
+    "segment": "sensores y lidar",
+    "founded_year": null,
+    "end_year": 2025,
+    "outcome": "adquirida",
+    "who_pays": "sin dato",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "method_source": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Comprada por Koito y deslistada.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "La cohorte de bolsa, medida"
+    },
+    "numeric_sources": {
+      "end_year": {
+        "file": "week_04/semana_4.md",
+        "quote": "cerrada el 7 de enero de 2025"
+      }
+    }
+  },
+  {
+    "name": "Innoviz",
+    "segment": "sensores y lidar",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "sin dato",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "method_source": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Viva, con aviso de Nasdaq por cotizar bajo USD 1. Los ingresos publicados no son capital.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "La cohorte de bolsa, medida"
+    },
+    "numeric_sources": {}
+  },
+  {
+    "name": "AEye",
+    "segment": "sensores y lidar",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "sin dato",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "method_source": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Viva apenas. La capitalización de mercado no se registra como capital levantado.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "La cohorte de bolsa, medida"
+    },
+    "numeric_sources": {}
+  },
+  {
+    "name": "Aeva",
+    "segment": "sensores y lidar",
+    "founded_year": null,
+    "end_year": null,
+    "outcome": "abierta",
+    "who_pays": "sin dato",
+    "capital_musd": null,
+    "years_to_first_paying_customer": null,
+    "method_id": null,
+    "method_source": null,
+    "environment": "no estructurado",
+    "environment_classification": "propia",
+    "grid": {
+      "q1_plazo": null,
+      "q2_venta_repetida": null,
+      "q3_sustituto": null,
+      "verdict": null
+    },
+    "notes": "Viva y recuperándose. La cartera de pedidos no se registra como capital levantado.",
+    "source": {
+      "file": "week_04/semana_4.md",
+      "quote": "La cohorte de bolsa, medida"
+    },
+    "numeric_sources": {}
+  }
+]

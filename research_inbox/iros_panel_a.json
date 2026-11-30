@@ -1,0 +1,435 @@
+{
+  "batch": "iros_panel_a",
+  "researched_at": "2026-10-01",
+  "segment_label": "Panel IROS 2026: Start-ups and Entrepreneurship",
+  "summary": "El programa oficial de IROS 2026 (2026.ieee-iros.org/program/plenary_panels) confirma que el panel del lunes 28 de septiembre, 1:30 a 2:30 pm en el Hall C, tuvo tres moderadores (Lisa Chai, Henrik I. Christensen y Robert Ambrose) y seis panelistas, entre ellos Vijay Kumar. Christensen y Chai estan unidos por el mismo vehiculo financiero, ROBO Global: el fundo en 2016 como asesor y co-fundador, ella trabajo ahi desde 2018 hasta que la empresa fue comprada por un grupo canadiense y entonces fundo Interwoven Ventures. Los tres construyen su influencia por canales distintos. Christensen la construye desde la academia financiada por el estado y comites: es el editor principal de las ediciones del US National Robotics Roadmap (la mas reciente, la cuarta) que sirvio de base para la National Robotics Initiative, y cofundo Robust.AI en 2019, una startup que en seis años solo ha reportado 22.5 millones de dolares de capital total (Serie A, 2020) sin evidencia publica de ventas en volumen de su robot Carter: el plazo sigue siendo pagado por capital de riesgo, no por clientes que repitan la compra. Kumar construye la suya desde el laboratorio que transfiere spinoffs: fundo el Exyn Technologies (drones autonomos para entornos sin GPS) que levanto 35 millones de dolares en 2022 a una valuacion cercana a 107 millones liderada por el gigante indio Reliance, y dos de sus alumnos del GRASP Lab fundaron KMel Robotics, absorbida por Qualcomm en 2015 tras un contrato DARPA, nunca como negocio independiente rentable. Chai, como inversionista, documenta el patron inverso: un fondo pequeño (17 inversiones reportadas a mayo de 2026) que apuesta por startups de robotica industrial en etapas tempranas, es decir, es parte de quienes pagan el plazo de otros, no quien lo cobra.",
+  "companies": [
+    {
+      "name": "Robust.AI",
+      "aliases": [
+        "Robust AI",
+        "Robust.ai Inc."
+      ],
+      "segment": "logistica y almacen",
+      "country": "Estados Unidos",
+      "founded_year": 2019,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Fondos de capital de riesgo (JAZZ Venture Partners, Playground Global, Liquid2, Fontinalis, Jaan Tallin, Mark Leslie) que financian el desarrollo; no hay evidencia pública de clientes de almacén pagando en volumen por el robot Carter",
+      "business_model": "Venta de un robot movil colaborativo (Carter) para manejo de materiales en almacenes junto con un \"motor cognitivo\" de software para coordinar robots con personas",
+      "products": [
+        {
+          "name": "Carter (robot movil colaborativo)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Al menos 6 años desde su fundacion en 2019 sin reporte publico de rentabilidad; la Serie A de 2020 llevo el capital total levantado a solo 22.5 millones de dolares, una cifra pequeña frente a otros robots moviles de almacen, lo que indica que el plazo todavia lo paga el capital de riesgo.",
+        "q2_venta_repetida": "No hay cifra pública de unidades de Carter vendidas ni de clientes que repitan la compra; el modelo sigue dependiendo de rondas de inversión documentadas, no de ingresos por ventas.",
+        "q3_sustituto": "Compite contra personal humano de picking y montacargas manuales en almacenes, y contra otros robots móviles autónomos (AMR) de la competencia; no se encontró un precio público de Carter para comparar.",
+        "verdict": "No pasa la rejilla con evidencia publica: seis años despues de fundada solo se documentan 22.5 millones de dolares de capital de riesgo, sin ventas ni ingresos propios reportados."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "ra_f1",
+          "field": "capital_raised_musd",
+          "value": 22.5,
+          "unit": "MUSD",
+          "as_of": "2020-10",
+          "layer": "empresa",
+          "claim": "La Serie A de octubre de 2020 llevó el capital total levantado por Robust.AI a 22.5 millones de dólares",
+          "url": "https://www.businesswire.com/news/%68ome/20201028005816/en/Robust.AI-Raises-%2422.5-Million-to-Build-the-Worlds-First-Industrial-Grade-Cognitive-Engine-for-Robotics",
+          "quote": "the close of a $15 million Series A investment round, taking the company's total funding to-date to $22.5 million",
+          "publisher": "Robust.AI (comunicado via Business Wire)",
+          "published": "2020-10-28"
+        },
+        {
+          "id": "ra_f2",
+          "field": "founded_year",
+          "value": 2019,
+          "unit": "anio",
+          "as_of": "2019",
+          "layer": "empresa",
+          "claim": "Robust.AI fue fundada en 2019 por Gary Marcus, Rodney Brooks, Mohamed Amer, Anthony Jules y Henrik Christensen",
+          "url": "https://www.businesswire.com/news/%68ome/20201028005816/en/Robust.AI-Raises-%2422.5-Million-to-Build-the-Worlds-First-Industrial-Grade-Cognitive-Engine-for-Robotics",
+          "quote": "Founded in 2019 by leading scientists and technologists Gary Marcus, Rodney Brooks, Mohamed Amer, Anthony Jules and Henrik Christiansen",
+          "publisher": "Robust.AI (comunicado via Business Wire)",
+          "published": "2020-10-28"
+        }
+      ],
+      "relations": [
+        {
+          "type": "cofundada_por",
+          "target": "Henrik I. Christensen",
+          "fact_id": "ra_f2"
+        }
+      ],
+      "notes": "El comunicado de Business Wire escribe mal el apellido de Christensen (\"Christiansen\"); la cita se dejo verbatim por regla del esquema, pero se trata de la misma persona, confirmado por multiples fuentes que lo listan como cofundador y por su propio sitio personal."
+    },
+    {
+      "name": "Exyn Technologies",
+      "aliases": [
+        "Exyn"
+      ],
+      "segment": "inspeccion y campo",
+      "country": "Estados Unidos",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Inversionistas estratégicos y de capital de riesgo, sobre todo Reliance Industries (India), que lideró la Serie B; clientes finales potenciales en minería, logística, construcción y defensa (incluyendo el Comando de Operaciones Especiales de EU) que compran autonomía para entornos sin GPS",
+      "business_model": "Venta de sistemas de autonomia (hardware y software) para drones y robots que operan en entornos cerrados o subterraneos sin señal GPS",
+      "products": [
+        {
+          "name": "Sistema de autonomia Exyn (plataforma multi-robot)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Más de una década de desarrollo desde su origen como spinoff del GRASP Lab de la Universidad de Pensilvania hasta la Serie B de 35 millones de dólares en diciembre de 2022, que valoró la empresa en unos 107 millones; no hay reporte público de rentabilidad, así que el plazo lo sigue pagando el capital de riesgo e inversionistas estratégicos.",
+        "q2_venta_repetida": "No se encontraron cifras públicas de unidades vendidas o ingresos recurrentes; Reliance aparece como inversionista estratégico, lo que podría abrir una relación comercial repetida en minería y energía, pero no hay una cifra de ventas documentada.",
+        "q3_sustituto": "Compite contra la inspección manual y contra drones o robots que dependen de GPS, inviables bajo tierra, en minería subterránea o en interiores de construcción; no se encontró un precio público del sistema para comparar directamente.",
+        "verdict": "No pasa la rejilla con evidencia pública todavía: solo se documentan rondas de capital con valuaciones crecientes, sin cifras de ingresos ni unidades vendidas."
+      },
+      "method_ids": [
+        1,
+        2
+      ],
+      "facts": [
+        {
+          "id": "ex_f1",
+          "field": "capital_raised_musd",
+          "value": 35,
+          "unit": "MUSD",
+          "as_of": "2022-12",
+          "layer": "prensa",
+          "claim": "Exyn Technologies cerró una Serie B de 35 millones de dólares liderada por Reliance Industries en diciembre de 2022",
+          "url": "https://dronelife.com/2022/12/26/ai-based-autonomy-exyn-technologies-closes-35-million-in-series-b-funding/",
+          "quote": "Today, Exyn Technologies announced that it has closed $35 million in its Series B round. The round was led by Reliance Industries",
+          "publisher": "DroneLife",
+          "published": "2022-12-26"
+        },
+        {
+          "id": "ex_f2",
+          "field": "last_valuation_musd",
+          "value": 107,
+          "unit": "MUSD",
+          "as_of": "2022-12",
+          "layer": "prensa",
+          "claim": "La Serie B valoro a Exyn en cerca de 107 millones de dólares, según un reporte de TechCrunch",
+          "url": "https://www.reporterbyte.com/technology/6030/philadelphia-based-exyn-which-develops-ai-powered-navigation-technology-for-drones-and-robots-has-raised-a-35-million-series-b-from-reliance-and-others-at-a-valuation-of-nearly-107-million-manish/",
+          "quote": "Exyn, a Philadelphia-based company developing AI-powered navigation technology in drones, has raised $35 million Series B from Reliance, and other investors for a valuation of nearly $107million.",
+          "publisher": "Reporter Byte, citando a Manish Singh / TechCrunch",
+          "published": "2022-12-24"
+        }
+      ],
+      "relations": [
+        {
+          "type": "fundada_por",
+          "target": "Vijay Kumar",
+          "fact_id": null
+        }
+      ],
+      "notes": "Varias fuentes secundarias (Tracxn, Dealroom) afirman que Exyn levanto 57 millones de dolares en total y que recibio 5 millones adicionales de Serie B en julio de 2024, y que es un spinoff del GRASP Lab de la Universidad de Pensilvania, pero no se pudo acceder a una pagina primaria con cita textual para esas cifras ni para el año exacto de fundacion dentro del tiempo disponible; se dejan en gaps."
+    },
+    {
+      "name": "KMel Robotics",
+      "aliases": [],
+      "segment": "componentes",
+      "country": "Estados Unidos",
+      "founded_year": 2011,
+      "status": "adquirida",
+      "outcome": "adquirida",
+      "who_pays": "El programa Fast Lightweight Autonomy (FLA) de DARPA, agencia del gobierno de EU, mientras era independiente; luego Qualcomm Technologies, que la compró para fundar su centro Qualcomm Research Philadelphia",
+      "business_model": "Desarrollo de micro-cuadricopteros autonomos y tecnologia de vuelo de alto desempeño, originada como transferencia directa del GRASP Lab de la Universidad de Pensilvania, sin negocio comercial propio documentado antes de la compra",
+      "products": [],
+      "grid": {
+        "q1_plazo": "Unos 3 a 4 años desde su fundacion en 2011 hasta la adquisicion por Qualcomm en febrero de 2015; en ese lapso su principal ingreso documentado fue un contrato del programa Fast Lightweight Autonomy de DARPA, no ventas comerciales.",
+        "q2_venta_repetida": "No. No se encontró evidencia de ventas repetidas a clientes comerciales; el único ingreso documentado antes de la compra fue investigación por contrato gubernamental.",
+        "q3_sustituto": "Otros laboratorios universitarios y contratistas de defensa que desarrollaban autonomía de vuelo en la misma época; no hay precio público de referencia porque KMel nunca vendió un producto comercial.",
+        "verdict": "No pasa la rejilla de autosuficiencia: el plazo terminó en una adquisición corporativa financiada por fondos de investigación de defensa, no en un negocio propio con clientes que pagarán de forma repetida."
+      },
+      "method_ids": [
+        6,
+        8
+      ],
+      "facts": [
+        {
+          "id": "km_f1",
+          "field": "founded_year",
+          "value": 2011,
+          "unit": "anio",
+          "as_of": "2011",
+          "layer": "prensa",
+          "claim": "KMel Robotics fue fundada a finales de 2011 por egresados del GRASP Lab de la Universidad de Pensilvania",
+          "url": "https://robohub.org/qualcomm-acquires-kmel-robotics/",
+          "quote": "Alex Kushleyev and Daniel Mellinger founded KMel Robotics in late 2011 after graduating from the University of Pennsylvania.",
+          "publisher": "Robohub",
+          "published": "2015-02"
+        },
+        {
+          "id": "km_f2",
+          "field": "acquisition_year",
+          "value": 2015,
+          "unit": "anio",
+          "as_of": "2015-02",
+          "layer": "prensa",
+          "claim": "Qualcomm adquirio KMel Robotics en febrero de 2015 por un monto no revelado",
+          "url": "https://robohub.org/qualcomm-acquires-kmel-robotics/",
+          "quote": "acquired KMel Robotics last week for an undisclosed sum",
+          "publisher": "Robohub",
+          "published": "2015-02"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "Qualcomm Technologies",
+          "fact_id": "km_f2"
+        }
+      ],
+      "notes": "Los fundadores (Alex Kushleyev y Daniel Mellinger) eran egresados del GRASP Lab de Vijay Kumar en la Universidad de Pensilvania, pero Kumar no aparece como fundador el mismo; por eso no se registró una relación directa persona-empresa para él, solo la mención en su biografía. El monto de la adquisición y el valor del contrato DARPA FLA nunca se hicieron públicos."
+    }
+  ],
+  "segment_facts": [],
+  "voices": [],
+  "people": [
+    {
+      "name": "Henrik I. Christensen",
+      "aliases": [
+        "Henrik Christensen",
+        "Henrik Iskov Christensen"
+      ],
+      "country": "Estados Unidos",
+      "role": "Catedrático Qualcomm de Sistemas Robóticos y director del Contextual Robotics Institute",
+      "affiliation": "UC San Diego",
+      "bio": "Nacido en 1962 en Frederikshavn, Dinamarca, obtuvo su maestría y doctorado en ingeniería eléctrica en la Universidad de Aalborg (1987 y 1990). Trabajó en el Laboratorio Nacional de Oak Ridge y el Instituto Real de Tecnología antes de ser Profesor Distinguido y titular de la Cátedra KUKA de Robótica en Georgia Tech (2006 a 2016), donde fundó y dirigió el Institute for Robotics and Intelligent Machines. Desde 2016 es profesor en UC San Diego y director de su Contextual Robotics Institute.",
+      "influence": "Es el editor principal de las ediciones del US National Robotics Roadmap (la más reciente es la cuarta edición, titulada \"From Internet to Robotics\"), el documento que sirvió de base para la National Robotics Initiative del gobierno de EU. Cofundó Robust.AI en 2019 (robot colaborativo Carter) y es cofundador y asesor de ROBO Global, proveedor del primer índice y fondo cotizado enfocado en robótica, donde más tarde trabajó también Lisa Chai, moderadora del mismo panel de IROS 2026. Recibió el Premio Engelberger 2011 (el galardón más alto de la industria robótica) y es fellow de IEEE y de AAAS (2013); dirigió al equipo de Georgia Tech en el DARPA Urban Grand Challenge de 2007. Modera el panel de IROS 2026 sobre startups y emprendimiento.",
+      "facts": [
+        {
+          "id": "hc_f1",
+          "field": "engelberger_award_year",
+          "value": 2011,
+          "unit": "anio",
+          "as_of": "2011",
+          "layer": "empresa",
+          "claim": "Recibió el Premio Joseph Engelberger en 2011, según su propia página en UC San Diego",
+          "url": "https://cseweb.ucsd.edu/~hichristensen/about-hic.html",
+          "quote": "He was awarded the Joseph Engelberger Award 2011",
+          "publisher": "UC San Diego (pagina personal de Henrik I. Christensen)",
+          "published": null
+        },
+        {
+          "id": "hc_f2",
+          "field": "papers",
+          "value": 300,
+          "unit": "publicaciones",
+          "as_of": "2026",
+          "layer": "empresa",
+          "claim": "Ha publicado más de 300 contribuciones en robótica, visión e inteligencia artificial, según su propia página",
+          "url": "https://cseweb.ucsd.edu/~hichristensen/about-hic.html",
+          "quote": "Dr. Christensen has published more than 300 contributions across robotics, vision and artificial intelligence.",
+          "publisher": "UC San Diego (pagina personal de Henrik I. Christensen)",
+          "published": null
+        },
+        {
+          "id": "hc_f3",
+          "field": "national_robotics_roadmap_editions",
+          "value": 4,
+          "unit": "ediciones",
+          "as_of": "2020",
+          "layer": "empresa",
+          "claim": "Es autor principal de al menos 4 ediciones del US National Robotics Roadmap, según el título de la publicación de la cuarta edición en el sitio de su propio laboratorio (cogrob.org)",
+          "url": "https://www.cogrob.org/publication/christensen-20-roadmap/",
+          "quote": "From Internet to Robotics - A US National Robotics Roadmap - 4th edition",
+          "publisher": "Cognitive Robotics Lab, UC San Diego (cogrob.org)",
+          "published": "2020"
+        },
+        {
+          "id": "hc_f4",
+          "field": "h_index",
+          "value": 60,
+          "unit": "indice",
+          "as_of": "2026",
+          "layer": "registro",
+          "claim": "Índice h de 60 según el perfil de Semantic Scholar identificado con más probabilidad como el correspondiente (authorId 1723059, 461 artículos, 13634 citas, con publicaciones sobre planeación de ensamble, sistemas robot sensor-based y el reto de ensamble WRS 2020, temas consistentes con su trayectoria); no se pudo confirmar con un campo de afiliación porque Semantic Scholar no lo reporta para este autor, y el nombre común complica la desambiguación total",
+          "url": "https://api.semanticscholar.org/graph/v1/author/1723059?fields=name,hIndex,citationCount,paperCount",
+          "quote": "\"hIndex\": 60",
+          "publisher": "Semantic Scholar",
+          "published": null
+        }
+      ],
+      "relations": [
+        {
+          "type": "cofundo",
+          "target": "Robust.AI",
+          "target_kind": "company",
+          "fact_id": "ra_f2"
+        },
+        {
+          "type": "cofundo",
+          "target": "ROBO Global",
+          "target_kind": "actor",
+          "fact_id": null
+        },
+        {
+          "type": "profesor_en",
+          "target": "Georgia Institute of Technology",
+          "target_kind": "actor"
+        },
+        {
+          "type": "profesor_en",
+          "target": "UC San Diego",
+          "target_kind": "actor"
+        },
+        {
+          "type": "modera",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    },
+    {
+      "name": "Lisa Chai",
+      "aliases": [],
+      "country": "Estados Unidos",
+      "role": "Fundadora y socia general (Founder and General Partner)",
+      "affiliation": "Interwoven Ventures",
+      "bio": "Tiene mas de 17 años de experiencia en inversion en mercados publicos y privados. En 2018 se unio a ROBO Global, descrita como la primera estrategia de inversion enfocada en robotica fundada por tecnologos, donde ayudo a lanzar una estrategia de inversion en inteligencia artificial y participo en inversiones publicas y privadas. Estudio en la Questrom School of Business de Boston University.",
+      "influence": "Cuando ROBO Global fue comprada por un grupo canadiense, Chai se independizó y fundó Interwoven Ventures, un fondo de etapa temprana (de semilla a Serie C) enfocado en robótica e inteligencia artificial para industrias con escasez de mano de obra: manufactura, logística, cadena de suministro y tecnología de salud. Según Tracxn, a mayo de 2026 el fondo había invertido en 17 empresas. Su paso por ROBO Global la conecta directamente con Henrik I. Christensen, cofundador y asesor de esa misma firma y comoderador en el mismo panel de IROS 2026. Modera el panel de IROS 2026 sobre startups y emprendimiento junto con Christensen y Robert Ambrose.",
+      "facts": [
+        {
+          "id": "lc_f1",
+          "field": "portfolio_companies",
+          "value": 17,
+          "unit": "empresas",
+          "as_of": "2026-05",
+          "layer": "analista",
+          "claim": "Interwoven Ventures había invertido en 17 empresas a mayo de 2026, según Tracxn",
+          "url": "https://tracxn.com/d/venture-capital/interwoven-ventures/__pIe5AAXJ3JJLzNCmjgxkE1kF3TsZ18n5xLgAQXMglTE",
+          "quote": "As of May 2026, Interwoven Ventures is an active investor, having invested in 17 companies, with 2 new investments in the last 12 months.",
+          "publisher": "Tracxn",
+          "published": "2026-05"
+        },
+        {
+          "id": "lc_f2",
+          "field": "years_investment_experience",
+          "value": 17,
+          "unit": "anios",
+          "as_of": "2025",
+          "layer": "empresa",
+          "claim": "Tiene mas de 17 años de experiencia en inversion en mercados publicos y privados, segun su propia entrevista en el podcast de Alpha Partners",
+          "url": "https://alphapartners.com/podcast/investing-in-the-ai-robotics-revolution-with-lisa-chai/",
+          "quote": "over 17 years of investment experience in both the public and private equity markets",
+          "publisher": "Alpha Partners (podcast, entrevista propia)",
+          "published": null
+        }
+      ],
+      "relations": [
+        {
+          "type": "dirige",
+          "target": "Interwoven Ventures",
+          "target_kind": "actor",
+          "fact_id": "lc_f1"
+        },
+        {
+          "type": "trabajo_en",
+          "target": "ROBO Global",
+          "target_kind": "actor",
+          "fact_id": null
+        },
+        {
+          "type": "modera",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    },
+    {
+      "name": "Vijay Kumar",
+      "aliases": [
+        "Vijay R. Kumar"
+      ],
+      "country": "Estados Unidos",
+      "role": "Decano (Nemirovsky Family Dean) de Penn Engineering",
+      "affiliation": "University of Pennsylvania",
+      "bio": "Nacido en India, obtuvo su licenciatura (B.Tech) en el IIT Kanpur y su maestría y doctorado en Ohio State University (1987). Se unió al departamento de Ingeniería Mecánica de la Universidad de Pensilvania en 1987 y ha dirigido investigación sobre enjambres de robots y vehículos aéreos no tripulados en el GRASP Lab. Es decano de Penn Engineering desde el 1 de julio de 2015.",
+      "influence": "Fue subdirector de robótica y sistemas ciber-fisicos en la Oficina de Política Científica y Tecnológica de la Casa Blanca (2012 a 2013). Es miembro de la Academia Nacional de Ingeniería de EU desde 2013 y recibió el Premio Engelberger de Robótica en 2014. Fundó Exyn Technologies, spinoff de su GRASP Lab dedicado a drones autónomos para entornos sin GPS. Dos exalumnos de su laboratorio, Alex Kushleyev y Daniel Mellinger, fundaron KMel Robotics en 2011, empresa que Qualcomm adquirió en 2015 para crear su centro Qualcomm Research Philadelphia. Ha asesorado a estudiantes doctorales que ganaron premios al mejor artículo estudiantil en ICRA 2008, RSS 2009 y DARS 2010. Participa como panelista en el panel de IROS 2026 sobre startups y emprendimiento.",
+      "facts": [
+        {
+          "id": "vk_f1",
+          "field": "engelberger_award_year",
+          "value": 2014,
+          "unit": "anio",
+          "as_of": "2014",
+          "layer": "empresa",
+          "claim": "Recibió el Premio Engelberger de Robótica en 2014, según su perfil en Penn IUR",
+          "url": "https://penniur.upenn.edu/people/vijay-kumar",
+          "quote": "a 2014 Engelberger Robotics Award",
+          "publisher": "Penn Institute for Urban Research (Universidad de Pensilvania)",
+          "published": null
+        },
+        {
+          "id": "vk_f2",
+          "field": "national_academy_year",
+          "value": 2013,
+          "unit": "anio",
+          "as_of": "2013",
+          "layer": "empresa",
+          "claim": "Se convirtió en miembro de la Academia Nacional de Ingeniería de EU en 2013",
+          "url": "https://penniur.upenn.edu/people/vijay-kumar",
+          "quote": "a member of the National Academy of Engineering (2013)",
+          "publisher": "Penn Institute for Urban Research (Universidad de Pensilvania)",
+          "published": null
+        },
+        {
+          "id": "vk_f3",
+          "field": "white_house_role_years",
+          "value": 2012,
+          "unit": "anio_inicio",
+          "as_of": "2012",
+          "layer": "empresa",
+          "claim": "Fue subdirector de robótica y sistemas ciber-fisicos en la Oficina de Política Científica y Tecnológica de la Casa Blanca entre 2012 y 2013",
+          "url": "https://penniur.upenn.edu/people/vijay-kumar",
+          "quote": "assistant director of robotics and cyber physical systems at the White House Office of Science and Technology Policy (2012 - 2013)",
+          "publisher": "Penn Institute for Urban Research (Universidad de Pensilvania)",
+          "published": null
+        }
+      ],
+      "relations": [
+        {
+          "type": "fundo",
+          "target": "Exyn Technologies",
+          "target_kind": "company",
+          "fact_id": null
+        },
+        {
+          "type": "dirige",
+          "target": "University of Pennsylvania",
+          "target_kind": "actor"
+        },
+        {
+          "type": "panelista_en",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "No se pudo obtener con confianza el índice h ni el conteo de citas de Vijay Kumar vía la API de Semantic Scholar: el nombre es extremadamente común (más de 4000 autores registrados con variantes de 'Vijay Kumar') y ningún authorId revisado dentro del tiempo disponible coincidió claramente con el decano de Penn Engineering (los candidatos revisados resultaron ser investigadores médicos o de otras disciplinas). Google Scholar bloqueó el acceso directo con un captcha.",
+    "El índice h de 60 asignado a Henrik I. Christensen (authorId 1723059 de Semantic Scholar) se identificó por coincidencia temática (ensamble robótico, sistemas sensor-based, reto WRS 2020) y no por un campo de afiliación explícito; se marca como la mejor atribución posible pero con confianza moderada, no total.",
+    "No se encontro el año exacto de fundacion de Exyn Technologies con una fuente primaria citable (fuentes secundarias como Tracxn y Dealroom lo ubican como spinoff del GRASP Lab 'de mas de una decada' de investigacion acumulada hacia 2022, pero sin año puntual verificable con cita textual).",
+    "No se pudo verificar con cita textual el total de capital levantado por Exyn Technologies (57 millones de dólares según Tracxn) ni la ronda adicional de 5 millones de dólares de julio de 2024, porque no se logró acceder a una página primaria con esas cifras en el tiempo disponible.",
+    "No se encontró el monto de la adquisición de KMel Robotics por Qualcomm (reportado como 'suma no revelada') ni el valor del contrato DARPA Fast Lightweight Autonomy mencionado para KMel.",
+    "No se pudo verificar con fuente primaria directa la cifra de fondos bajo gestion (AUM) o el tamaño del fondo de Interwoven Ventures; un agregador (Tracxn) solo confirma el numero de inversiones (17), no el capital gestionado.",
+    "Una fuente secundaria (búsqueda web, no una página fija verificada) sugiere que Interwoven Ventures invirtió en Diligent Robotics, empresa de Andrea Thomaz, otra panelista del mismo evento; esta conexión no se pudo confirmar con una cita textual de una página específica dentro del tiempo disponible y se deja fuera de las relaciones registradas, pero merece verificación en una siguiente pasada.",
+    "No se investigo a los otros cuatro panelistas (Martina Hansen, Andrea Thomaz, Ali Agha) ni al tercer moderador (Robert Ambrose) listados en el programa oficial; Sami Haddadin y Sanjiv Singh ya fueron cubiertos en el batch iros_panel_c."
+  ]
+}

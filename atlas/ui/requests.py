@@ -1,0 +1,97 @@
+"""Request list, chat, leads and editable advisor reply."""
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+from atlas.interface import heading
+from atlas.requests import STATUSES, draft_reply, list_requests, request_messages, set_status
+from atlas.store import now, rows
+
+LABELS = {'pendiente': 'Pendiente', 'en_curso': 'En curso', 'respondido': 'Respondido', 'descartado': 'Descartado'}
+
+
+def show_requests(db, launch):
+    heading('Encargos', 'Los pedidos del profe, su evidencia y la próxima respuesta.', 'Bandeja del asesor')
+    left, right = st.columns([1, 2.2], gap='large')
+    with left:
+        status = st.selectbox('Filtrar por estado', ['Todos'] + list(STATUSES), format_func=lambda x: LABELS.get(x, x))
+        requests = list_requests(db, None if status == 'Todos' else status)
+        if not requests:
+            st.info('No hay encargos con este estado. Importa un chat con ingest-chat.')
+            return
+        ids = [r['id'] for r in requests]
+        if st.session_state.get('selected_request') not in ids:
+            st.session_state['selected_request'] = ids[0]
+        for request in requests:
+            with st.container(border=True):
+                st.caption(request['opened_ts'][:10] + ' · ' + LABELS[request['status']])
+                st.badge(LABELS[request['status']])
+                if st.button(request['title'], key='request_' + str(request['id']), width='stretch'):
+                    st.session_state['selected_request'] = request['id']
+                    st.rerun()
+                st.caption(f"{request['n_leads']} leads")
+    rid = st.session_state['selected_request']
+    st.query_params['atlas_request'] = str(rid)
+    request = next(r for r in requests if r['id'] == rid)
+    with right:
+        st.subheader(request['title'])
+        status_key = 'request_status_' + str(rid)
+        def status_changed():
+            st.session_state[status_key + '_changed'] = True
+        if not st.session_state.get(status_key + '_changed'):
+            st.session_state[status_key] = request['status']
+        st.selectbox('Estado del encargo', STATUSES, index=STATUSES.index(request['status']),
+                     format_func=LABELS.get, key=status_key, on_change=status_changed)
+        if st.session_state.pop(status_key + '_changed', False):
+            set_status(db, rid, st.session_state[status_key])
+            st.rerun()
+        for message in request_messages(db, rid):
+            with st.chat_message('assistant' if message['from_advisor'] else 'user'):
+                st.caption(message['sender'] + ' · ' + message['ts'].replace('T', ' '))
+                st.text(message['body'])
+                path = Path(message['media_path']) if message['media_path'] else None
+                if path and path.is_file() and message['media_kind'] == 'imagen':
+                    st.image(str(path), width=320)
+                elif path and message['media_kind'] == 'documento':
+                    st.caption('Documento: ' + path.name)
+        st.markdown('#### Leads')
+        leads = rows(db, 'SELECT * FROM leads WHERE request_id=? ORDER BY id', (rid,))
+        selected = []
+        if leads:
+            frame = pd.DataFrame([{'Seleccionar': False, 'Nombre': l['name'], 'Descripción': l['tagline'] or '',
+                                   'Estado': l['status']} for l in leads])
+            edited = st.data_editor(frame, hide_index=True, disabled=['Nombre', 'Descripción', 'Estado'],
+                                    key='request_leads_' + str(rid), width='stretch')
+            selected = [l['id'] for l, checked in zip(leads, edited['Seleccionar']) if checked and l['status'] == 'nueva']
+        else:
+            st.caption('No hay leads nuevas extraídas de imágenes.')
+        backend = st.selectbox('Investigador de leads', ['claude', 'codex', 'agy'], key='lead_backend')
+        if st.button('Investigar seleccionadas', disabled=not selected):
+            launch(rid, selected, backend)
+        if st.button('Actualizar encargo'):
+            st.rerun()
+        linked = rows(db, '''SELECT e.id,e.name FROM entities e JOIN request_entities re ON re.entity_id=e.id
+            WHERE re.request_id=? ORDER BY e.name''', (rid,))
+        if linked:
+            st.markdown('#### En la base')
+            for entity in linked:
+                if st.button(entity['name'] + ' →', key=f"request_entity_{rid}_{entity['id']}", type='tertiary'):
+                    st.session_state['_open_company'] = entity['name']
+                    st.rerun()
+        st.markdown('#### Respuesta para el profe')
+        writer = st.selectbox('Redactor de respuesta', ['claude', 'ollama'])
+        draft_key = 'reply_draft_' + str(rid)
+        if st.button('Redactar respuesta'):
+            try:
+                with st.spinner('Redactando con la evidencia del encargo'):
+                    st.session_state[draft_key] = draft_reply(db, rid, writer)
+            except Exception as exc:
+                st.error(f'No se pudo redactar: {exc}')
+        if draft_key not in st.session_state:
+            st.session_state[draft_key] = request['reply_draft'] or ''
+        text = st.text_area('Borrador editable', key=draft_key, height=180)
+        if text != (request['reply_draft'] or ''):
+            db.execute('UPDATE requests SET reply_draft=?,updated_at=? WHERE id=?', (text, now(), rid))
+            db.commit()
+        st.caption('El borrador se guarda al editarlo. Revísalo antes de enviarlo por chat.')

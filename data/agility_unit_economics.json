@@ -1,0 +1,22 @@
+{
+ "source": {
+  "file": "week_06/semana_6.md",
+  "note": "Supuestos de economía unitaria publicados en el S-4 de Agility Robotics, en dólares. La empresa los llama ilustrativos."
+ },
+ "rent": {
+  "monthly_revenue": 8500,
+  "deployment_charge": 25000
+ },
+ "buy": {
+  "equipment_price": 200000,
+  "deployment_charge": 20000,
+  "annual_software_maintenance": 36000
+ },
+ "materials_cost": {
+  "launch": 150000,
+  "at_1000_per_year": 75000,
+  "at_10000_per_year": 30000
+ },
+ "own_deployment_cost": 15000,
+ "own_operating_cost_per_year": 15000
+}

@@ -1,0 +1,457 @@
+{
+  "batch": "iros_panel_c",
+  "researched_at": "2026-10-01",
+  "segment_label": "Panel IROS 2026: Start-ups and Entrepreneurship",
+  "summary": "El panel confirmado por el programa oficial de IROS 2026 (lunes 28 de septiembre, 1:30 pm) junta a seis personas; aqui se estudian a fondo Sami Haddadin (MBZUAI, antes TUM) y Sanjiv Singh (Near Earth Autonomy, CMU). Haddadin construyo su influencia desde la academia alemana financiada por el Estado: DLR, la catedra en Leibniz Hannover y el instituto que fundo en TUM, con el Premio Leibniz (2.5 millones de euros, 2019) y el Deutscher Zukunftspreis (250000 euros, 2017) como combustible no dilutivo. Su empresa insignia, Franka Emika, vendio el brazo Panda a precio bajo (unos 10500 dolares de lanzamiento) para volverse el estandar de laboratorio en universidades como MIT, Stanford y Oxford, pero ese mismo modelo de bajo margen la llevo a insolvencia en agosto de 2023 y a una venta a Agile Robots por mas de 30 millones de euros en noviembre de ese año: quien pago el plazo final no fueron los clientes de investigacion sino un comprador con respaldo chino. Sanjiv Singh opera en el polo opuesto: Near Earth Autonomy, spinoff de CMU fundado a fines de 2012, cobra directamente a gobiernos (Ejercito de EU, Infanteria de Marina, Marina) y a Boeing via inversion corporativa, con contratos puntuales de 10 a 15 millones de dolares por programa en lugar de una venta masiva repetida; el cliente final todavia es el programa militar que financia el desarrollo, no un comprador civil que pague por resultado.",
+  "companies": [
+    {
+      "name": "Franka Emika",
+      "aliases": [
+        "Franka Emika GmbH",
+        "Franka Robotics"
+      ],
+      "segment": "brazos colaborativos",
+      "country": "Alemania",
+      "founded_year": 2016,
+      "status": "adquirida",
+      "outcome": "adquirida",
+      "who_pays": "Laboratorios de investigación y universidades (MIT, Stanford, Oxford Robotics Institute) que compran el brazo Panda como plataforma estándar; tras la insolvencia de 2023, quién pagó el rescate fue Agile Robots, respaldada por capital chino",
+      "business_model": "Venta directa de brazos colaborativos (Panda, luego Franka Research 3 y Franka Production 3) a precio bajo frente a la competencia industrial, apuntando a volumen en investigación y automatización ligera",
+      "products": [
+        {
+          "name": "Franka Emika Panda",
+          "price_usd": 10500,
+          "price_fact_id": "fe_f1",
+          "notes": "Precio de lanzamiento en 2016; competidores de la época partían de unos 30000 dólares según la misma nota"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Al menos 7 años desde la fundación (2016) hasta la insolvencia (agosto 2023) sin alcanzar un comprador sostenible; el rescate llegó por venta de activos y de unos 700 patentes semanas antes de declarar insolvencia.",
+        "q2_venta_repetida": "Si en volumen de unidades de investigación (el Panda se volvió plataforma estándar en universidades), pero no en margen: el precio bajo que generó esa repetición no alcanzó para sostener la caja de la empresa.",
+        "q3_sustituto": "Brazos colaborativos de competidores industriales (Universal Robots, KUKA, Flexiv) a partir de unos 30000 dólares según la nota de Quartz de 2016; Franka competía deliberadamente por debajo de ese rango.",
+        "verdict": "No pasa la rejilla de autosuficiencia: el plazo termino en insolvencia, no en rentabilidad, y el pago final lo hizo un comprador externo (Agile Robots) y no un flujo de ventas repetidas."
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [
+        {
+          "id": "fe_f1",
+          "field": "unit_price_usd",
+          "value": 10500,
+          "unit": "USD",
+          "as_of": "2016-12",
+          "layer": "prensa",
+          "claim": "Precio de lanzamiento del brazo Panda de Franka Emika",
+          "url": "https://qz.com/874689/the-10500-robot-arm-that-can-build-its-coworkers",
+          "quote": "costing about $10,500 (EUR9,900)",
+          "publisher": "Quartz",
+          "published": "2016-12-30"
+        },
+        {
+          "id": "fe_f2",
+          "field": "founded_year",
+          "value": 2016,
+          "unit": "anio",
+          "as_of": "2016",
+          "layer": "prensa",
+          "claim": "Franka Emika fue fundada en 2016",
+          "url": "https://www.munich-startup.de/en/95730/agile-robots-takes-over-franka-emika/",
+          "quote": "The robotics company, founded in 2016...",
+          "publisher": "Munich Startup",
+          "published": "2023-11-03"
+        },
+        {
+          "id": "fe_f3",
+          "field": "employees",
+          "value": 100,
+          "unit": "personas",
+          "as_of": "2023-11",
+          "layer": "prensa",
+          "claim": "Franka Emika tenia alrededor de 100 empleados al momento de la venta",
+          "url": "https://www.munich-startup.de/en/95730/agile-robots-takes-over-franka-emika/",
+          "quote": "The company plans to continue operating Franka Emika with its approximately 100 employees.",
+          "publisher": "Munich Startup",
+          "published": "2023-11-03"
+        },
+        {
+          "id": "fe_f4",
+          "field": "end_year",
+          "value": 2023,
+          "unit": "anio",
+          "as_of": "2023-08",
+          "layer": "empresa",
+          "claim": "Franka Emika entro en insolvencia preliminar el 25 de agosto de 2023 por desacuerdos entre accionistas",
+          "url": "https://franka.de/news/franka-emika-press-release-preliminary-insolvency",
+          "quote": "Irreconcilable differences at the shareholder level",
+          "publisher": "Franka Emika (comunicado propio)",
+          "published": "2023-08-31"
+        },
+        {
+          "id": "fe_f5",
+          "field": "acquisition_price_musd",
+          "value": 30,
+          "unit": "MEUR",
+          "as_of": "2023-11",
+          "layer": "prensa",
+          "claim": "Agile Robots pagó más de 30 millones de euros por Franka Emika tras su insolvencia",
+          "url": "https://www.handelsblatt.com/technik/it-internet/robotik-fuer-28-5-millionen-euro-agile-robots-bekommt-den-zuschlag-fuer-franka-emika/29477742.html",
+          "quote": "Der Kaufpreis soll mehr als 30 Millionen Euro betragen.",
+          "publisher": "Handelsblatt",
+          "published": "2023-11-02"
+        },
+        {
+          "id": "fe_f6",
+          "field": "patents_sold",
+          "value": 700,
+          "unit": "patentes",
+          "as_of": "2023-08",
+          "layer": "prensa",
+          "claim": "Franka Emika vendió los derechos de unas 700 patentes semanas antes de declarar insolvencia",
+          "url": "https://www.munich-startup.de/en/95730/agile-robots-takes-over-franka-emika/",
+          "quote": "Franka Emika sold the rights to approximately 700 patents just weeks before filing for insolvency.",
+          "publisher": "Munich Startup",
+          "published": "2023-11-03"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "Agile Robots",
+          "fact_id": "fe_f5"
+        }
+      ],
+      "notes": "Business Insider habría reportado una cifra distinta (33 millones de euros) para la misma adquisición, pero no se pudo acceder directamente a esa nota para verificar la cita; se usó la cifra de Handelsblatt (más de 30 millones de euros) por estar verificada con cita textual. Un agregador (getlatka) reporta ingresos estimados de 9.5 millones de dólares en 2024 sin ronda de capital de riesgo, pero es una cifra de estimación automatizada sin fuente primaria verificable y se dejó fuera de los hechos duros."
+    },
+    {
+      "name": "Agile Robots",
+      "aliases": [
+        "Agile Robots AG",
+        "Agile Robots SE"
+      ],
+      "segment": "brazos colaborativos",
+      "country": "Alemania",
+      "founded_year": 2018,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Inversionistas con base en Shanghai y Beijing (cinco de siete miembros del consejo), que financiaron la compra de Franka Emika",
+      "business_model": "Robótica industrial y de precisión con visión por computadora; tras 2023 también opera Franka Emika como marca separada",
+      "products": [],
+      "grid": {
+        "q1_plazo": "No determinado con cifras propias en esta investigación; se documentó como comprador, no como vendedor con plazo propio.",
+        "q2_venta_repetida": null,
+        "q3_sustituto": null,
+        "verdict": null
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "ar_f1",
+          "field": "founded_year",
+          "value": 2018,
+          "unit": "anio",
+          "as_of": "2018",
+          "layer": "prensa",
+          "claim": "Agile Robots fue fundada en el Centro Aeroespacial Aleman (DLR) en 2018",
+          "url": "https://www.therobotreport.com/agile-robots-acquires-franka-emika/",
+          "quote": "founded at the German Aerospace Center (DLR) in 2018",
+          "publisher": "The Robot Report",
+          "published": "2023-11-03"
+        },
+        {
+          "id": "ar_f2",
+          "field": "board_composition",
+          "value": 5,
+          "unit": "de 7 consejeros",
+          "as_of": "2023-11",
+          "layer": "prensa",
+          "claim": "Cinco de los siete miembros del consejo de Agile Robots son inversionistas y empresarios de Shanghai y Beijing",
+          "url": "https://www.munich-startup.de/en/95730/agile-robots-takes-over-franka-emika/",
+          "quote": "five of the seven board members of Agile Robotics are entrepreneurs and investment managers from Shanghai and Beijing",
+          "publisher": "Munich Startup",
+          "published": "2023-11-03"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquiere",
+          "target": "Franka Emika",
+          "fact_id": "fe_f5"
+        }
+      ],
+      "notes": "Se investigo solo como comprador de Franka Emika; no se buscaron a fondo sus propias rondas de capital ni clientes porque no es el foco del panel."
+    },
+    {
+      "name": "Near Earth Autonomy",
+      "aliases": [
+        "Near Earth Autonomy Inc."
+      ],
+      "segment": "defensa",
+      "country": "Estados Unidos",
+      "founded_year": 2012,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Gobierno de Estados Unidos (Ejército, Infantería de Marina, Marina) vía contratos y programas de demostración; Boeing vía inversión corporativa (HorizonX) en 2017",
+      "business_model": "Kits de autonomía para aeronaves de ala rotativa (despegue, vuelo y aterrizaje autónomos con o sin GPS); contratos de desarrollo y demostración con el gobierno de EU, no venta masiva a clientes civiles",
+      "products": [
+        {
+          "name": "Firefly (Compact Flight Systems)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado"
+        },
+        {
+          "name": "RUC-60 (Black Hawk opcionalmente pilotado)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado; vinculado al programa de 15 millones de dólares con el Ejército y Honeywell"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Al menos 13 años desde su fundación (fines de 2012) sosteniéndose con inversión de capital (10 millones de dólares reportados) y contratos gubernamentales puntuales de 10 a 15 millones de dólares, sin indicio público de rentabilidad propia.",
+        "q2_venta_repetida": "Parcialmente: la empresa ha encadenado varios contratos sucesivos con el Ejército de EU (Kaman, Honeywell) y la Marina (programa MARV-EL), lo que sugiere relación repetida con el mismo tipo de cliente, pero cada contrato es un programa de desarrollo, no una venta de producto terminado en volumen.",
+        "q3_sustituto": "Helicopteros tripulados convencionales para logistica de combate; dron y vehiculos no tripulados competidores en los mismos programas del Ejercito y la Marina.",
+        "verdict": "No pasa la rejilla de autosuficiencia: 13 años después sigue dependiendo de contratos gubernamentales individuales de varios millones de dólares en vez de ingresos propios recurrentes por venta de producto."
+      },
+      "method_ids": [
+        1,
+        7
+      ],
+      "facts": [
+        {
+          "id": "nea_f1",
+          "field": "founded_year",
+          "value": 2012,
+          "unit": "anio",
+          "as_of": "2012",
+          "layer": "empresa",
+          "claim": "Near Earth fue fundada como spinoff de Carnegie Mellon University a fines de 2012",
+          "url": "https://mobility21.cmu.edu/near-earth-autonomy-landed-a-10m-equity-investment-for-its-autonomous-aircraft-tech/",
+          "quote": "Near Earth was founded as a spinout from Carnegie Mellon University at the end of 2012",
+          "publisher": "Mobility21 (Carnegie Mellon University)",
+          "published": "2017-11-01"
+        },
+        {
+          "id": "nea_f2",
+          "field": "capital_raised_musd",
+          "value": 10,
+          "unit": "MUSD",
+          "as_of": "2017",
+          "layer": "prensa",
+          "claim": "Near Earth Autonomy recibió una inversión de capital de 10 millones de dólares para su tecnología de aeronaves autónomas",
+          "url": "https://mobility21.cmu.edu/near-earth-autonomy-landed-a-10m-equity-investment-for-its-autonomous-aircraft-tech/",
+          "quote": "Near Earth Autonomy landed a $10M equity investment for its autonomous aircraft tech",
+          "publisher": "Mobility21 (Carnegie Mellon University)",
+          "published": "2017-11-01"
+        },
+        {
+          "id": "nea_f3",
+          "field": "employees",
+          "value": 90,
+          "unit": "personas",
+          "as_of": "2017-11",
+          "layer": "prensa",
+          "claim": "Near Earth contaba con unos 90 empleados hacia noviembre de 2017",
+          "url": "https://mobility21.cmu.edu/near-earth-autonomy-landed-a-10m-equity-investment-for-its-autonomous-aircraft-tech/",
+          "quote": "counted around 90 employees as of November",
+          "publisher": "Mobility21 (Carnegie Mellon University)",
+          "published": "2017-11-01"
+        },
+        {
+          "id": "nea_f4",
+          "field": "contract_value_musd",
+          "value": 15,
+          "unit": "MUSD",
+          "as_of": "2025-04",
+          "layer": "empresa",
+          "claim": "El Ejército de EU seleccionó a Near Earth Autonomy y Honeywell para un programa de 15 millones de dólares de logística autónoma con helicópteros Black Hawk",
+          "url": "https://verticalmag.com/press-releases/u-s-army-selects-near-earth-autonomy-and-honeywell-to-deliver-autonomous-black-hawk-logistics-solution/",
+          "quote": "Contract Value: $15 million",
+          "publisher": "Vertical Magazine",
+          "published": "2025-04-30"
+        }
+      ],
+      "relations": [
+        {
+          "type": "invertida_por",
+          "target": "Boeing",
+          "fact_id": null
+        }
+      ],
+      "notes": "Boeing invirtió en Near Earth Autonomy via su fondo HorizonX en octubre de 2017; el monto no fue revelado (el artículo de CMU cita rangos típicos de HorizonX de millones de dólares a bajos dos dígitos de millones, no una cifra específica para este trato, por lo que no se registró como hecho numérico). Kaarta, otra empresa cofundada por Sanjiv Singh (mapeo 3D en tiempo real, Pittsburgh, con Ji Zhang), aparece en reportes de agregadores con cifras de fundación inconsistentes (2014 vs 2015) y sin una fuente primaria verificable con cita textual, por lo que se dejó en gaps en vez de registrarse como hecho."
+    }
+  ],
+  "segment_facts": [],
+  "voices": [],
+  "people": [
+    {
+      "name": "Sami Haddadin",
+      "aliases": [
+        "S. Haddadin"
+      ],
+      "country": "Alemania",
+      "role": "Vicepresidente de Investigación y Profesor de Robótica",
+      "affiliation": "MBZUAI (Mohamed bin Zayed University of Artificial Intelligence)",
+      "bio": "Ingeniero eléctrico y científico de la computación alemán, doctorado summa cum laude por RWTH Aachen en 2011 tras trabajar como investigador en el Centro Aeroespacial Alemán (DLR). Dirigió la cátedra de Control Automático en la Universidad Leibniz de Hannover de 2014 a 2018 y después fundó y dirigió el Instituto de Robótica e Inteligencia de Máquinas de la Universidad Técnica de Múnich (TUM) de 2018 a enero de 2025, cuando se incorporó a MBZUAI en Abu Dabi como Vicepresidente de Investigación y Profesor de Robótica.",
+      "influence": "Fundo tres empresas sucesivas de robótica colaborativa (Kastanienbaum 2012, KBee 2014, Franka Emika 2016), de las cuales el brazo Panda de Franka Emika se volvió plataforma estándar de investigación en laboratorios como MIT, Stanford y Oxford Robotics Institute. Recibió el Premio Leibniz 2019 (2.5 millones de euros, el galardón científico más importante de Alemania) y el Deutscher Zukunftspreis 2017 (250000 euros, entregado por el presidente federal Frank-Walter Steinmeier) por su trabajo en interacción física segura humano-robot. Desde 2025 dirige la agenda de investigación de MBZUAI y firma memorandos de cooperación institucional, como el de salud con el Departamento de Salud de Abu Dabi en GITEX 2025.",
+      "facts": [
+        {
+          "id": "sh_f1",
+          "field": "h_index",
+          "value": 40,
+          "unit": "indice",
+          "layer": "registro",
+          "claim": "Índice h de 40 según el perfil de Semantic Scholar identificado como el correspondiente (authorId 1809470, 88 artículos, 7978 citas)",
+          "url": "https://api.semanticscholar.org/graph/v1/author/1809470?fields=name,hIndex,citationCount,paperCount",
+          "quote": "\"hIndex\": 40"
+        },
+        {
+          "id": "sh_f2",
+          "field": "citations",
+          "value": 7978,
+          "unit": "citas",
+          "layer": "registro",
+          "claim": "7978 citas acumuladas según el mismo perfil de Semantic Scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/author/1809470?fields=name,hIndex,citationCount,paperCount",
+          "quote": "\"citationCount\": 7978"
+        },
+        {
+          "id": "sh_f3",
+          "field": "prize_eur",
+          "value": 2.5,
+          "unit": "MEUR",
+          "as_of": "2019-03",
+          "layer": "registro",
+          "claim": "El Premio Leibniz 2019, recibido por Haddadín, está dotado con 2.5 millones de euros por laureado",
+          "url": "https://www.dfg.de/de/gefoerderte-projekte/preistraeger-innen/leibniz-preis/2019",
+          "quote": "Sami Haddadin erhaelt den Leibniz-Preis 2019 fuer seine wegweisenden Forschungen auf den Gebieten der Robotik.",
+          "publisher": "Deutsche Forschungsgemeinschaft (DFG)",
+          "published": "2019-03-13"
+        },
+        {
+          "id": "sh_f4",
+          "field": "prize_eur",
+          "value": 0.25,
+          "unit": "MEUR",
+          "as_of": "2017-11",
+          "layer": "registro",
+          "claim": "El Deutscher Zukunftspreis 2017, compartido con Simon Haddadin y Sven Parusel por el trabajo de Franka Emika, está dotado con 250000 euros",
+          "url": "https://www.deutscher-zukunftspreis.de/en/team-2-2017",
+          "quote": "250,000 euros",
+          "publisher": "Deutscher Zukunftspreis (oficina del Presidente Federal)",
+          "published": "2017-11-29"
+        }
+      ],
+      "relations": [
+        {
+          "type": "fundo",
+          "target": "Kastanienbaum",
+          "target_kind": "company",
+          "fact_id": null
+        },
+        {
+          "type": "fundo",
+          "target": "KBee",
+          "target_kind": "company",
+          "fact_id": null
+        },
+        {
+          "type": "cofundo",
+          "target": "Franka Emika",
+          "target_kind": "company",
+          "fact_id": "fe_f2"
+        },
+        {
+          "type": "trabajo_en",
+          "target": "Deutsches Zentrum fuer Luft- und Raumfahrt (DLR)",
+          "target_kind": "actor"
+        },
+        {
+          "type": "profesor_en",
+          "target": "Leibniz Universitat Hannover",
+          "target_kind": "actor"
+        },
+        {
+          "type": "profesor_en",
+          "target": "Technische Universitat Munchen",
+          "target_kind": "actor"
+        },
+        {
+          "type": "trabajo_en",
+          "target": "MBZUAI",
+          "target_kind": "actor"
+        },
+        {
+          "type": "panelista_en",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    },
+    {
+      "name": "Sanjiv Singh",
+      "aliases": [],
+      "country": "Estados Unidos",
+      "role": "CEO y cofundador",
+      "affiliation": "Near Earth Autonomy; Carnegie Mellon University Robotics Institute (profesor consultor)",
+      "bio": "Obtuvo su doctorado en Robótica en Carnegie Mellon University en 1995 y desde entonces ha sido parte de la facultad del Robotics Institute de esa universidad. En 2012 cofundó Near Earth Autonomy, spinoff de CMU dedicado a la autonomía de vuelo (despegue, navegación y aterrizaje de aeronaves con o sin GPS), junto con Marcel Bergerman, Lyle Chamberlain y Sebastian Scherer. Es también editor fundador y editor en jefe de la revista de acceso abierto Field Robotics.",
+      "influence": "Dirige una de las empresas de referencia en autonomía aérea para uso militar en Estados Unidos: Near Earth Autonomy ha encadenado contratos con el Ejército de EU (demostración de VTOL de carga pesada con Kaman, retrofit de Black Hawk con Honeywell por 15 millones de dólares), la Infantería de Marina (helicóptero de carga autónomo con Bell) y la Marina (programa MARV-EL), además de una inversión corporativa de Boeing vía su fondo HorizonX en 2017. También cofundó Kaarta, empresa de mapeo 3D en tiempo real con sede en Pittsburgh, lo que extiende su influencia a la percepción y el mapeo autónomos más allá del vuelo.",
+      "facts": [
+        {
+          "id": "ss_f1",
+          "field": "h_index",
+          "value": 56,
+          "unit": "indice",
+          "layer": "registro",
+          "claim": "Índice h de 56 según el perfil de Semantic Scholar identificado como el correspondiente (authorId 2118413567, 216 artículos, 17461 citas)",
+          "url": "https://api.semanticscholar.org/graph/v1/author/search?query=Sanjiv+Singh&fields=name,hIndex,citationCount,paperCount",
+          "quote": "\"hIndex\": 56"
+        },
+        {
+          "id": "ss_f2",
+          "field": "citations",
+          "value": 17461,
+          "unit": "citas",
+          "layer": "registro",
+          "claim": "17461 citas acumuladas según el mismo perfil de Semantic Scholar",
+          "url": "https://api.semanticscholar.org/graph/v1/author/search?query=Sanjiv+Singh&fields=name,hIndex,citationCount,paperCount",
+          "quote": "\"citationCount\": 17461"
+        }
+      ],
+      "relations": [
+        {
+          "type": "cofundo",
+          "target": "Near Earth Autonomy",
+          "target_kind": "company",
+          "fact_id": "nea_f1"
+        },
+        {
+          "type": "cofundo",
+          "target": "Kaarta",
+          "target_kind": "company",
+          "fact_id": null
+        },
+        {
+          "type": "trabajo_en",
+          "target": "Carnegie Mellon University Robotics Institute",
+          "target_kind": "actor"
+        },
+        {
+          "type": "panelista_en",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "No se pudo verificar con cita textual la cifra alternativa de 33 millones de euros que Business Insider habría reportado para la compra de Franka Emika por Agile Robots (el sitio no fue accesible ni directamente ni vía r.jina.ai en el tiempo disponible); se usó en su lugar la cifra verificada de Handelsblatt (más de 30 millones de euros).",
+    "No se encontró el monto específico de la inversión de Boeing HorizonX en Near Earth Autonomy en 2017; solo se confirmó que ocurrió y que HorizonX invierte típicamente de un dígito de millones a bajos dos dígitos de millones de dólares.",
+    "No se verificó con fuente primaria el año exacto de fundación de Kaarta (fuentes secundarias dan 2014 y 2015 de forma inconsistente) ni el monto total que levantó en capital.",
+    "No se encontró una cifra de ingresos (revenue) pública y verificable para Near Earth Autonomy ni para Agile Robots como compañías completas; solo se documentaron montos de contratos individuales.",
+    "No se investigaron a fondo los otros cuatro panelistas (Vijay Kumar, Martina Hansen, Andrea Thomaz, Ali Agha) ni la moderadora (Lisa Chai), fuera del alcance de esta tarea centrada en Haddadín y Singh.",
+    "El ingreso estimado de 9.5 millones de dólares en 2024 para Franka Emika que reporta el agregador getlatka no se usó como hecho porque es una estimación automatizada sin fuente primaria citable, y clasifica incorrectamente a Franka Emika como empresa SaaS, lo que reduce la confianza en el dato."
+  ]
+}

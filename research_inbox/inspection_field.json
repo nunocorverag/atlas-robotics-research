@@ -1,0 +1,677 @@
+{
+  "batch": "inspection_field",
+  "researched_at": "2026-09-24",
+  "segment_label": "Inspeccion y campo",
+  "summary": "En inspección industrial quién paga es el dueño del activo (refinería, planta química, mina, naviera de transmisión) y paga por resultado: horas de inspección evitadas, incidentes evitados o reportes entregados, no por el robot en sí. Gecko Robotics vende el dato de inspección como servicio y ya vale más de 1,000 millones de dólares; Energy Robotics y ExRobotics venden la capa de software y el hardware certificado ATEX respectivamente, montados sobre Spot u otros robots, y ambos levantaron rondas chicas (13.5 y 7 millones) porque el ciclo de venta es lento y depende de certificaciones. El sustituto real no es un robot contra un humano: es un crawler o un dron barato compitiendo contra andamiaje y acceso con cuerdas, con diferencias de costo documentadas de decenas de miles de dólares por inspección puntual, mientras el cuadrúpedo con certificación Ex compite contra el inspector certificado (100 mil a 200 mil dólares anuales cargados) solo cuando la zona es explosiva y el área es amplia. Taurob muestra el otro camino: en vez de crecer solo, vendió el control a un integrador de mantenimiento (Dietsmann) que ya tenía los clientes de plantas. Skydio ilustra que el dinero grande del aire no está en la inspección sino en defensa: pasó de inspección de infraestructura a un contrato de 52 millones de dólares con el ejército de EE.UU., lo que sugiere que el dron como sustituto del cuadrúpedo tampoco vive solo de inspección industrial. Ningún caso de la muestra reporta ganancia neta ni margen bruto; todos siguen en fase de quemar capital para bajar el costo por inspección y ganar contratos recurrentes de mantenimiento.",
+  "companies": [
+    {
+      "name": "Gecko Robotics",
+      "aliases": [],
+      "segment": "inspeccion y campo",
+      "country": "Estados Unidos",
+      "founded_year": 2013,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Operadores de plantas de energía, refinerías y astilleros que pagan por datos de inspección (vía robots trepadores) y por suscripción al software Cantilever, no por comprar el robot",
+      "business_model": "Servicio de inspección con robots escaladores propios más suscripción de software (Cantilever) más servicios de ingeniería",
+      "products": [
+        {
+          "name": "Robots trepadores de casco y tanque + plataforma Cantilever",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado, se cobra por alcance del servicio"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Más de una década de financiamiento privado (fundada en 2013, aún privada en 2026) antes de que el negocio deje de pedir capital externo; sigue levantando rondas grandes en 2025",
+        "q2_venta_repetida": "Sí: ingresos por inspección recurrente por planta más suscripción de software Cantilever que se renueva",
+        "q3_sustituto": "Compite contra el inspector humano con andamiaje o acceso con cuerdas y contra el escaneo manual con ultrasonido; no hay cifra propia de Gecko sobre el costo del sustituto en las fuentes revisadas",
+        "verdict": "Pasa parcialmente: encontró comprador dispuesto a pagar por dato repetible (método 4, vender el plazo empaquetado), pero valuada en más de 1,000 millones sin revenue público verificable, la rejilla no puede cerrarse del todo"
+      },
+      "method_ids": [
+        4
+      ],
+      "facts": [
+        {
+          "id": "gecko_f1",
+          "field": "capital_raised_musd",
+          "value": 347,
+          "unit": "MUSD",
+          "as_of": "2025-06",
+          "layer": "prensa",
+          "claim": "Gecko Robotics ha levantado 347 millones de dólares en total a junio de 2025",
+          "url": "https://www.cnbc.com/2025/06/12/gecko-robotics-raises-125-million-surpassing-billion-dollar-valuation.html",
+          "quote": "To date, the company has raised $347 million from investors including USIT, XN, Founders Fund",
+          "publisher": "CNBC",
+          "published": "2025-06-12"
+        },
+        {
+          "id": "gecko_f2",
+          "field": "last_valuation_musd",
+          "value": 1250,
+          "unit": "MUSD",
+          "as_of": "2025-06",
+          "layer": "prensa",
+          "claim": "Ronda Serie D de 125 millones de dólares valoro a Gecko Robotics en 1,250 millones",
+          "url": "https://www.cnbc.com/2025/06/12/gecko-robotics-raises-125-million-surpassing-billion-dollar-valuation.html",
+          "quote": "Gecko Robotics announced on Thursday that it raised $125 million in a Series D funding round, raising the AI and robotics company's valuation to $1.25 billion",
+          "publisher": "CNBC",
+          "published": "2025-06-12"
+        },
+        {
+          "id": "gecko_f3",
+          "field": "prior_valuation_musd",
+          "value": 633,
+          "unit": "MUSD",
+          "as_of": "2023-12",
+          "layer": "prensa",
+          "claim": "La Serie C previa de 173 millones de dólares en diciembre de 2023 valoró a Gecko en 633 millones",
+          "url": "https://www.cnbc.com/2025/06/12/gecko-robotics-raises-125-million-surpassing-billion-dollar-valuation.html",
+          "quote": "The company's previous round of funding, a $173 million Series C in December 2023, valued it at $633 million",
+          "publisher": "CNBC",
+          "published": "2025-06-12"
+        }
+      ],
+      "relations": [],
+      "notes": "No se encontró revenue, número de clientes ni margen bruto publicado para Gecko Robotics en las fuentes revisadas; ver gaps."
+    },
+    {
+      "name": "Energy Robotics",
+      "aliases": [
+        "Energy Robotics GmbH"
+      ],
+      "segment": "inspeccion y campo",
+      "country": "Alemania",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Operadores de petroleo y gas, quimica y utilities (Shell, BP, Repsol, BASF, Merck, E.ON) que pagan por la capa de software que opera Spot y otros robots/drones sobre su flota existente",
+      "business_model": "Sistema operativo agnóstico de hardware que se vende como suscripción sobre robots y drones de terceros (Boston Dynamics, Mitsubishi Heavy Industries, DJI)",
+      "products": [
+        {
+          "name": "Plataforma de software para operar robots y drones de inspeccion",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado, modelo de suscripción"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Ronda Serie A de 13.5 millones de dólares en octubre de 2025 tras más de un millón de inspecciones acumuladas; aún no hay señal de que deje de necesitar capital externo",
+        "q2_venta_repetida": "Sí: más de un millón de inspecciones repetidas entre clientes recurrentes en cinco continentes",
+        "q3_sustituto": "Compite contra la ronda de inspección humana en zonas peligrosas; la propia empresa cuantifica el ahorro en horas de trabajo humano peligroso evitadas y en reducción de costo operativo",
+        "verdict": "Pasa el filtro de venta repetida (más de un millón de inspecciones), pero el plazo de capital sigue abierto con una ronda A relativamente chica en 2025"
+      },
+      "method_ids": [
+        4,
+        8
+      ],
+      "facts": [
+        {
+          "id": "energyrobotics_f1",
+          "field": "capital_raised_musd",
+          "value": 13.5,
+          "unit": "MUSD",
+          "as_of": "2025-10",
+          "layer": "empresa",
+          "claim": "Energy Robotics cerró una ronda Serie A de 13.5 millones de dólares en octubre de 2025",
+          "url": "https://www.prnewswire.com/news-releases/energy-robotics-secures-13-5-million-series-a-to-scale-critical-infrastructure-inspections-with-ai--robotics-302576293.html",
+          "quote": "announced the successful close of $13.5m of Series A funding",
+          "publisher": "PR Newswire (comunicado de Energy Robotics)",
+          "published": "2025-10-07"
+        },
+        {
+          "id": "energyrobotics_f2",
+          "field": "inspections_completed",
+          "value": 1000000,
+          "unit": "inspecciones",
+          "as_of": "2025-10",
+          "layer": "empresa",
+          "claim": "Energy Robotics acumula más de un millón de inspecciones completadas en cinco continentes",
+          "url": "https://www.prnewswire.com/news-releases/energy-robotics-secures-13-5-million-series-a-to-scale-critical-infrastructure-inspections-with-ai--robotics-302576293.html",
+          "quote": "Energy Robotics has completed over one million inspections across five continents",
+          "publisher": "PR Newswire (comunicado de Energy Robotics)",
+          "published": "2025-10-07"
+        },
+        {
+          "id": "energyrobotics_f3",
+          "field": "hours_saved",
+          "value": 32000,
+          "unit": "horas",
+          "as_of": "2025-10",
+          "layer": "empresa",
+          "claim": "Energy Robotics dice haber ahorrado más de 32,000 horas de trabajo humano peligroso",
+          "url": "https://www.prnewswire.com/news-releases/energy-robotics-secures-13-5-million-series-a-to-scale-critical-infrastructure-inspections-with-ai--robotics-302576293.html",
+          "quote": "saving 32,000+ hours of hazardous human labor for customers across oil and gas",
+          "publisher": "PR Newswire (comunicado de Energy Robotics)",
+          "published": "2025-10-07"
+        },
+        {
+          "id": "energyrobotics_f4",
+          "field": "opex_reduction_pct",
+          "value": 40,
+          "unit": "%",
+          "as_of": "2025-10",
+          "layer": "empresa",
+          "claim": "Energy Robotics afirma reducir hasta 40% el costo operativo de inspección",
+          "url": "https://www.prnewswire.com/news-releases/energy-robotics-secures-13-5-million-series-a-to-scale-critical-infrastructure-inspections-with-ai--robotics-302576293.html",
+          "quote": "cuts operating costs by up to 40% while significantly enhancing worker safety",
+          "publisher": "PR Newswire (comunicado de Energy Robotics)",
+          "published": "2025-10-07"
+        }
+      ],
+      "relations": [],
+      "notes": "El mismo comunicado circuló con la cifra en euros (11.5 millones) en EU-Startups; se usó la cifra en dólares del comunicado oficial sin convertir."
+    },
+    {
+      "name": "ExRobotics",
+      "aliases": [],
+      "segment": "inspeccion y campo",
+      "country": "Países Bajos",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Operadores de petróleo y gas (Shell, Repsol, BP) que pagan por misión robótica en zonas Ex (atmósferas explosivas) vía un modelo Robot-as-a-Service",
+      "business_model": "Robot-as-a-Service: renta de robots certificados ATEX/IECEx Zona 1 para inspección, cobrando por misión o por flota desplegada",
+      "products": [
+        {
+          "name": "ExR-2 / ExR-2.5",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Robot certificado ATEX/IECEx Zona 1, precio no publicado, se renta como servicio"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Ronda de hasta 7 millones de euros en capital de crecimiento cerrada en noviembre de 2025, con más de 100 despliegues exitosos acumulados; el plazo de capital externo sigue abierto",
+        "q2_venta_repetida": "Sí: más de 100 despliegues repetidos y modelo de renta recurrente (Robot-as-a-Service)",
+        "q3_sustituto": "Compite contra el inspector humano con equipo intrinsecamente seguro en zona explosiva, y contra otros robots certificados Ex como Taurob Inspector y ANYbotics ANYmal X",
+        "verdict": "Pasa el filtro de venta repetida por el modelo RaaS, pero aún necesita capital externo para escalar manufactura"
+      },
+      "method_ids": [
+        4,
+        8
+      ],
+      "facts": [
+        {
+          "id": "exrobotics_f1",
+          "field": "capital_raised_meur",
+          "value": 7,
+          "unit": "MEUR",
+          "as_of": "2025-11",
+          "layer": "prensa",
+          "claim": "ExRobotics cerro la primera mitad de una ronda de hasta 7 millones de euros en capital de crecimiento",
+          "url": "https://www.forward.one/news/exrobotics-closes-the-first-tranche-of-eu7-million-growth-capital-to-accelerate-deployment-of-autonomous-inspection-robots",
+          "quote": "closed the first half of up to €7 million in growth capital",
+          "publisher": "FORWARD.one (inversionista, anuncio conjunto con ExRobotics)",
+          "published": "2025-11-13"
+        },
+        {
+          "id": "exrobotics_f2",
+          "field": "deployments_completed",
+          "value": 100,
+          "unit": "despliegues",
+          "as_of": "2025-11",
+          "layer": "prensa",
+          "claim": "ExRobotics acumula más de 100 despliegues exitosos con sus plataformas de primera y segunda generación",
+          "url": "https://www.forward.one/news/exrobotics-closes-the-first-tranche-of-eu7-million-growth-capital-to-accelerate-deployment-of-autonomous-inspection-robots",
+          "quote": "supporting more than 100 deployments across first- and second-generation platforms",
+          "publisher": "FORWARD.one (inversionista, anuncio conjunto con ExRobotics)",
+          "published": "2025-11-13"
+        }
+      ],
+      "relations": [],
+      "notes": "Fuentes de terceros (Crunchbase, PitchBook) mencionan 8.1 millones de dólares levantados en total, pero no se pudo verificar con una cita textual directa; ver gaps."
+    },
+    {
+      "name": "Taurob",
+      "aliases": [
+        "Taurob GmbH"
+      ],
+      "segment": "inspeccion y campo",
+      "country": "Austria",
+      "founded_year": null,
+      "status": "division",
+      "outcome": "adquirida",
+      "who_pays": "Empresas de mantenimiento industrial (vía Dietsmann) que revenden el robot Inspector a operadores de plantas con zonas explosivas",
+      "business_model": "Antes de la adquisición: venta directa de robots certificados Ex a operadores industriales; después, brazo robótico de un integrador de operación y mantenimiento (Dietsmann)",
+      "products": [
+        {
+          "name": "Taurob Inspector",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Robot certificado ATEX/IECEx Zona 1, precio no publicado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Dos años entre la primera inversión de Dietsmann (2019) y la toma de control mayoritario (2021): el plazo de capital externo se cerró vendiendo el control, no llegando solo a rentabilidad",
+        "q2_venta_repetida": "Se desconoce si la venta se repite de forma independiente; ahora está empaquetada dentro de los contratos de mantenimiento de Dietsmann",
+        "q3_sustituto": "Compite contra ExRobotics y ANYbotics ANYmal X como los otros dos robots certificados Ex disponibles comercialmente, y contra el inspector humano en zona explosiva",
+        "verdict": "No pasó solo la rejilla: en vez de encontrar un comprador que repitiera la venta por su cuenta, vendió el control a un integrador que ya tenía la cartera de clientes (método 5, comprar al cliente, aplicado a la inversa)"
+      },
+      "method_ids": [
+        5
+      ],
+      "facts": [
+        {
+          "id": "taurob_f1",
+          "field": "acquisition_stake_pct",
+          "value": 50,
+          "unit": "%",
+          "as_of": "2021-04",
+          "layer": "prensa",
+          "claim": "Diétsmann aumentó su participación en Taurob de 20% a 50% en abril de 2021",
+          "url": "https://r.jina.ai/https://www.einnews.com/pr_news/537933535/dietsmann-increases-its-stake-in-robotics-specialist-taurob",
+          "quote": "increased its share in robotics specialist Taurob GmbH from 20% to 50%",
+          "publisher": "EIN Presswire",
+          "published": "2021-04-06"
+        },
+        {
+          "id": "taurob_f2",
+          "field": "initial_investment_year",
+          "value": 2019,
+          "unit": "anio",
+          "as_of": "2019-04",
+          "layer": "prensa",
+          "claim": "Dietsmann firmó el acuerdo inicial de inversión y desarrollo conjunto con Taurob en abril de 2019",
+          "url": "https://ognnews.com/Article/44151/Dietsmann_invests_in_Austrian_robotics_firm_Taurob",
+          "quote": "An investment and joint development agreement was signed on April 24 by Dietsmann CEO Peter Kütemann and Taurob's Directors Matthias Biegl and Lukas Silberbauer",
+          "publisher": "Oil & Gas News (OGN)",
+          "published": "2019-04-24"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "Dietsmann",
+          "fact_id": "taurob_f1"
+        }
+      ],
+      "notes": "No se encontró el monto en dólares o euros de ninguna de las dos transacciones de Dietsmann en Taurob."
+    },
+    {
+      "name": "Boston Dynamics (Spot)",
+      "aliases": [
+        "Boston Dynamics"
+      ],
+      "segment": "inspeccion y campo",
+      "country": "Estados Unidos",
+      "founded_year": null,
+      "status": "division",
+      "outcome": "abierta",
+      "who_pays": "Operadores industriales (Chevron, Cargill, AB InBev, Michelin, BP) que compran el robot Spot directamente para inspección rutinaria en plantas y refinerías",
+      "business_model": "Venta directa del robot Spot (con opción de brazo y sensores) más software de misión y analítica",
+      "products": [
+        {
+          "name": "Spot",
+          "price_usd": 75000,
+          "price_fact_id": "spot_f1",
+          "notes": "Precio base reportado por analistas; con sensores, brazo y software puede superar 100,000 dólares"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Spot ya se vende directo (no es un producto subsidiado por rondas de capital como las startups del batch); el plazo lo carga el cliente, no Boston Dynamics",
+        "q2_venta_repetida": "Si: clientes como Chevron compran flotas (diez unidades en 2023) y casos como AB InBev y Michelin muestran uso recurrente más allá de la prueba piloto",
+        "q3_sustituto": "Compite contra el inspector humano (rondas de inspección manual) y, en menor medida, contra drones tipo Percepto o Skydio para ciertas tareas aéreas",
+        "verdict": "Pasa la rejilla como producto ya maduro: venta directa, uso recurrente documentado, aunque el ROI para equipos pequeños sigue en duda según analistas independientes"
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [
+        {
+          "id": "spot_f1",
+          "field": "unit_price_usd",
+          "value": 75000,
+          "unit": "USD",
+          "as_of": "2026",
+          "layer": "analista",
+          "claim": "El modelo base de Spot cuesta 75,000 dólares, y con sensores, brazo y software puede superar 100,000",
+          "url": "https://standardbots.com/blog/spot-robot",
+          "quote": "Even the base model costs $75,000, and once you start adding sensors, arms, and autonomy software, it's not unusual for the total to go beyond $100,000.",
+          "publisher": "Standard Bots (blog de analisis de robotica industrial)",
+          "published": "2026"
+        },
+        {
+          "id": "spot_f2",
+          "field": "units_deployed_customer",
+          "value": 10,
+          "unit": "robots",
+          "as_of": "2023",
+          "layer": "empresa",
+          "claim": "Chevron compró diez robots Spot en 2023 para sus refinerías de Pascagoula y El Segundo",
+          "url": "https://bostondynamics.com/case-studies/meet-chevrons-new-energy-watchdog/",
+          "quote": "Most of the ten new Spots that Chevron purchased in 2023 are headed to the company's refineries in Pascagoula, Mississippi and El Segundo, California",
+          "publisher": "Boston Dynamics (caso de cliente)",
+          "published": "2023"
+        },
+        {
+          "id": "spot_f3",
+          "field": "repair_time_reduction_days",
+          "value": 13,
+          "unit": "dias",
+          "as_of": "2022",
+          "layer": "empresa",
+          "claim": "AB InBev redujo el tiempo promedio de reparación de varios meses a 13 días usando datos de Spot",
+          "url": "https://bostondynamics.com/blog/retrospective-on-boston-dynamics-spot-robot-uses/",
+          "quote": "reduced average repair times from a few months to just 13 days",
+          "publisher": "Boston Dynamics (retrospectiva de casos de cliente)",
+          "published": "2022"
+        },
+        {
+          "id": "spot_f4",
+          "field": "assets_inspected",
+          "value": 130000,
+          "unit": "activos",
+          "as_of": "2022",
+          "layer": "empresa",
+          "claim": "Spot había inspeccionado más de 130,000 activos industriales para 2022",
+          "url": "https://bostondynamics.com/blog/retrospective-on-boston-dynamics-spot-robot-uses/",
+          "quote": "Spot inspected over 130,000 industrial assets",
+          "publisher": "Boston Dynamics (retrospectiva de casos de cliente)",
+          "published": "2022"
+        }
+      ],
+      "relations": [],
+      "notes": "Boston Dynamics es propiedad de Hyundai; no se encontro revenue especifico atribuible solo a la linea Spot en fuentes revisadas."
+    },
+    {
+      "name": "Percepto",
+      "aliases": [],
+      "segment": "inspeccion y campo",
+      "country": "Israel",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Empresas Fortune 500 de energía y utilities (Siemens Energy, Delek US, Koch Industries, ICL Dead Sea Works, Enel, Florida Power and Light) que pagan por el sistema de dron autónomo como sustituto aéreo de la inspección con robot terrestre o humano",
+      "business_model": "Venta de hardware (drones y estación base) más software de vuelo autónomo, con añadidos como detección de metano por suscripción",
+      "products": [
+        {
+          "name": "Percepto Air Max / Air Max OGI",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Más de 120 millones de dólares levantados en total hasta la Serie C de 2023; el plazo de capital externo sigue abierto en 2026",
+        "q2_venta_repetida": "Se infiere venta recurrente por la base de clientes Fortune 500 en seis continentes, aunque no se encontro cifra de inspecciones repetidas como la de Energy Robotics",
+        "q3_sustituto": "Compite como sustituto aéreo del cuadrúpedo o del inspector humano para monitoreo perimetral y detección de fugas de gas",
+        "verdict": "No se puede cerrar la rejilla sin cifras de revenue o de clientes repetidos verificadas; ver gaps"
+      },
+      "method_ids": [
+        4
+      ],
+      "facts": [
+        {
+          "id": "percepto_f1",
+          "field": "capital_raised_musd",
+          "value": 120,
+          "unit": "MUSD",
+          "as_of": "2023-06",
+          "layer": "empresa",
+          "claim": "Percepto ha levantado más de 120 millones de dólares en total tras su Serie C",
+          "url": "https://percepto.co/percepto-raises-67m-series-c-receives-faa-waiver-ushering-in-new-era-of-autonomous-drone-inspections-at-industrial-sites/",
+          "quote": "bringing the total investment in the company to more than $120 million",
+          "publisher": "Percepto (comunicado propio)",
+          "published": "2023-06"
+        },
+        {
+          "id": "percepto_f2",
+          "field": "funding_round_musd",
+          "value": 67,
+          "unit": "MUSD",
+          "as_of": "2023-06",
+          "layer": "empresa",
+          "claim": "Percepto cerro una Serie C combinada de 67 millones de dólares en capital y deuda",
+          "url": "https://percepto.co/percepto-raises-67m-series-c-receives-faa-waiver-ushering-in-new-era-of-autonomous-drone-inspections-at-industrial-sites/",
+          "quote": "an oil & gas customer using Percepto's Air Max OGI drone detected within hours a methane gas leak that could have gone unnoticed for months using conventional methods, saving the company millions of dollars",
+          "publisher": "Percepto (comunicado propio)",
+          "published": "2023-06"
+        }
+      ],
+      "relations": [],
+      "notes": "No se encontró número de drones desplegados ni comparación de costo cuantificada contra inspección humana en las fuentes de Percepto revisadas."
+    },
+    {
+      "name": "Skydio",
+      "aliases": [],
+      "segment": "software para robots",
+      "country": "Estados Unidos",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "El dinero grande viene de defensa (Ejército de EE.UU., agencias públicas de seguridad) y no de inspección industrial; la inspección de infraestructura es un negocio secundario dentro de la empresa",
+      "business_model": "Venta de drones y estaciones de carga (docks) para defensa, seguridad pública e inspección de infraestructura",
+      "products": [
+        {
+          "name": "X10 / X10D",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio estimado entre 16,000 y 25,000 dólares por unidad según contratos públicos; no confirmado con fuente primaria de precio de lista"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Cerca de 672 millones de dólares levantados en total y una valuación de 4,400 millones en abril de 2026; el plazo de capital externo sigue muy abierto",
+        "q2_venta_repetida": "Sí, pero la venta que se repite y crece es la de defensa (pedido del Ejército de más de 2,500 drones por 52 millones de dólares), no la de inspección industrial",
+        "q3_sustituto": "Como sustituto aéreo del cuadrúpedo terrestre en inspección de infraestructura, pero la propia empresa abandonó el mercado de consumo en 2023 para apostar a defensa y seguridad pública",
+        "verdict": "No pasa la rejilla como negocio de inspección: el volumen y el capital que sostiene a Skydio vienen de defensa, no del sustituto que interesa a este estudio (inspección industrial)"
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "skydio_f1",
+          "field": "last_valuation_musd",
+          "value": 4400,
+          "unit": "MUSD",
+          "as_of": "2026-04",
+          "layer": "prensa",
+          "claim": "Skydio se valoró en 4,400 millones de dólares tras levantar 110 millones en abril de 2026",
+          "url": "https://dronexl.co/drone-companies/skydio/",
+          "quote": "April 2026 the company raised $110 million at a $4.4 billion valuation",
+          "publisher": "DroneXL",
+          "published": "2026-04"
+        },
+        {
+          "id": "skydio_f2",
+          "field": "capital_raised_musd",
+          "value": 672,
+          "unit": "MUSD",
+          "as_of": "2026-04",
+          "layer": "prensa",
+          "claim": "Skydio ha levantado aproximadamente 672 millones de dólares en total",
+          "url": "https://dronexl.co/drone-companies/skydio/",
+          "quote": "~$672M raised to date",
+          "publisher": "DroneXL",
+          "published": "2026-04"
+        },
+        {
+          "id": "skydio_f3",
+          "field": "units_sold",
+          "value": 60000,
+          "unit": "drones",
+          "as_of": "2026",
+          "layer": "prensa",
+          "claim": "Skydio ha enviado más de 60,000 drones en total",
+          "url": "https://dronexl.co/drone-companies/skydio/",
+          "quote": "60,000+ drones shipped",
+          "publisher": "DroneXL",
+          "published": "2026"
+        },
+        {
+          "id": "skydio_f4",
+          "field": "defense_contract_musd",
+          "value": 52,
+          "unit": "MUSD",
+          "as_of": "2026-03",
+          "layer": "prensa",
+          "claim": "El Ejército de Estados Unidos hizo un pedido de más de 2,500 drones X10D por 52 millones de dólares",
+          "url": "https://dronexl.co/drone-companies/skydio/",
+          "quote": "the US Army placed a $52 million order for more than 2,500 X10Ds",
+          "publisher": "DroneXL",
+          "published": "2026-03"
+        }
+      ],
+      "relations": [],
+      "notes": "Se clasificó como software para robots / defensa más que inspección pura porque la fuente de ingresos dominante en 2025-2026 es defensa, no inspección industrial."
+    },
+    {
+      "name": "ANYbotics",
+      "aliases": [
+        "ANYbotics AG"
+      ],
+      "segment": "inspeccion y campo",
+      "country": "Suiza",
+      "founded_year": 2016,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Ocho líderes industriales (BASF, Borealis, Equinor, Petrobras, SBM Offshore, Schlumberger, entre otros) inscritos en el programa de acceso anticipado a ANYmal X, el único cuadrúpedo certificado Ex/ATEX junto con Taurob y ExRobotics",
+      "business_model": "Venta del robot ANYmal X certificado Ex más software, dirigido específicamente a zonas de atmósfera explosiva en oil and gas y química",
+      "products": [
+        {
+          "name": "ANYmal X",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Robot certificado ATEX/IECEx Zona 1; precio no publicado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Más de 500 unidades reservadas para el periodo 2023-2025 desde el lanzamiento comercial en 2022; plazo de capital externo aún abierto",
+        "q2_venta_repetida": "Se infiere por el número de unidades reservadas, aunque no se encontró cifra de recompra o renovación de contrato",
+        "q3_sustituto": "Compite contra el inspector humano certificado para zona explosiva y contra los otros dos robots Ex disponibles, Taurob Inspector y ExRobotics ExR-2",
+        "verdict": "No se puede cerrar la rejilla sin cifras de ingresos o de clientes que repiten compra; las reservas de unidades son la única señal cuantitativa encontrada"
+      },
+      "method_ids": [
+        1
+      ],
+      "facts": [
+        {
+          "id": "anybotics_ex_f1",
+          "field": "units_reserved",
+          "value": 500,
+          "unit": "unidades",
+          "as_of": "2022-08",
+          "layer": "empresa",
+          "claim": "ANYbótics tenía más de 500 unidades de ANYmal X reservadas para el período 2023-2025",
+          "url": "https://www.anybotics.com/news/robotic-progress-eap-anymal-x-zurich/",
+          "quote": "With over 500 ANYmal X units already reserved for 2023-2025",
+          "publisher": "ANYbotics (comunicado propio)",
+          "published": "2022-08-31"
+        },
+        {
+          "id": "anybotics_ex_f2",
+          "field": "early_adopter_customers",
+          "value": 8,
+          "unit": "empresas",
+          "as_of": "2022-08",
+          "layer": "empresa",
+          "claim": "Ocho lideres industriales globales, incluyendo BASF, Borealis, Equinor, Petrobras, SBM Offshore y Schlumberger, participaron en el programa de acceso anticipado de ANYmal X",
+          "url": "https://www.anybotics.com/news/robotic-progress-eap-anymal-x-zurich/",
+          "quote": "Eight global innovation leaders including BASF, Borealis, Equinor, Petrobras, SBM Offshore and Schlumberger",
+          "publisher": "ANYbotics (comunicado propio)",
+          "published": "2022-08-31"
+        }
+      ],
+      "relations": [],
+      "notes": "Esta entrada se enfoca solo en el ángulo ATEX/oil and gas de ANYbotics para este batch; el resto del perfil de la empresa puede estar cubierto en el batch de cuadrúpedos."
+    }
+  ],
+  "segment_facts": [
+    {
+      "id": "seg_f1",
+      "field": "market_size_musd",
+      "value": 5950,
+      "unit": "MUSD",
+      "as_of": "2025",
+      "layer": "analista",
+      "claim": "El mercado de robots de inspección se estimó en 5,950 millones de dólares en 2025, creciendo 12.83% anual hasta 13,860 millones en 2032",
+      "url": "https://www.360iresearch.com/library/intelligence/inspection-robots",
+      "quote": "The Inspection Robots Market size was estimated at USD 5.95 billion in 2025",
+      "publisher": "360iResearch",
+      "published": "2025"
+    },
+    {
+      "id": "seg_f2",
+      "field": "market_cagr_pct",
+      "value": 12.83,
+      "unit": "%",
+      "as_of": "2025",
+      "layer": "analista",
+      "claim": "El mercado de robots de inspección crece a una tasa anual compuesta de 12.83% hacia 2032",
+      "url": "https://www.360iresearch.com/library/intelligence/inspection-robots",
+      "quote": "at a CAGR of 12.83%",
+      "publisher": "360iResearch",
+      "published": "2025"
+    },
+    {
+      "id": "seg_f3",
+      "field": "substitute_cost_usd",
+      "value": 150000,
+      "unit": "USD",
+      "as_of": "2024",
+      "layer": "empresa",
+      "claim": "Una inspección tradicional de chimenea de venteo (flare stack) con grúa o acceso con cuerdas cuesta hasta 150,000 dólares y toma hasta 3 días, contra 2 horas con dron",
+      "url": "https://voliro.com/case-study/acurens-pre-turnaround-stack-inspection-saves-refinery-3-days-and-tens-of-thousands-of-dollars/",
+      "quote": "Traditional methods would require a technician to repel down the stack using a tall crane, which could take up to 3 days and cost approximately $150,000",
+      "publisher": "Voliro (caso de cliente, fabricante de dron)",
+      "published": "2024"
+    },
+    {
+      "id": "seg_f4",
+      "field": "inspector_salary_usd",
+      "value": 152500,
+      "unit": "USD",
+      "as_of": "2026",
+      "layer": "analista",
+      "claim": "Un inspector de ensayos no destructivos (NDT) offshore de nivel medio gana entre 107,500 y 152,500 dólares anuales, base del costo del sustituto humano",
+      "url": "https://www.rigzone.com/insights/salary-1/what-is-the-average-pay-for-an-ndt-inspector-offshore-17",
+      "quote": "Offshore NDT Inspectors typically earn day rates around $560\u2013$800 mid-career and $820\u2013$1,200 at senior level; annualized take-home depends on days offshore but commonly falls near $107,500\u2013$152,500 (mid) and $155,000\u2013$227,500 (senior).",
+      "publisher": "Rigzone",
+      "published": "2026"
+    }
+  ],
+  "voices": [
+    {
+      "id": "voice_1",
+      "entity": "Standard Bots (analista de robotica industrial)",
+      "layer": "analista",
+      "stance": "critica",
+      "claim": "No todos los equipos que compran Spot terminan usándolo a largo plazo: sin flujos de trabajo claros, personal capacitado e integración de software, el robot puede quedar sin uso, y para equipos pequeños es difícil justificar el retorno de inversión",
+      "url": "https://standardbots.com/blog/spot-robot",
+      "quote": "Not every team that buys Spot ends up using it long term. Without clear workflows, trained staff, and strong software integrations, Spot can sit idle.",
+      "publisher": "Standard Bots",
+      "published": "2026"
+    },
+    {
+      "id": "voice_2",
+      "entity": "Standard Bots (analista de robotica industrial)",
+      "layer": "analista",
+      "stance": "critica",
+      "claim": "La batería de Spot dura unos 90 minutos por carga, suficiente para una ronda de inspección planeada pero no para tareas que requieren operación constante",
+      "url": "https://standardbots.com/blog/spot-robot",
+      "quote": "Spot runs for about 90 minutes on a charge. That works fine for a planned inspection run or short demo, but not for tasks that require constant operation.",
+      "publisher": "Standard Bots",
+      "published": "2026"
+    },
+    {
+      "id": "voice_3",
+      "entity": "Boston Dynamics (caso de cliente Michelin)",
+      "layer": "operador",
+      "stance": "a_favor",
+      "claim": "Michelin generó 72 órdenes de trabajo a partir de los datos recolectados por Spot en los primeros seis meses de uso",
+      "url": "https://bostondynamics.com/blog/retrospective-on-boston-dynamics-spot-robot-uses/",
+      "quote": "creating 72 work orders based on this data in the first six months",
+      "publisher": "Boston Dynamics (retrospectiva de casos de cliente)",
+      "published": "2022"
+    }
+  ],
+  "gaps": [
+    "No se encontró revenue, número total de clientes ni margen bruto público de Gecko Robotics pese a su valuación de 1,250 millones de dólares",
+    "No se pudo verificar con cita textual directa el monto total de 8.1 millones de dólares que fuentes agregadoras (Crunchbase, PitchBook) atribuyen a ExRobotics",
+    "No se encontraron los montos en dólares o euros de las inversiones de Dietsmann en Taurob (ni la de 2019 ni la de 2021), solo los porcentajes de participación",
+    "No se encontró número de robots Spot vendidos en total ni revenue específico de la línea Spot dentro de Boston Dynamics",
+    "No se encontro cifra de clientes repetidos ni de inspecciones acumuladas de Percepto, solo el monto de financiamiento",
+    "No se encontro un caso documentado de cuantos robots ExRobotics o ANYbotics ANYmal X tiene desplegados en una sola refineria especifica con cifra exacta",
+    "No se encontró comparación directa y cuantificada, en la misma fuente, entre el costo anual de un inspector certificado en zona Ex y el costo total de propiedad de un robot ANYmal X, ExR-2 o Taurob Inspector"
+  ]
+}

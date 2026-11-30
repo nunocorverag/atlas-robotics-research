@@ -1,0 +1,214 @@
+# Atlas: who pays and who waits in robotics businesses?
+
+Atlas is a Streamlit and SQLite research platform for comparing robotics businesses through their buyers, repeat sales, substitutes, and margins. It supports Gustavo Alexander Nuño Corvera's research internship at Tec de Monterrey with Dr. Alberto Muñoz, August to December 2026.
+
+The research question is: **who pays for a robotics business, and who finances the wait before repeat customer revenue can sustain it?** Atlas connects company cases, sourced figures, public industry participants, and a four-question screening grid. The interface and research records are in Spanish. This documentation is in English.
+
+![Spanish overview of Atlas](docs/screenshots/inicio_1500.png)
+
+![Company profile and evidence](docs/screenshots/empresa_boston_dynamics_1500.png)
+
+![Interactive company and industry network](docs/screenshots/mapa_1500.png)
+
+These screenshots show the historical interface. Their displayed counts predate the public snapshot; use the reproducible output below for release numbers.
+
+## Installation
+
+Use Python **3.12**. The release was tested with Python 3.12.3, Streamlit 1.64.0, Plotly 6.9.0, and pandas 2.3.3. Direct dependencies are pinned in `requirements.txt`.
+
+From the repository root:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Installation requires access to the packages or a prepopulated local package cache. No package installation, model download, or network connection is needed to restore the database, count the results, or run the core tests: those operations use the Python standard library. The web interface requires the installed dependencies above.
+
+## Quick start
+
+```bash
+# Restore the shipped public snapshot into data/atlas.db.
+python scripts/reproduce.py --rebuild
+
+# Launch the Spanish interface.
+python -m streamlit run app.py
+```
+
+Open the local address printed by Streamlit, normally `http://localhost:8501`. Browse Panorama, Empresa, Personas, Rejilla, Comparar, Mapa, Radar, Métodos, Simulador, and Rentabilidad without a model. The simulator is a scenario model, not an estimate of an individual company's actual cash flow.
+
+Restoration refuses to overwrite an existing database. To create a separate copy:
+
+```bash
+python scripts/reproduce.py --rebuild --database data/reproduction.db
+```
+
+The app uses `data/atlas.db`. All relative command paths in this README assume the repository root. The database, caches, and generated reports are excluded from version control. Starting the app with an empty database does not automatically load the snapshot; run the rebuild command first.
+
+These CLI operations work offline after rebuilding:
+
+```bash
+# Display the supported commands.
+python -m atlas --help
+
+# Generate a self-contained HTML network, including bundled D3.
+python -m atlas export-map
+
+# Print a stored screening table and source references.
+python -m atlas report cuadrupedos
+
+# Inspect the public cohort already included in the snapshot.
+python -m atlas radar
+
+# Export a local database to JSON, for local use.
+python -m atlas export-json
+```
+
+`export-json` writes `data/atlas_export.json` and includes local jobs and history. It is a general local export, not a privacy filter. Preserve the shipped snapshot and do not publish a replacement export without reviewing it. The public restoration tool accepts only the release's public table allowlist.
+
+## Reproduce the reported numbers
+
+The release snapshot is **2026-11-30**. Its latest entity update is **2026-11-06 UTC**. `data/atlas_export.json` contains the public research records extracted through the project's snapshot exporter from a read-only source database, plus the public cohort and its entries. Its `_meta` block records the date and provenance. No private database is needed.
+
+Run the following from a clean checkout. It restores into a temporary SQLite database, validates foreign keys and database integrity, prints the results, and removes the temporary database. It never calls a model or fetches a source:
+
+```bash
+python scripts/reproduce.py
+```
+
+Exact release output:
+
+```text
+Snapshot date: 2026-11-30
+Latest entity update (UTC): 2026-11-06T01:54:33+00:00
+Companies (all company records): 107
+Companies with a research segment: 89
+Segments: 15
+Grid pass: 6
+Grid partial: 15
+Grid fail: 31
+Grid insufficient: 37
+Companies with gross margin (all stored facts): 2
+Companies with gross margin (visible evidence): 1
+```
+
+Counting rules are implemented in `atlas/reproduce.py`:
+
+- Company records have `entities.kind = 'company'`. Of 107 records, 89 have a nonempty research segment; the other 18 are related companies without a segment. People, institutions classified as actors, and events are excluded.
+- Segments are distinct nonempty segment values among company records. The snapshot contains 15, including construction. The older static segment list in the importer is not the denominator.
+- Grid totals count company rows whose review is not rejected. Spanish classes map to pass (`pasa`), partial (`parcial`), fail (`no pasa`), and insufficient (`sin base`). There are 90 stored grid rows, but one belongs to an actor; the company total is 89. Pending reviews are included, so these totals describe stored research judgments, not independently validated outcomes.
+- Gross-margin coverage counts distinct companies with a `gross_margin_pct` fact. The evidence-visible version additionally requires verification to be `verified` or `internal_source`, and review not to be `rejected`. Coverage is not an average margin, and a product price does not establish gross margin.
+
+Older working counts of 81 companies at week 9 and 73 later cannot be reconciled to a dated archived dataset in this release. The code normalizes company names and aliases, and separates entity kinds and segmented companies, so scope and deduplication can affect counts. There is no retained change log proving which changes caused those two historical counts. They must not be substituted for the release results above. `data/cases.json` is a separate 37-case legacy input retained for tests and the original economic views; importing it alone does not reproduce the current research base.
+
+This repository reproduces the numerical summary and stored screening evidence used to inspect the research. Historical narrative reports and private working documents are excluded. It does not claim to regenerate an identical paper narrative or recover earlier unpublished datasets.
+
+## Research method
+
+The screening grid asks four questions for each company:
+
+1. **Time (`plazo`)**: how long until paying customers can sustain the business, and who funds the wait?
+2. **Repeat sales (`venta repetida`)**: is there evidence of recurring purchases or renewals beyond a pilot, demonstration, or first sale?
+3. **Substitute (`sustituto`)**: what existing tool, human process, or competing product can do the buyer's job?
+4. **Margin (`margen`)**: what public evidence exists about gross margin and the economics of delivering the product or service?
+
+A pass indicates that the stored assessment finds repeat customer revenue sustaining the business. Partial indicates a demonstrated niche or repeat sale with a substantial financing or sustainability caveat. Fail indicates that the waiting period has not closed, including failure, forced sale, or continuing dependence on outside funding. Insufficient means that the stored evidence cannot support a judgment. See `atlas/analysis.py` for the implemented classification rules.
+
+Facts preserve source URL, quotation, publisher, date, value, unit, and source layer. Layers distinguish filings and registries, company statements, press, analysts, operators, and other perspectives. Public people and institutions appear to explain industry relationships, not as a private contact directory.
+
+The verifier in `atlas/verify.py` can fetch a page and compare normalized quotations and numbers. It distinguishes verified, number-on-page, derived, quote-not-found, number-not-in-quote, fetch-failed, unverified, and legacy internal-source records. Human review is stored separately from verification. The app's shared visibility rule admits `verified` and `internal_source` records unless rejected.
+
+Limits matter: quotation matching cannot prove a claim is true, independent, current, or relevant. Company marketing is not an audited result; matching a number does not establish units or context. Legacy `internal_source` records refer to earlier research inputs, not independently revalidated public pages. URLs may later change, fail, or become paywalled. The public release stores quotations and verification states rather than cached web pages. Reproducing the counts uses these frozen states; re-running `verify` or `recheck` requires network access and may change results. Stored grid assessments are interpretations and can have pending review status even when individual figures have been checked.
+
+## Architecture and data model
+
+```text
+Streamlit app.py
+  -> atlas/ui + interface.py + interface.css
+  -> research, analysis, radar, evaluation, evidence retrieval
+  -> atlas/store.py -> SQLite (data/atlas.db)
+                         ^
+                         | offline restore
+                   data/atlas_export.json
+  -> atlas/export.py -> portable JSON / self-contained HTML map
+```
+
+SQLite is the working store. JSON is the portable release artifact. The main tables are:
+
+| Tables | Purpose |
+| --- | --- |
+| `entities` | Companies, public people, actors, and events; aliases and company segments |
+| `facts`, `voices` | Numeric evidence and attributed statements with source and review metadata |
+| `grid` | Four questions, prose verdict, and verdict class keyed by entity |
+| `methods`, `entity_methods` | Ways of financing the waiting period and company links |
+| `relations` | Links between entities, optionally tied to a supporting fact |
+| `products` | Product names, prices, and references to price facts |
+| `gaps` | Unanswered research questions and evidence limitations |
+| `cohorts`, `radar_entries` | Public startup lists and stored layer classifications |
+
+Stable IDs preserve evidence citations such as `[f132]`. The schema also supports embeddings, jobs, summaries, evaluations, and a local request inbox. Those working tables start empty after public restoration. `Encargos` remains in the Spanish UI, but no real messages, media, reply drafts, or request-derived cohort lists ship with this release. Inbox tests use invented participants and synthetic messages.
+
+## Optional model and online features
+
+The core reproduction workflow above requires neither a paid model nor a model server. The following extensions are optional:
+
+- Local Ollama with models configured in `atlas.toml` enables grounded questions, embeddings, summaries, grid classification, and idea evaluation. The configured chat model is `qwen3.5:9b`; the embedding model is `embeddinggemma:300m`. These models must already be available on the local service at port 11434. Model responses and runtime depend on hardware and model versions.
+- Advanced web research and image OCR use optional external command-line backends configured in `atlas.toml`. They require a separately installed and authenticated backend, and web research requires internet access. They are not exercised by the offline reproduction commands.
+- Page verification requires internet access. Word report export additionally requires an installed `pandoc`; PDF text ingestion can use optional `pypdf`. Neither is required for browsing, testing the core, or reproducing counts.
+
+Examples for an already configured local model server:
+
+```bash
+python -m atlas embed
+python -m atlas analyze cuadrupedos --backend ollama
+python -m atlas evaluate "inspección industrial recurrente" --backend ollama
+```
+
+Evidence IDs and numeric guards constrain generated writing, but cannot establish semantic correctness. Review outputs before treating them as research findings. Keep private future imports and generated outputs out of a public release.
+
+## Tests
+
+The standard-library runner discovers `test_*` functions in `tests/test_*.py`. Tests isolate databases in temporary directories and mock model or page-fetching calls.
+
+```bash
+python scripts/run_tests.py
+python scripts/smoke_test.py
+```
+
+Release validation: **61 tests passed, offline**. Coverage includes import idempotency, evidence checks, numeric and citation guards, report generation, request parsing with synthetic data, cohort review preservation, evaluation fallbacks, snapshot round trips, empty private tables, broken-reference rejection, and overwrite protection.
+
+With the UI dependencies installed and the working database rebuilt, an additional Streamlit interaction check is available:
+
+```bash
+python scripts/check_ui.py
+```
+
+## Repository layout
+
+```text
+app.py                    Spanish Streamlit application
+atlas/                    Storage, evidence, analysis, models, exports, and UI
+atlas.toml                Model settings and public report attribution
+scripts/reproduce.py      Offline database restoration and numerical results
+scripts/                  Test runners and maintenance utilities
+tests/                    Offline tests and synthetic inbox fixture
+data/atlas_export.json    Dated public snapshot
+data/*.json               Legacy cases and economic scenario inputs
+research_inbox/            Public research batches and cohort source records
+mockup/                   Cash-flow chart and economics modules still used by app.py
+docs/screenshots/         Historical UI screenshots
+vendor/                   Bundled D3 for offline maps
+PUBLIC_RELEASE_NOTES.md   Removal and redaction inventory
+LICENSE                   MIT license for project code
+```
+
+`mockup/` is retained because the active simulator imports its chart and economics functions. Generated HTML maps, databases, caches, reports, virtual environments, and private working notes are not release inputs.
+
+## Citation and license
+
+Suggested citation:
+
+> Nuño Corvera, Gustavo Alexander. (2026). *Atlas: Who pays and who waits in robotics businesses?* Research internship, Tec de Monterrey, August to December 2026. Advisor: Dr. Alberto Muñoz. Public data snapshot: November 30, 2026.
+
+License: **MIT**. See [LICENSE](LICENSE). Quoted research material remains attributable to its linked sources. Bundled D3 retains its separate ISC license in `vendor/LICENSE`.

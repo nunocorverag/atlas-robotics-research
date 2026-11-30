@@ -1,0 +1,503 @@
+{
+  "batch": "iros_panel_b",
+  "researched_at": "2026-10-01",
+  "segment_label": "Panel IROS 2026: Start-ups and Entrepreneurship",
+  "summary": "Los tres paneles cubren tres maneras distintas de comprar tiempo. Diligent Robotics (Andrea Thomaz) ya tenía venta repetida real (más de 25 hospitales, más de 1.25 millones de entregas, 200 a 400 mil dólares anuales por hospital) pero nunca dejó de depender de capital externo y en enero de 2026 fue vendida a Serve Robotics por 29 millones de dólares, una fracción de los 75 a 100 millones que había levantado: el plazo nunca cerró, se resolvió por adquisición. Field AI (Ali Agha) vende la capa de software de autonomía a quien ya opera robots en construcción, minería y energía, reporta más de 100 millones de dólares en ingresos y contratos con más de 30 clientes en tres continentes, pero sigue levantando rondas gigantescas (405 millones de dólares, valuación de 2,000 millones) que la mantienen en fase de quema de capital con bolsillos muy profundos (Bezos, Nvidia, Intel). Sudo AI (Martina Hansen), con sede en Shanghai, todavía no tiene venta real: su ronda Pre-A de 500 millones de dólares con valuación mayor a 2,000 millones viene de inversionistas estratégicos chinos (CATL, Alibaba, Tencent) que compran participación, no de clientes que paguen por resultado, y su robot Sudo R1 apenas acepta preordenes. Ningún caso reporta margen bruto ni rentabilidad; los tres siguen financiados por quien tiene paciencia (dueño con bolsillo profundo o comprador estratégico), no por ingresos propios que sostengan la operación.",
+  "companies": [
+    {
+      "name": "Diligent Robotics",
+      "aliases": [
+        "Diligent Robotics Inc."
+      ],
+      "segment": "logistica y almacen",
+      "country": "Estados Unidos",
+      "founded_year": 2017,
+      "status": "adquirida",
+      "outcome": "adquirida",
+      "who_pays": "Hospitales en Estados Unidos (más de 25) que pagan por el servicio de entregas automatizadas que presta el robot Moxi dentro de sus instalaciones",
+      "business_model": "Despliegue del robot Moxi dentro del hospital más ingreso recurrente estimado de 200,000 a 400,000 dólares anuales por hospital, equivalente de facto a un modelo robot-as-a-service aunque la empresa no usa ese término públicamente",
+      "products": [
+        {
+          "name": "Moxi (robot movil manipulador para hospitales)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio de compra no publicado; el ingreso se cobra por despliegue y operación continua en el hospital"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Entre 9 y 10 años desde la fundación (2016 según Wikipedia, 2017 según TechCrunch) hasta ser vendida en enero de 2026 por 29 millones de dólares; nunca llegó a no necesitar más capital externo",
+        "q2_venta_repetida": "Sí: más de 1.25 millones de entregas acumuladas en más de 25 hospitales, con ingreso recurrente estimado de 200,000 a 400,000 dólares anuales por hospital",
+        "q3_sustituto": "Compite contra el auxiliar o tecnico de piso que hace a pie los mandados de farmacia, laboratorio y suministros; no se encontro en las fuentes revisadas una cifra propia de Diligent sobre el costo de ese sustituto humano",
+        "verdict": "No pasa la rejilla de independencia financiera: la venta se repite y el modelo de ingreso por hospital es real y verificable, pero la empresa jamás dejó de depender de capital externo y terminó vendida por una fracción de lo que había levantado"
+      },
+      "method_ids": [
+        1,
+        4
+      ],
+      "facts": [
+        {
+          "id": "diligent_f1",
+          "field": "acquisition_price_musd",
+          "value": 29,
+          "unit": "MUSD",
+          "as_of": "2026-01",
+          "layer": "prensa",
+          "claim": "Serve Robotics compró Diligent Robotics por 29 millones de dólares en acciones, con un earn-out adicional de hasta 5.3 millones",
+          "url": "https://roboticsandautomationnews.com/2026/01/31/serve-robotics-to-acquire-diligent-robotics-expanding-autonomy-platform-into-hospitals/98481/",
+          "quote": "$29 million in Serve common stock, subject to adjustments, with a potential earn-out of up to $5.3 million",
+          "publisher": "Robotics and Automation News",
+          "published": "2026-01-31"
+        },
+        {
+          "id": "diligent_f2",
+          "field": "capital_raised_musd",
+          "value": 100,
+          "unit": "MUSD",
+          "as_of": "2026-01",
+          "layer": "prensa",
+          "claim": "Diligent Robotics había levantado más de 100 millones de dólares de inversionistas como Tiger Global, Canaan y True Ventures, según Robotics and Automation News",
+          "url": "https://roboticsandautomationnews.com/2026/01/31/serve-robotics-to-acquire-diligent-robotics-expanding-autonomy-platform-into-hospitals/98481/",
+          "quote": "raised more than $100 million from investors including Tiger Global, Canaan, and True Ventures",
+          "publisher": "Robotics and Automation News",
+          "published": "2026-01-31"
+        },
+        {
+          "id": "diligent_f2b",
+          "field": "capital_raised_musd",
+          "value": 75,
+          "unit": "MUSD",
+          "as_of": "2026-01",
+          "layer": "prensa",
+          "claim": "TechCrunch, el mismo mes, reporta una cifra distinta: más de 75 millones de dólares levantados, con la ronda más reciente de 25 millones en 2023; se deja la discrepancia abierta entre ambas fuentes de prensa",
+          "url": "https://techcrunch.com/2026/01/20/why-serve-robotics-is-acquiring-a-hospital-assistant-robot-company",
+          "quote": "has raised more than $75 million in venture capital \u2014 most recently raising a $25 million funding round in 2023",
+          "publisher": "TechCrunch",
+          "published": "2026-01-20"
+        },
+        {
+          "id": "diligent_f3",
+          "field": "units_deployed_hospitals",
+          "value": 25,
+          "unit": "hospitales",
+          "as_of": "2026-01",
+          "layer": "prensa",
+          "claim": "Moxi está desplegado en más de 25 hospitales de Estados Unidos",
+          "url": "https://roboticsandautomationnews.com/2026/01/31/serve-robotics-to-acquire-diligent-robotics-expanding-autonomy-platform-into-hospitals/98481/",
+          "quote": "more than 25 hospital facilities across the United States",
+          "publisher": "Robotics and Automation News",
+          "published": "2026-01-31"
+        },
+        {
+          "id": "diligent_f4",
+          "field": "deliveries_total",
+          "value": 1250000,
+          "unit": "entregas",
+          "as_of": "2026-01",
+          "layer": "prensa",
+          "claim": "El fleet de Moxi acumuló más de 1.25 millones de entregas autónomas",
+          "url": "https://roboticsandautomationnews.com/2026/01/31/serve-robotics-to-acquire-diligent-robotics-expanding-autonomy-platform-into-hospitals/98481/",
+          "quote": "more than 1.25 million autonomous deliveries",
+          "publisher": "Robotics and Automation News",
+          "published": "2026-01-31"
+        },
+        {
+          "id": "diligent_f5",
+          "field": "revenue_per_hospital_usd_min",
+          "value": 200000,
+          "unit": "USD",
+          "as_of": "2026-01",
+          "layer": "prensa",
+          "claim": "Se estima que cada hospital que despliega Moxi genera entre 200,000 y 400,000 dólares de ingreso anual para Diligent",
+          "url": "https://roboticsandautomationnews.com/2026/01/31/serve-robotics-to-acquire-diligent-robotics-expanding-autonomy-platform-into-hospitals/98481/",
+          "quote": "each hospital deploying Moxi robots is expected to generate between $200,000 and $400,000 in annual revenue",
+          "publisher": "Robotics and Automation News",
+          "published": "2026-01-31"
+        },
+        {
+          "id": "diligent_f5b",
+          "field": "revenue_per_hospital_usd_max",
+          "value": 400000,
+          "unit": "USD",
+          "as_of": "2026-01",
+          "layer": "prensa",
+          "claim": "Mismo rango de ingreso anual estimado por hospital, limite superior",
+          "url": "https://roboticsandautomationnews.com/2026/01/31/serve-robotics-to-acquire-diligent-robotics-expanding-autonomy-platform-into-hospitals/98481/",
+          "quote": "each hospital deploying Moxi robots is expected to generate between $200,000 and $400,000 in annual revenue",
+          "publisher": "Robotics and Automation News",
+          "published": "2026-01-31"
+        },
+        {
+          "id": "diligent_f6",
+          "field": "robot_id_at_milestone",
+          "value": 119,
+          "unit": "numero de unidad",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "La entrega número un millón la hizo la unidad Moxi número 119, lo que indica que la flota desplegada es de al menos ese tamaño",
+          "url": "https://www.therobotreport.com/diligent-robotics-ceo-discusses-road-to-1m-hospital-deliveries-future-moxi-destinations/",
+          "quote": "Moxi No. 119 completes Diligent's 1 millionth delivery",
+          "publisher": "The Robot Report",
+          "published": "2025"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "Serve Robotics",
+          "fact_id": "diligent_f1"
+        }
+      ],
+      "notes": "Hay discrepancia entre fuentes de prensa sobre el año de fundación (Wikipedia dice 2016, TechCrunch dice 2017) y sobre el capital total levantado (100 millones según Robotics and Automation News, 75 millones según TechCrunch, ambas notas publicadas la misma semana sobre la misma adquisición). No se encontró revenue total ni margen bruto publicado, solo el rango estimado por hospital. Tras la adquisición de enero de 2026, Diligent opera como subsidiaria de Serve Robotics bajo el liderazgo de Andrea Thomaz."
+    },
+    {
+      "name": "Field AI",
+      "aliases": [
+        "FieldAI"
+      ],
+      "segment": "software para robots",
+      "country": "Estados Unidos",
+      "founded_year": 2023,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Operadores de construcción, minería, energía y manufactura (más de 30 clientes en Europa, Asia y Estados Unidos) que pagan licencia de software para que sus robots y máquinas naveguen sin mapas, GPS ni trayectorias predefinidas",
+      "business_model": "Licencia de software de autonomía (Field Foundation Models) que corre sobre robots y vehículos de terceros, con tarifa de integración de sensores y cómputo más licenciamiento recurrente; la empresa no fabrica el robot, vende la capa de inteligencia",
+      "products": [
+        {
+          "name": "Field Foundation Models (capa de autonomia tipo software)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado; según reportes no confirmados por la empresa, combina tarifa de integración más licencia recurrente"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Dos años y medio desde la fundación (enero de 2023) hasta reportar más de 100 millones de dólares en ingresos y contratos en 2026; el plazo de independencia de capital externo no ha cerrado: la última ronda (405 millones de dólares, agosto de 2025) la valoró en 2,000 millones",
+        "q2_venta_repetida": "Sí: el modelo es licencia de software recurrente sobre cientos de despliegues con más de 30 clientes en tres continentes, no venta única de hardware",
+        "q3_sustituto": "Compite contra el método manual de inspección y mapeo (el propio CEO cita un caso que pasó de tres meses y medio a doce horas, 200 veces más rápido) y contra otras capas de autonomía de terceros como Nvidia Isaac; no contra un robot específico sino contra el software de navegación de fábrica o el trabajo manual previo",
+        "verdict": "Pasa parcialmente: ya genera ingreso recurrente real y documentado (100 millones de dólares, más de 30 clientes), pero sigue dependiendo de rondas gigantescas de bolsillos muy profundos y no hay margen bruto ni rentabilidad publicada"
+      },
+      "method_ids": [
+        2,
+        8
+      ],
+      "facts": [
+        {
+          "id": "fieldai_f1",
+          "field": "capital_raised_musd",
+          "value": 405,
+          "unit": "MUSD",
+          "as_of": "2025-08",
+          "layer": "prensa",
+          "claim": "Field AI levantó 405 millones de dólares en rondas previamente no reveladas",
+          "url": "https://techcrunch.com/2025/08/20/fieldai-raises-405m-to-build-universal-robot-brains",
+          "quote": "$405 million across multiple previously undisclosed rounds",
+          "publisher": "TechCrunch",
+          "published": "2025-08-20"
+        },
+        {
+          "id": "fieldai_f2",
+          "field": "last_valuation_musd",
+          "value": 2000,
+          "unit": "MUSD",
+          "as_of": "2025-08",
+          "layer": "prensa",
+          "claim": "La ronda Serie A de 405 millones de dólares valoró a Field AI en más de 2,000 millones de dólares",
+          "url": "https://research.contrary.com/company/fieldai",
+          "quote": "Series A: $405 million announced August 2025, valuing the company above $2 billion",
+          "publisher": "Contrary Research",
+          "published": "2026-06"
+        },
+        {
+          "id": "fieldai_f3",
+          "field": "revenue_musd",
+          "value": 100,
+          "unit": "MUSD",
+          "as_of": "2026-06",
+          "layer": "prensa",
+          "claim": "Field AI supero 100 millones de dólares en ingresos y contratos de clientes",
+          "url": "https://biztechweekly.com/fieldai-robotics-startup-surpasses-100m-revenue-with-ai-powered-universal-robot-brain-backed-by-bezos-nvidia-khosla-ventures/",
+          "quote": "surpassing $100 million in revenue",
+          "publisher": "BizTech Weekly",
+          "published": "2026-06-27"
+        },
+        {
+          "id": "fieldai_f4",
+          "field": "employees",
+          "value": 257,
+          "unit": "personas",
+          "as_of": "2026-06",
+          "layer": "prensa",
+          "claim": "Field AI emplea a más de 257 personas",
+          "url": "https://research.contrary.com/company/fieldai",
+          "quote": "The company employs over 257 people as of June 2026",
+          "publisher": "Contrary Research",
+          "published": "2026-06"
+        },
+        {
+          "id": "fieldai_f5",
+          "field": "customer_case_scanned_area_sqft",
+          "value": 500000,
+          "unit": "pies cuadrados",
+          "as_of": "2025-11",
+          "layer": "operador",
+          "claim": "El cliente DPR Construction reportó 500,000 pies cuadrados de interiores escaneados por los robots con tecnología Field AI hacia noviembre de 2025",
+          "url": "https://research.contrary.com/company/fieldai",
+          "quote": "500K square feet of scanned interiors",
+          "publisher": "Contrary Research (citando a DPR Construction)",
+          "published": "2026-06"
+        },
+        {
+          "id": "fieldai_f6",
+          "field": "speed_multiplier_x",
+          "value": 200,
+          "unit": "veces",
+          "as_of": "2026",
+          "layer": "empresa",
+          "claim": "Ali Agha, CEO de Field AI, afirma que una tarea que antes tomaba tres meses y medio ahora toma doce horas con su tecnología, 200 veces más rápido",
+          "url": "https://www.fieldai.com/news/fieldai-accelerates-industrial-customers-adoption-of-ai-in-collaboration-with-nvidia",
+          "quote": "what once took three and a half months for them now takes just twelve hours with FieldAI's technology, over 200 times faster than manual methods",
+          "publisher": "Field AI (comunicado de la empresa)",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "No se encontró número público de clientes más allá de '30 clientes' citado por Business Insider y replicado en agregadores; no se pudo leer el artículo original de Business Insider directamente (bloqueado), solo citas de terceros. No hay margen bruto, ganancia neta ni precio de licencia publicados."
+    },
+    {
+      "name": "Sudo AI",
+      "aliases": [
+        "Sudo Technology",
+        "Shanghai Sudo Technology Co., Ltd.",
+        "Sudo Robotics"
+      ],
+      "segment": "software para robots",
+      "country": "China",
+      "founded_year": 2024,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Por ahora, principalmente inversionistas estratégicos chinos (CATL, Alibaba, Tencent, Gaoling Venture, IDG Capital) que compran participación accionaria; los usuarios finales (investigadores y desarrolladores de robótica) usan los centros de desarrollo o esperan el preorden del robot Sudo R1, todavía sin pago recurrente reportado",
+      "business_model": "Plataforma de simulación (versión propietaria más el simulador abierto Sapien) y modelos fundacionales para manipulación robótica dirigida a investigadores, combinada con fabricación directa de un robot propio (Sudo R1) que apenas acepta preórdenes; la empresa se describe a sí misma como una plataforma de desarrollador, no como fabricante de robots, aunque en la práctica opera verticalmente integrada",
+      "products": [
+        {
+          "name": "Sudo R1 (sistema robotico integrado para manipulacion)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Acepta preordenes; precio de venta no publicado en las fuentes revisadas"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Menos de dos años desde que el proyecto arrancó (2024) y menos de un año desde su registro formal (mayo de 2025) hasta levantar una ronda Pre-A de 500 millones de dólares con valuación mayor a 2,000 millones en abril de 2026; el plazo de independencia de capital externo todavía no ha comenzado a contar porque aún no hay venta de producto reportada",
+        "q2_venta_repetida": "No verificable con las fuentes revisadas: no se encontraron clientes de pago recurrente reportados publicamente, solo centros de desarrollo para investigadores en Mountain View, Zurich y Shanghai y preordenes anunciadas del Sudo R1",
+        "q3_sustituto": "Compite contra otras plataformas de simulación y modelos fundacionales para manipulación, en particular Nvidia Isaac, que según la propia Hansen es más fuerte en locomoción que en manipulación fina; no se encontró cifra de precio de ningún sustituto en las fuentes revisadas",
+        "verdict": "No pasa la rejilla: no hay venta real documentada todavía, solo capital de inversionistas estratégicos que compran participación y no clientes que paguen por resultado; el veredicto podría cambiar cuando el Sudo R1 empiece a facturar"
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "sudoai_f1",
+          "field": "capital_raised_musd",
+          "value": 500,
+          "unit": "MUSD",
+          "as_of": "2026-04",
+          "layer": "prensa",
+          "claim": "Sudó Technology completó una ronda Pre-A de 500 millones de dólares en abril de 2026",
+          "url": "https://baike.baidu.com/en/item/Sudo%20Technology/4653637",
+          "quote": "completed its Pre-A round financing, raising $500 million",
+          "publisher": "Baidu Baike",
+          "published": "2026-04-20"
+        },
+        {
+          "id": "sudoai_f2",
+          "field": "last_valuation_musd",
+          "value": 2000,
+          "unit": "MUSD",
+          "as_of": "2026-04",
+          "layer": "prensa",
+          "claim": "La valuación de Sudo Technology superó los 2,000 millones de dólares (alrededor de 13,600 millones de yuanes) tras la ronda Pre-A",
+          "url": "https://baike.baidu.com/en/item/Sudo%20Technology/4653637",
+          "quote": "The company's valuation exceeded $2 billion (approximately RMB 13.6 billion)",
+          "publisher": "Baidu Baike",
+          "published": "2026-04-20"
+        }
+      ],
+      "relations": [],
+      "notes": "Sudo AI es poco conocida fuera de China y la información es escasa: no se encontró revenue, número de clientes, precio del Sudo R1 ni biografía verificable de Martina Hansen con una fuente primaria citable. La página de la empresa automate.org confirma su rol de cofundadora y COO y que la empresa se posiciona como 'plataforma de desarrollador' para investigadores, con centros en Mountain View, Zurich y Shanghai, pero no aporta cifras. El nombre legal registrado es Shanghai Sudo Technology Co., Ltd., representante legal Han Zheng."
+    }
+  ],
+  "people": [
+    {
+      "name": "Andrea Thomaz",
+      "aliases": [
+        "Andrea L. Thomaz"
+      ],
+      "country": "Estados Unidos",
+      "role": "CEO y cofundadora",
+      "affiliation": "Diligent Robotics (subsidiaria de Serve Robotics desde enero de 2026); profesora asociada titular en la Universidad de Texas en Austin",
+      "bio": "Obtuvo su licenciatura en Ingeniería Eléctrica y Computacional en la Universidad de Texas en Austin en 1999 y su maestría y doctorado en el mismo campo en el MIT (2002 y 2006), formándose en el MIT Media Lab en robótica social. Fue profesora en Georgia Tech desde 2007, donde dirigió el Socially Intelligent Machines Lab y desarrolló el robot Simon, y regresó a UT Austin en 2016 como profesora asociada titular, donde sigue dirigiendo el mismo laboratorio. En 2016 o 2017 (las fuentes de prensa difieren) cofundó Diligent Robotics junto con Vivian Chu para llevar el robot social Moxi a hospitales.",
+      "influence": "Diligent Robotics desplegó Moxi en más de 25 hospitales de Estados Unidos con más de 1.25 millones de entregas antes de ser adquirida por Serve Robotics en enero de 2026, donde Thomaz sigue al frente como líder de la subsidiaria. Fue reconocida como Kavli Fellow por la Academia Nacional de Ciencias de Estados Unidos, formó parte del Consejo de Asesores en Ciencia y Tecnología de la Presidencia de Estados Unidos (PCAST), apareció en la lista de 35 innovadores menores de 35 años del MIT Technology Review, en la lista Brilliant 10 de Popular Science y en la lista de los Texanos más poderosos de 2018 de Texas Monthly; dio una charla TEDx sobre robótica social. Como académica formó estudiantes en dos laboratorios (Georgia Tech y UT Austin) que hoy trabajan en robótica social y de interacción humano-robot.",
+      "facts": [
+        {
+          "id": "thomaz_f1",
+          "field": "h_index",
+          "value": 43,
+          "unit": "indice",
+          "layer": "registro",
+          "claim": "El registro de Semantic Scholar para 'A. Thomaz' (authorId 1682788), que corresponde a Andrea L. Thomaz por volumen de publicaciones y tema (robótica social, interacción humano-robot), reporta un índice h de 43",
+          "url": "https://api.semanticscholar.org/graph/v1/author/search?query=Andrea+Thomaz&fields=name,hIndex,citationCount,paperCount,affiliations",
+          "quote": "{\"authorId\": \"1682788\", \"name\": \"A. Thomaz\", \"paperCount\": 187, \"citationCount\": 7391, \"hIndex\": 43}"
+        },
+        {
+          "id": "thomaz_f2",
+          "field": "citation_count",
+          "value": 7391,
+          "unit": "citas",
+          "layer": "registro",
+          "claim": "El mismo registro de Semantic Scholar reporta 7,391 citas acumuladas en 187 articulos",
+          "url": "https://api.semanticscholar.org/graph/v1/author/search?query=Andrea+Thomaz&fields=name,hIndex,citationCount,paperCount,affiliations",
+          "quote": "{\"authorId\": \"1682788\", \"paperCount\": 187, \"citationCount\": 7391, \"hIndex\": 43}"
+        }
+      ],
+      "relations": [
+        {
+          "type": "cofundo",
+          "target": "Diligent Robotics",
+          "target_kind": "company",
+          "fact_id": "diligent_f1"
+        },
+        {
+          "type": "profesor_en",
+          "target": "University of Texas at Austin",
+          "target_kind": "actor"
+        },
+        {
+          "type": "panelista_en",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    },
+    {
+      "name": "Ali Agha",
+      "aliases": [
+        "Ali-akbar Agha-mohammadi"
+      ],
+      "country": "Estados Unidos",
+      "role": "Fundador y CEO",
+      "affiliation": "Field AI",
+      "bio": "Curso su doctorado en robótica en el MIT, donde conoció a Shayegan Omidshafiei, su futuro cofundador. Antes de Field AI trabajó en Qualcomm Research en proyectos de autonomía robótica y después pasó siete años en el Jet Propulsion Laboratory (JPL) de la NASA como investigador principal, donde dirigió el proyecto BRAILLE (la primera exploración robótica totalmente autónoma de tubos de lava) y lideró al equipo CoSTAR (JPL-MIT-Caltech-KAIST-LTU) en el DARPA Subterranean Challenge, ganando el circuito urbano de 2020. Fundó Field AI en enero de 2023 junto con Shayegan Omidshafiei (presidente y jefe científico), David Fan (CTO, también exintegrante del equipo CoSTAR) y Justin Saeheng (COO hasta 2024).",
+      "influence": "Lidero el equipo que ganó el circuito urbano del DARPA Subterranean Challenge de 2020, uno de los hitos de referencia en autonomía robótica para entornos extremos, y dirigio proyectos de exploración autónoma de cuevas de lava para la NASA. Como fundador de Field AI atrajo inversión de Jeff Bezos (Bezos Expeditions), Bill Gates, Nvidia (NVentures), Intel Capital y Khosla Ventures, llevando a la empresa a una valuación de 2,000 millones de dólares en menos de tres años. Su framework NeBula para navegación subterránea es la base técnica de Field Foundation Models, hoy licenciado a más de 30 clientes industriales.",
+      "facts": [
+        {
+          "id": "agha_f1",
+          "field": "h_index",
+          "value": 38,
+          "unit": "indice",
+          "layer": "registro",
+          "claim": "El registro de Semantic Scholar para 'Ali-akbar Agha-mohammadi' (authorId 120393937), que corresponde al investigador de JPL conocido por su trabajo en navegación subterránea y fundador de Field AI, reporta un índice h de 38",
+          "url": "https://api.semanticscholar.org/graph/v1/author/search?query=Ali%20Agha&fields=name,hIndex,citationCount,paperCount,affiliations",
+          "quote": "{\"authorId\": \"120393937\", \"name\": \"Ali-akbar Agha-mohammadi\", \"paperCount\": 129, \"citationCount\": 4601, \"hIndex\": 38}"
+        },
+        {
+          "id": "agha_f2",
+          "field": "citation_count",
+          "value": 4601,
+          "unit": "citas",
+          "layer": "registro",
+          "claim": "El mismo registro reporta 4,601 citas acumuladas en 129 articulos",
+          "url": "https://api.semanticscholar.org/graph/v1/author/search?query=Ali%20Agha&fields=name,hIndex,citationCount,paperCount,affiliations",
+          "quote": "{\"authorId\": \"120393937\", \"paperCount\": 129, \"citationCount\": 4601, \"hIndex\": 38}"
+        },
+        {
+          "id": "agha_f3",
+          "field": "jpl_tenure_years",
+          "value": 7,
+          "unit": "anios",
+          "layer": "prensa",
+          "claim": "Ali Agha tuvo un periodo de siete años en el Jet Propulsion Laboratory de la NASA antes de fundar Field AI",
+          "url": "https://research.contrary.com/company/fieldai",
+          "quote": "joining NASA's Jet Propulsion Laboratory (JPL) for a seven-year tenure as a Principal Investigator"
+        }
+      ],
+      "relations": [
+        {
+          "type": "fundo",
+          "target": "Field AI",
+          "target_kind": "company",
+          "fact_id": "fieldai_f1"
+        },
+        {
+          "type": "trabajo_en",
+          "target": "NASA Jet Propulsion Laboratory",
+          "target_kind": "actor",
+          "fact_id": "agha_f3"
+        },
+        {
+          "type": "panelista_en",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    },
+    {
+      "name": "Martina Hansen",
+      "aliases": [],
+      "country": null,
+      "role": "Cofundadora y directora de operaciones (COO)",
+      "affiliation": "Sudo AI (Sudo Technology)",
+      "bio": "Es cofundadora y directora de operaciones de Sudo AI, empresa con sede en Shanghai que construye modelos fundacionales para manipulación robótica entrenados en entornos simulados a gran escala. Agregadores no primarios (RocketReach, perfiles de LinkedIn no accesibles en esta sesión) sugieren una maestría en administración de Harvard Business School, una licenciatura en Economía e Historia de Columbia University y experiencia previa en Verity y Covariant, pero esta sesión no pudo confirmar esos datos con una fuente primaria citable: se dejan fuera de los hechos verificados y se marcan como brecha.",
+      "influence": "Como vocera de Sudo AI, articulo públicamente que la empresa no es una compañía de robots sino 'la plataforma de desarrollador que permite a muchas empresas de robótica construir más rápido', y que su simulador supera a Nvidia Isaac en tareas de manipulación fina aunque Isaac es más fuerte en locomoción. No se encontraron citas académicas, consejos directivos ni otros canales de influencia documentados en esta sesión.",
+      "facts": [],
+      "relations": [
+        {
+          "type": "cofundo",
+          "target": "Sudo AI",
+          "target_kind": "company",
+          "fact_id": "sudoai_f1"
+        },
+        {
+          "type": "panelista_en",
+          "target": "IROS 2026 Start-ups and Entrepreneurship",
+          "target_kind": "event"
+        }
+      ]
+    }
+  ],
+  "segment_facts": [
+    {
+      "id": "seg_f1",
+      "field": "panel_schedule",
+      "value": 0,
+      "unit": "n/a",
+      "as_of": "2026-09-28",
+      "layer": "empresa",
+      "claim": "El panel plenario 'Start-ups and Entrepreneurship' de IROS 2026 se realizo el lunes 28 de septiembre de 2026 de 1:30 a 2:30 pm en el Hall C del David L. Lawrence Convention Center de Pittsburgh",
+      "url": "https://2026.ieee-iros.org/program/program-overview/",
+      "quote": "Plenary Panel Start-ups and Entrepreneurship",
+      "publisher": "IEEE/RSJ IROS 2026 (sitio oficial)",
+      "published": "2026-09"
+    }
+  ],
+  "voices": [
+    {
+      "id": "voice_1",
+      "entity": "Field AI",
+      "layer": "operador",
+      "stance": "positiva",
+      "claim": "El cliente DPR Construction documentó un uso extenso de la tecnología de Field AI: más de 45,000 fotos capturadas, cuatro pisos completos mapeados y 500,000 pies cuadrados de interiores escaneados hacia noviembre de 2025",
+      "url": "https://research.contrary.com/company/fieldai",
+      "quote": "45K+ photos captured for documentation and analysis, four full floors mapped, 125K square feet of documented roofing, and 500K square feet of scanned interiors",
+      "publisher": "Contrary Research (citando a DPR Construction)",
+      "published": "2026-06"
+    }
+  ],
+  "gaps": [
+    "No se pudo verificar de forma independiente, con una fuente pública indexada, el listado exacto de panelistas del panel 'Start-ups and Entrepreneurship' de IROS 2026. Se confirmó que el panel existe, su fecha (lunes 28 de septiembre de 2026), horario (1:30 a 2:30 pm) y sala (Hall C) vía el sitio oficial de IROS 2026 y AIhub, pero la página de detalle de panelistas es dinámica y no quedó indexada en los motores de búsqueda consultados.",
+    "No se encontro revenue total, margen bruto ni ganancia neta publicados para Diligent Robotics, solo el rango estimado de ingreso por hospital.",
+    "No se encontró el número exacto de clientes de Field AI en una fuente primaria propia (la cifra de '30 clientes' viene de reportes de Business Insider citados por terceros; el artículo original no pudo consultarse directamente porque estaba bloqueado).",
+    "No se encontró revenue, número de clientes, precio del robot Sudo R1 ni fecha de lanzamiento comercial para Sudo AI.",
+    "No se pudo confirmar con una fuente primaria la biografía educativa y laboral previa de Martina Hansen (MBA de Harvard, licenciatura de Columbia, pasos por Verity y Covariant); solo apareció en agregadores de datos de contacto que no se pudieron leer completos en esta sesión (bloqueados por verificación anti-bot).",
+    "No se encontró en Semantic Scholar un registro de autor claramente atribuible a Martina Hansen (la búsqueda devolvió cero resultados), consistente con un perfil más empresarial que académico.",
+    "Existe una discrepancia de fuentes de prensa sobre el año de fundación de Diligent Robotics (2016 según Wikipedia, 2017 según TechCrunch) y sobre su capital total levantado (100 millones según Robotics and Automation News, 75 millones según TechCrunch, ambas notas de la misma semana)."
+  ]
+}

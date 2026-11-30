@@ -1,0 +1,20 @@
+[
+  {"id": "quien_paga", "segment": "conduccion autonoma", "title": "La tecnología no explica quién gana; lo decide quién paga",
+   "body": "Mobileye vendió a quien ya fabricaba autos y llegó a cliente que paga; Waymo tardó años en cobrar por viaje. La pregunta útil no es qué tan buena es la tecnología, sino quién la paga y desde cuándo.",
+   "entities": ["Mobileye", "Waymo", "Velodyne"], "source": "semanas 1 y 2"},
+  {"id": "capital_tiempo", "segment": "brazos colaborativos", "title": "El capital paciente compra tiempo, no el desenlace",
+   "body": "Rethink Robotics tuvo mucho capital y cerró; Universal Robots consumió poco y fue rentable. Boston Dynamics tiene a Hyundai detrás y pierde más cada año. El dinero alarga la espera, no la cierra.",
+   "entities": ["Rethink Robotics", "Universal Robots", "Boston Dynamics"], "source": "semanas 3 y 4"},
+  {"id": "venta_repetida", "segment": "inspeccion y campo", "title": "La venta que se repite es el servicio, no el robot",
+   "body": "Quien cobra de forma recurrente vende el dato o el software que opera al robot, como Gecko o Energy Robotics. El robot es el vehículo de la venta.",
+   "entities": ["Gecko Robotics", "Energy Robotics", "Field AI"], "source": "semanas 7 y 8"},
+  {"id": "cuerpo_barato", "segment": "cuadrupedos", "title": "El cuerpo del robot ya es barato; lo que se cobra va encima",
+   "body": "Un cuadrúpedo de consumo cuesta una fracción de Spot, pero el industrial sigue igual de caro: la diferencia es prepararlo para trabajar en una planta. Por eso el capital grande paga software y modelos, no robots.",
+   "entities": ["Unitree", "Boston Dynamics", "Deep Robotics"], "source": "semanas 7 y 8"},
+  {"id": "universidad", "segment": "cuadrupedos", "title": "La universidad es puerta de entrada, no mercado",
+   "body": "Unitree empezó vendiendo a universidades y siguió bajando el precio hasta llegar a la industria. Franka Emika hizo el brazo estándar de laboratorio y quebró: se quedó en la puerta.",
+   "entities": ["Unitree", "Franka Emika"], "source": "semanas 2, 7 y 8"},
+  {"id": "venta_salida", "segment": "cuadrupedos", "title": "Quien no cierra la espera solo termina dentro de quien tiene al cliente",
+   "body": "Ghost Robotics terminó en un contratista de defensa, RIVR en Amazon y Diligent en Serve Robotics, aunque Diligent ya cobraba cada año a hospitales. Una venta repetida no basta si el margen no paga la estructura.",
+   "entities": ["Ghost Robotics", "RIVR", "Diligent Robotics"], "source": "semanas 7 y 8"}
+]

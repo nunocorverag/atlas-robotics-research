@@ -1,0 +1,25 @@
+# Models are reached only through local binaries logged in with subscriptions. No API keys.
+[models]
+basic = "qwen3.5:9b"            # Ollama: answers and summaries from facts already in the base
+embedding = "embeddinggemma:300m"
+advanced = "claude"             # web research backend: claude, codex or agy
+ocr = "haiku"
+claude = "sonnet"
+codex = "gpt-5.6-terra"
+agy = "gemini-3.8-flash-high"
+
+[retrieval]
+keyword_weight = 0.65
+semantic_weight = 0.35
+
+[report]
+author = "Gustavo Alexander Nuño Corvera"
+reference_docx = ""
+
+[research]
+max_entities = 3                # companies researched per job
+timeout_seconds = 900           # per model call
+
+[verifier]
+request_timeout_seconds = 25
+max_workers = 4

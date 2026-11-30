@@ -1,0 +1,11 @@
+[
+  {"id": 1, "name": "Un cliente que paga caro en poco volumen mientras el producto madura", "requires": "Un cliente dispuesto a pagar caro y esperar", "no_capital": false, "source": {"file": "week_04/semana_4.md", "quote": "un cliente que paga caro en poco volumen mientras el producto madura"}},
+  {"id": 2, "name": "Un dueño con bolsillo propio", "requires": "Un dueño que decide esperar", "no_capital": false, "source": {"file": "week_04/semana_4.md", "quote": "un dueño con bolsillo propio"}},
+  {"id": 3, "name": "Un precio bajado a propósito para comprar volumen", "requires": "Capital para sostener el precio y volumen", "no_capital": false, "source": {"file": "week_04/semana_4.md", "quote": "un precio bajado a propósito para comprar volumen"}},
+  {"id": 4, "name": "Vender la espera empaquetada cobrando por resultado", "requires": "Margen positivo por unidad", "no_capital": false, "source": {"file": "week_04/semana_4.md", "quote": "vender la espera empaquetada cobrando por resultado"}},
+  {"id": 5, "name": "Comprar al cliente", "requires": "Capital para adquirir el negocio de servicios", "no_capital": false, "source": {"file": "week_04/semana_4.md", "quote": "Comprar al cliente"}},
+  {"id": 6, "name": "Dinero no dilutivo que no es cliente ni es dueño", "requires": "Financiamiento no dilutivo", "no_capital": false, "source": {"file": "week_04/semana_4.md", "quote": "Dinero no dilutivo que no es cliente ni es dueño"}},
+  {"id": 7, "name": "Servicios que financian el producto", "requires": "Servicios vendibles desde el primer mes", "no_capital": true, "source": {"file": "week_04/semana_4.md", "quote": "Servicios que financian el producto"}},
+  {"id": 8, "name": "Venderle la herramienta a quien está esperando", "requires": "Clientes que ya levantaron capital", "no_capital": true, "source": {"file": "week_04/semana_4.md", "quote": "Venderle la herramienta a quien está esperando"}},
+  {"id": "false", "name": "Salir a bolsa antes de tener el producto", "requires": "Capital público que parece paciente", "no_capital": false, "false_method": true, "source": {"file": "week_04/semana_4.md", "quote": "Salir a bolsa antes de tener el producto"}}
+]

@@ -1,0 +1,171 @@
+{
+  "batch": "data_service_construction_oct2026",
+  "researched_at": "2026-11-05",
+  "segment_label": null,
+  "summary": "Las rondas de octubre de 2026 caen en tres lugares: datos para entrenar robots (Mecka, Preload), robots rentados con cuota mensual (Ultra) y obra (Bedrock, ICON, Origin, Dusty). En datos y renta alguien paga antes de que exista la autonomía completa. En obra, la cifra de contrato más grande documentada es del Estado.",
+  "companies": [
+    {
+      "name": "Mecka", "aliases": ["Mecka AI"], "segment": "herramientas para robotica", "country": null, "founded_year": null, "status": "privada", "outcome": "abierta",
+      "who_pays": "Laboratorios de robótica de frontera y grandes tecnológicas que compran datos de entrenamiento",
+      "business_model": "Venta de datos en primera persona capturados con sensores corporales y iPhone; agrega una capa de despliegue comercial",
+      "products": [],
+      "grid": {
+        "q1_plazo": "La empresa no espera a que el robot funcione: cobra mientras los laboratorios entrenan.",
+        "q2_venta_repetida": "Declara ritmo anual de ingresos arriba de 100 millones de dólares en junio de 2026, cifra de la empresa. Falta saber cuánto se concentra en pocos clientes.",
+        "q3_sustituto": "Teleoperación propia, simulación y captura interna de cada laboratorio.",
+        "q4_margen": null,
+        "verdict": "Parcial: vende la herramienta a quien espera, con ingresos declarados y sin margen público.",
+        "verdict_class": "parcial"
+      },
+      "method_ids": [8],
+      "facts": [
+        {"id": "mecka_f1", "field": "capital_raised_musd", "value": 60, "unit": "MUSD", "as_of": "2026-10", "layer": "prensa", "claim": "Serie B de 60 millones de dólares liderada por Sequoia", "url": "https://betakit.com/mecka-ai-reveals-60-million-usd-series-b-round-backed-by-sequoia-nvidia/", "quote": "raised a $60-million USD ($86-million CAD) Series B round led by Silicon Valley’s Sequoia Capital", "publisher": "BetaKit", "published": "2026-10-07"},
+        {"id": "mecka_f2", "field": "revenue_run_rate_musd", "value": 100, "unit": "MUSD", "as_of": "2026-06", "layer": "empresa", "claim": "La empresa declara superar 100 millones de dólares de ritmo anual en junio", "url": "https://betakit.com/mecka-ai-reveals-60-million-usd-series-b-round-backed-by-sequoia-nvidia/", "quote": "surpassed a $100-million USD run-rate in June", "publisher": "BetaKit", "published": "2026-10-07"}
+      ],
+      "relations": [],
+      "notes": "Dos rondas distintas de 60 millones: Serie A acumulada liderada por Framework (junio) y Serie B liderada por Sequoia (octubre)."
+    },
+    {
+      "name": "Preload", "aliases": [], "segment": "herramientas para robotica", "country": null, "founded_year": null, "status": "privada", "outcome": "abierta",
+      "who_pays": "Laboratorios de IA, empresas de robótica, cirujanos y equipos industriales, según su sitio",
+      "business_model": "Captura de video, tacto y fuerza con cámara, guante y brazalete para entrenar robots",
+      "products": [],
+      "grid": {"q1_plazo": null, "q2_venta_repetida": null, "q3_sustituto": "Video sin fuerza ni contacto.", "q4_margen": null, "verdict": null, "verdict_class": "sin base"},
+      "method_ids": [8],
+      "facts": [
+        {"id": "preload_f1", "field": "positioning", "value": null, "unit": null, "as_of": "2026-11", "layer": "empresa", "claim": "Sostiene que el video solo no captura lo físico del mundo", "url": "https://preload.ai/", "quote": "Video captures only what a camera can see", "publisher": "Preload", "published": null}
+      ],
+      "relations": [],
+      "notes": null
+    },
+    {
+      "name": "Ultra", "aliases": ["Ultra Robotics"], "segment": "logistica y almacen", "country": "Estados Unidos", "founded_year": null, "status": "privada", "outcome": "abierta",
+      "who_pays": "Almacenes que pagan integración inicial y cuota mensual",
+      "business_model": "Robots en renta: integración más cuota mensual de soporte de hardware y software; operadores humanos intervienen cuando el modelo falla",
+      "products": [{"name": "OP1", "price_usd": null, "price_fact_id": null, "notes": "Estacionario; precio no publicado"}],
+      "grid": {
+        "q1_plazo": "Cobra desde la instalación; el humano cubre lo que el modelo no resuelve.",
+        "q2_venta_repetida": "Sí en la forma de cobro: cuota mensual. Más de medio millón de pedidos empacados según la empresa.",
+        "q3_sustituto": "Empacador humano en estación de trabajo.",
+        "q4_margen": "Ingresos no publicados.",
+        "verdict": "Parcial: la venta se repite por contrato, sin datos para saber si la cuota paga la estructura.",
+        "verdict_class": "parcial"
+      },
+      "method_ids": [4],
+      "facts": [
+        {"id": "ultra_f1", "field": "capital_raised_musd", "value": 50, "unit": "MUSD", "as_of": "2026-10", "layer": "prensa", "claim": "Serie A de 50 millones de dólares", "url": "https://www.humanoidsdaily.com/news/ultra-50-million-series-a-warehouse-robots-physical-intelligence", "quote": "Ultra has raised a $50 million Series A", "publisher": "Humanoids Daily", "published": "2026-10-09"},
+        {"id": "ultra_f2", "field": "autonomy_pct", "value": 96.4, "unit": "%", "as_of": "2026-10", "layer": "empresa", "claim": "Reporta un turno completo con 96.4 por ciento de autonomía", "url": "https://www.humanoidsdaily.com/news/ultra-50-million-series-a-warehouse-robots-physical-intelligence", "quote": "Ultra reported a full shift at 96.4% autonomy", "publisher": "Humanoids Daily", "published": "2026-10-09"},
+        {"id": "ultra_f3", "field": "pricing_model", "value": null, "unit": null, "as_of": "2026-10", "layer": "prensa", "claim": "Cuota inicial de integración y cargos mensuales de soporte", "url": "https://www.humanoidsdaily.com/news/ultra-50-million-series-a-warehouse-robots-physical-intelligence", "quote": "an initial integration fee followed by monthly hardware and software support charges", "publisher": "Humanoids Daily", "published": "2026-10-09"}
+      ],
+      "relations": [{"type": "usa_modelo_de", "target": "Physical Intelligence", "fact_id": null}],
+      "notes": null
+    },
+    {
+      "name": "Bedrock Robotics", "aliases": [], "segment": "construccion", "country": "Estados Unidos", "founded_year": 2024, "status": "privada", "outcome": "abierta",
+      "who_pays": "Contratistas de movimiento de tierra; capital de riesgo paga la espera",
+      "business_model": "Kit que vuelve autónomas a excavadoras existentes",
+      "products": [{"name": "Bedrock Operator", "price_usd": null, "price_fact_id": null, "notes": "Forma de cobro no publicada"}],
+      "grid": {
+        "q1_plazo": "Casi 1,000 millones de dólares levantados desde 2024, con obra comercial apenas en 2026.",
+        "q2_venta_repetida": null,
+        "q3_sustituto": "Operador humano de excavadora.",
+        "q4_margen": null,
+        "verdict": null,
+        "verdict_class": "sin base"
+      },
+      "method_ids": [],
+      "facts": [
+        {"id": "bedrock_f1", "field": "capital_raised_musd", "value": 600, "unit": "MUSD", "as_of": "2026-10", "layer": "prensa", "claim": "Serie C de 600 millones de dólares", "url": "https://techcrunch.com/2026/10/26/this-startups-self-driving-excavators-help-dig-up-600m-in-new-funding/", "quote": "Bedrock Robotics has raised $600 million", "publisher": "TechCrunch", "published": "2026-10-26"},
+        {"id": "bedrock_f2", "field": "valuation_musd", "value": 4100, "unit": "MUSD", "as_of": "2026-10", "layer": "prensa", "claim": "Valuación de 4,100 millones de dólares", "url": "https://techcrunch.com/2026/10/26/this-startups-self-driving-excavators-help-dig-up-600m-in-new-funding/", "quote": "at $4.1 billion", "publisher": "TechCrunch", "published": "2026-10-26"}
+      ],
+      "relations": [],
+      "notes": "La ronda de 600 millones es Serie C, no Serie A."
+    },
+    {
+      "name": "ICON", "aliases": ["ICON Technology"], "segment": "construccion", "country": "Estados Unidos", "founded_year": null, "status": "privada", "outcome": "abierta",
+      "who_pays": "Ejército de Estados Unidos, NASA y clientes de vivienda y construcción no residencial",
+      "business_model": "Impresión 3D de edificios y sistema robótico multinivel Titan",
+      "products": [],
+      "grid": {
+        "q1_plazo": "Contratos públicos ayudan a pagar la espera.",
+        "q2_venta_repetida": "Más de 270 construcciones, sin dato de cuántas se repiten con el mismo cliente.",
+        "q3_sustituto": "Construcción convencional.",
+        "q4_margen": null,
+        "verdict": null,
+        "verdict_class": "sin base"
+      },
+      "method_ids": [1, 6],
+      "facts": [
+        {"id": "icon_f1", "field": "capital_raised_musd", "value": 200, "unit": "MUSD", "as_of": "2026-10", "layer": "prensa", "claim": "Serie D de 200 millones de dólares", "url": "https://www.constructiondive.com/news/3d-printing-giant-icon-raises-funding/833001/", "quote": "raised $200 million in a Series D funding round", "publisher": "Construction Dive", "published": "2026-10-14"},
+        {"id": "icon_f2", "field": "structures_built", "value": 270, "unit": "construcciones", "as_of": "2026-10", "layer": "prensa", "claim": "Más de 270 casas y estructuras", "url": "https://www.constructiondive.com/news/3d-printing-giant-icon-raises-funding/833001/", "quote": "more than 270 homes and structures", "publisher": "Construction Dive", "published": "2026-10-14"},
+        {"id": "icon_f3", "field": "public_contract_musd", "value": 62.8, "unit": "MUSD", "as_of": "2026-01", "layer": "prensa", "claim": "Contrato del Ejército por 62.8 millones de dólares para 10 barracas en Fort Bliss", "url": "https://www.constructiondive.com/news/3d-printing-giant-icon-raises-funding/833001/", "quote": "$62.8 million", "publisher": "Construction Dive", "published": "2026-10-14"},
+        {"id": "icon_f4", "field": "public_contract_musd", "value": 57.2, "unit": "MUSD", "as_of": "2022", "layer": "prensa", "claim": "NASA otorgó 57.2 millones de dólares para investigar impresión con regolito lunar", "url": "https://www.constructiondive.com/news/3d-printing-giant-icon-raises-funding/833001/", "quote": "$57.2 million", "publisher": "Construction Dive", "published": "2026-10-14"}
+      ],
+      "relations": [],
+      "notes": null
+    },
+    {
+      "name": "Origin", "aliases": ["Origin Robotics"], "segment": "construccion", "country": "Estados Unidos", "founded_year": 2025, "status": "privada", "outcome": "abierta",
+      "who_pays": "Capital de riesgo; contratistas de acabado en pilotos",
+      "business_model": "Robot OG-1 para acabado de muros interiores; forma de cobro no publicada",
+      "products": [{"name": "OG-1", "price_usd": null, "price_fact_id": null, "notes": "Precio no publicado"}],
+      "grid": {
+        "q1_plazo": "Pilotos con meta de 150 despliegues a finales de 2027.",
+        "q2_venta_repetida": null,
+        "q3_sustituto": "Cuadrilla de acabado; la empresa afirma ir 3 veces más rápido.",
+        "q4_margen": null,
+        "verdict": null,
+        "verdict_class": "sin base"
+      },
+      "method_ids": [],
+      "facts": [
+        {"id": "origin_f1", "field": "capital_raised_musd", "value": 20, "unit": "MUSD", "as_of": "2026-10", "layer": "prensa", "claim": "20 millones de dólares en total", "url": "https://pulse2.com/origin-20-million-funding/", "quote": "$20 million in total funding", "publisher": "Pulse 2.0", "published": "2026-10-15"},
+        {"id": "origin_f2", "field": "deployment_target", "value": 150, "unit": "despliegues", "as_of": "2027-12", "layer": "empresa", "claim": "Meta de 150 despliegues a finales de 2027", "url": "https://theoutpost.ai/news-story/origin-raises-20-million-to-scale-construction-robots-targets-150-deployments-by-2027-32242/", "quote": "150 deployments by the end of 2027", "publisher": "The Outpost", "published": "2026-10"}
+      ],
+      "relations": [],
+      "notes": null
+    },
+    {
+      "name": "Dusty Robotics", "aliases": [], "segment": "construccion", "country": "Estados Unidos", "founded_year": null, "status": "privada", "outcome": "abierta",
+      "who_pays": "Constructoras y subcontratistas que imprimen el trazo en piso",
+      "business_model": "Hardware, software y servicios para imprimir planos en el piso",
+      "products": [{"name": "FieldPrinter", "price_usd": null, "price_fact_id": null, "notes": "Precio no publicado"}],
+      "grid": {"q1_plazo": null, "q2_venta_repetida": null, "q3_sustituto": "Cuadrilla que traza a mano.", "q4_margen": null, "verdict": null, "verdict_class": "sin base"},
+      "method_ids": [],
+      "facts": [
+        {"id": "dusty_f1", "field": "capital_raised_musd", "value": 45, "unit": "MUSD", "as_of": "2022-05", "layer": "empresa", "claim": "Serie B de 45 millones de dólares en mayo de 2022", "url": "https://businesswire.com/news/%68ome/20220510005058/en/5207333/Dusty-Robotics-Raises-45M-Announces-the-Industry%E2%80%99s-First-Hardware-Software-and-Services-Solution-to-Eliminate-Construction-Errors-Through-Advanced-Robotics", "quote": "$45M", "publisher": "Business Wire", "published": "2022-05-10"}
+      ],
+      "relations": [],
+      "notes": "No se encontró ronda posterior a 2022."
+    },
+    {
+      "name": "RobStride Dynamics", "aliases": ["灵足时代", "RobStride"], "segment": "componentes", "country": "China", "founded_year": null, "status": "privada", "outcome": "abierta",
+      "who_pays": "Fabricantes de robots y desarrolladores que compran articulaciones",
+      "business_model": "Módulos de articulación; cerca de 30 por ciento de ingresos viene de venta a desarrolladores",
+      "products": [],
+      "grid": {
+        "q1_plazo": "No exige plazo propio: vende el componente a quien arma el robot.",
+        "q2_venta_repetida": "Sí declarada: abastece a cerca de la mitad de las empresas chinas de inteligencia encarnada, según la nota.",
+        "q3_sustituto": "Articulaciones internas de cada fabricante y competidores chinos.",
+        "q4_margen": null,
+        "verdict": "Parcial: venta repetida declarada y sin margen público.",
+        "verdict_class": "parcial"
+      },
+      "method_ids": [8],
+      "facts": [
+        {"id": "robstride_f1", "field": "market_coverage", "value": null, "unit": null, "as_of": "2025-09", "layer": "empresa", "claim": "Abastece a cerca de la mitad de las empresas chinas de inteligencia encarnada", "url": "https://amp.kr-asia.com/robstride-builds-the-joints-that-keep-chinas-robots-moving-and-a-thriving-industry-around-them", "quote": "has supplied nearly half of embodied intelligence companies in China", "publisher": "KrASIA", "published": "2025-09-17"},
+        {"id": "robstride_f2", "field": "retail_revenue_share_pct", "value": 30, "unit": "%", "as_of": "2025-09", "layer": "empresa", "claim": "Cerca de 30 por ciento de los ingresos viene de venta a desarrolladores", "url": "https://amp.kr-asia.com/robstride-builds-the-joints-that-keep-chinas-robots-moving-and-a-thriving-industry-around-them", "quote": "Nearly 30% of RobStride's revenue already comes from retail sales to developers", "publisher": "KrASIA", "published": "2025-09-17"}
+      ],
+      "relations": [],
+      "notes": null
+    }
+  ],
+  "people": [],
+  "segment_facts": [],
+  "voices": [],
+  "gaps": [
+    "Forma de cobro de Bedrock, Origin y precio de FieldPrinter: no publicados.",
+    "Built Robotics: no se encontró información actualizada con fuente.",
+    "Margen de Mecka y Ultra: no publicado."
+  ]
+}

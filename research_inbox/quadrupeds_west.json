@@ -1,0 +1,667 @@
+{
+  "batch": "quadrupeds_west",
+  "researched_at": "2026-09-24",
+  "segment_label": "Cuadrupedos",
+  "summary": "En cuadrúpedos occidentales y coreanos, el que paga casi siempre es un conglomerado con bolsillo profundo (Hyundai, LIG Nex1, Samsung, Amazon), no el cliente final. Boston Dynamics lleva cinco años de pérdidas crecientes bajo Hyundai (528,400 millones de wones solo en 2025, acumulado cercano a 1.7 billones de wones desde 2021) y su salida a bolsa se pospuso más allá de 2027, la prueba más dura de que el plazo que exige la unidad todavía no termina. ANYbotics es el caso opuesto: más de 150 millones de dólares levantados en rondas sucesivas, más de 200 unidades ANYmal enviadas y clientes industriales que documentan ahorros medibles, lo que sugiere que ahí la venta sí empieza a repetirse. Ghost Robotics y RIVR (ex Swiss-Mile) muestran la salida por adquisición como forma de comprar tiempo: LIG Nex1 pagó 240 millones de dólares por 60% de Ghost Robotics en 2024, y Amazon compró RIVR en 2026 sin revelar el precio tras una valuación de 110 millones en 2024. Rainbow Robotics confirma el patrón: Samsung y otros grandes compradores industriales financian con cientos de millones de dólares en participaciones, no los clientes de los robots.",
+  "companies": [
+    {
+      "name": "Boston Dynamics",
+      "aliases": [
+        "Boston Dynamics Inc."
+      ],
+      "segment": "cuadrupedos",
+      "country": "Estados Unidos",
+      "founded_year": 1992,
+      "status": "division",
+      "outcome": "abierta",
+      "who_pays": "Hyundai Motor Group como matriz (80% adquirido de SoftBank en 2020-2021, 100% tras la compra de la participación restante en 2026); los clientes de Spot son gobiernos, fuerzas de seguridad e industria (petróleo y gas, minería, construcción)",
+      "business_model": "Venta de robot Spot más licencias de software anuales (autonomía, Orbit, Scout); brazo Stretch para logística y retail; humanoide Atlas en desarrollo, sin ingresos reportados",
+      "products": [
+        {
+          "name": "Spot Explorer Kit",
+          "price_usd": 74500,
+          "price_fact_id": "bd_f1",
+          "notes": "Precio de lanzamiento comercial en 2020; procuraciones públicas recientes muestran unidades configuradas entre 150000 y 375000 dólares"
+        },
+        {
+          "name": "Spot software license (autonomia)",
+          "price_usd": 3600,
+          "price_fact_id": "bd_f7",
+          "notes": "Licencia anual de nivel basico por robot"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Al menos 5 años bajo el dueño actual (2021-2025) sin llegar a rentabilidad: pérdida de 528,400 millones de wones solo en 2025 y pérdida acumulada de casi 1.7 billones de wones desde 2021, equivalente a unos 1,260 millones de dólares.",
+        "q2_venta_repetida": "Parcialmente. Spot supera las 1,500 a 2,000 unidades desplegadas y factura por licencias de software recurrentes, pero la empresa completa sigue quemando caja más rápido de lo que factura, según su propio memo interno de diciembre 2024.",
+        "q3_sustituto": "Inspector humano, drones y cámaras fijas en plantas industriales; en seguridad, guardias humanos y cámaras de CCTV. Spot compite en el rango de 75,000 a 120,000 dólares por unidad más 15,000 a 25,000 dólares anuales de software.",
+        "verdict": "No pasa la rejilla todavía: el plazo sigue abierto después de cinco años de pérdidas bajo un dueño con bolsillo muy profundo (Hyundai), y la salida a bolsa planeada para 2027 se pospuso precisamente por esas pérdidas."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "bd_f1",
+          "field": "unit_price_usd",
+          "value": 74500,
+          "unit": "USD",
+          "as_of": "2020-06",
+          "layer": "prensa",
+          "claim": "Precio de lanzamiento del Spot Explorer Kit en la tienda en linea de Boston Dynamics",
+          "url": "https://spectrum.ieee.org/boston-dynamics-spot-robot-dog-now-available",
+          "quote": "You can now order a Spot Explorer Kit from the Boston Dynamics online store for US $74,500",
+          "publisher": "IEEE Spectrum",
+          "published": "2020-06-16"
+        },
+        {
+          "id": "bd_f2",
+          "field": "acquisition_price_musd",
+          "value": 880,
+          "unit": "MUSD",
+          "as_of": "2020-12",
+          "layer": "prensa",
+          "claim": "Hyundai pagó unos 880 millones de dólares por la participación mayoritaria de Boston Dynamics comprada a SoftBank",
+          "url": "https://www.therobotreport.com/hyundai-completes-acquisition-controlling-stake-boston-dynamics/",
+          "quote": "Hyundai paid about $880 million to acquire the controlling stake from Softbank, valuing Boston Dynamics at $1.1 billion.",
+          "publisher": "The Robot Report",
+          "published": "2021-06-21"
+        },
+        {
+          "id": "bd_f3",
+          "field": "last_valuation_musd",
+          "value": 1100,
+          "unit": "MUSD",
+          "as_of": "2020-12",
+          "layer": "empresa",
+          "claim": "El acuerdo valoro a Boston Dynamics en 1,100 millones de dólares",
+          "url": "https://www.prnewswire.com/news-releases/hyundai-motor-group-to-acquire-controlling-interest-in-boston-dynamics-from-softbank-group-opening-a-new-chapter-in-the-robotics-and-mobility-industry-301191028.html",
+          "quote": "Hyundai Motor Group will acquire a controlling interest in Boston Dynamics in a deal that values the mobile robot firm at $1.1 billion.",
+          "publisher": "PR Newswire (comunicado conjunto Hyundai Motor Group)",
+          "published": "2020-12-11"
+        },
+        {
+          "id": "bd_f4",
+          "field": "acquisition_stake_pct",
+          "value": 80,
+          "unit": "%",
+          "as_of": "2020-12",
+          "layer": "empresa",
+          "claim": "Hyundai adquiere aproximadamente 80% de Boston Dynamics; SoftBank retiene 20%",
+          "url": "https://www.prnewswire.com/news-releases/hyundai-motor-group-to-acquire-controlling-interest-in-boston-dynamics-from-softbank-group-opening-a-new-chapter-in-the-robotics-and-mobility-industry-301191028.html",
+          "quote": "SoftBank, through one of its affiliates, will retain an approximately 20% stake.",
+          "publisher": "PR Newswire (comunicado conjunto Hyundai Motor Group)",
+          "published": "2020-12-11",
+          "derivation": "100 menos el 20 por ciento que retiene SoftBank"
+        },
+        {
+          "id": "bd_f5",
+          "field": "net_loss_mkrw_2025",
+          "value": 528400,
+          "unit": "MKRW",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Pérdida de Boston Dynamics en 2025: 528.4 mil millones de wones, según un documento de Hyundai Glovis",
+          "url": "https://cyprus-mail.com/2026/09/20/humanoid-robot-firm-boston-dynamics-faces-delayed-public-listing",
+          "quote": "Boston Dynamics recorded a 2025 loss of 528.4 billion won, according to a filing from Hyundai Glovis, which holds a stake of about 11 per cent in the company.",
+          "publisher": "Reuters vía Cyprus Mail",
+          "published": "2026-09-20",
+          "usd_value": null
+        },
+        {
+          "id": "bd_f6",
+          "field": "cumulative_net_loss_mkrw",
+          "value": 1700000,
+          "unit": "MKRW",
+          "as_of": "2021-2025",
+          "layer": "prensa",
+          "claim": "Pérdidas acumuladas de 2021 a 2025: cerca de 1.7 billones de wones",
+          "url": "https://cyprus-mail.com/2026/09/20/humanoid-robot-firm-boston-dynamics-faces-delayed-public-listing",
+          "quote": "Total losses from 2021 through 2025 totalled nearly 1.7 trillion won.",
+          "publisher": "Reuters vía Cyprus Mail",
+          "published": "2026-09-20",
+          "usd_value": null
+        },
+        {
+          "id": "bd_f7",
+          "field": "component_price_usd",
+          "value": 3600,
+          "unit": "USD/ano",
+          "as_of": "2026",
+          "layer": "prensa",
+          "claim": "La licencia básica de autonomía de Spot cuesta desde 3,600 dólares al año por robot",
+          "url": "https://support.bostondynamics.com/s/article/Spot-Licenses-72041",
+          "quote": "Advanced autonomy and cloud-inspection analytics run on tiered licenses that start at $3,600 per year for a single robot.",
+          "publisher": "Boston Dynamics Support (via resena RobotSourced)",
+          "published": "2026"
+        },
+        {
+          "id": "bd_f8",
+          "field": "layoffs_headcount",
+          "value": 45,
+          "unit": "personas",
+          "as_of": "2024-12",
+          "layer": "empresa",
+          "claim": "Boston Dynamics despidio a 45 empleados, 5% de su plantilla, por quema de caja",
+          "url": "https://www.robotics247.com/article/boston_dynamics_lays_off_45_employees_across_company",
+          "quote": "Boston Dynamics made the 'extremely difficult' decision to lay off 45 employees across the company to support 'long-term profitability goals'",
+          "publisher": "Robotics 24/7",
+          "published": "2024-12-14"
+        },
+        {
+          "id": "bd_f9",
+          "field": "layoffs_reason_quote",
+          "value": null,
+          "unit": null,
+          "as_of": "2024-12",
+          "layer": "empresa",
+          "claim": "La propia empresa admitió que quema caja más rápido de lo que factura",
+          "url": "https://finance.yahoo.com/news/robotics-company-boston-dynamics-lays-163022750.html",
+          "quote": "We are also burning through cash at a rate that exceeds our commercial progress to date and we need to streamline our operations and production processes to support sustainable growth",
+          "publisher": "Yahoo Finance (memo interno citado)",
+          "published": "2025-01-03"
+        },
+        {
+          "id": "bd_f10",
+          "field": "employees_growth_factor",
+          "value": 4,
+          "unit": "x desde 2021",
+          "as_of": "2024-12",
+          "layer": "prensa",
+          "claim": "La plantilla de Boston Dynamics crecio casi cuatro veces desde 2021 bajo Hyundai, antes de los recortes",
+          "url": "https://finance.yahoo.com/news/robotics-company-boston-dynamics-lays-163022750.html",
+          "quote": "The company, owned by Hyundai Motor Group, has grown its workforce nearly fourfold since 2021.",
+          "publisher": "Yahoo Finance",
+          "published": "2025-01-03"
+        },
+        {
+          "id": "bd_f11",
+          "field": "units_deployed",
+          "value": 1500,
+          "unit": "unidades",
+          "as_of": "2025",
+          "layer": "empresa",
+          "claim": "Spot supera las 1,500 unidades en manos de clientes",
+          "url": "https://bostondynamics.com/blog/doing-more-with-spot/",
+          "quote": "With over 1,500 robots in customer hands today, Spot is described as a dependable coworker that delivers consistent results.",
+          "publisher": "Boston Dynamics blog",
+          "published": "2025"
+        },
+        {
+          "id": "bd_f12",
+          "field": "police_unit_price_usd",
+          "value": 375000,
+          "unit": "USD",
+          "as_of": "2023",
+          "layer": "operador",
+          "claim": "El alcalde de Nueva York adquirió dos unidades Spot por unos 750,000 dólares en total, pagados con fondos de decomisos de activos",
+          "url": "https://www.gadgetreview.com/ice-plans-to-spend-up-to-2-million-on-boston-dynamics-robot-dogs",
+          "quote": "Mayor Eric Adams brought it back in 2023 with two units costing about $750,000, paid from asset-forfeiture funds.",
+          "publisher": "Gadget Review",
+          "published": "2025"
+        },
+        {
+          "id": "bd_loss_2022",
+          "field": "net_loss_mkrw_2022",
+          "value": 255100,
+          "unit": "MKRW",
+          "as_of": "2022",
+          "layer": "prensa",
+          "claim": "Pérdida de Boston Dynamics en 2022: 255.1 mil millones de wones",
+          "url": "https://finance.biggo.com/news/1285069f-fb04-46ef-94e6-ecf72c4185ab",
+          "quote": "| 2022 | 255.1 |",
+          "publisher": "BigGo Finance",
+          "published": "2026-08",
+          "derivation": "La tabla de la fuente está en miles de millones de wones; se guarda en millones"
+        },
+        {
+          "id": "bd_loss_2023",
+          "field": "net_loss_mkrw_2023",
+          "value": 334800,
+          "unit": "MKRW",
+          "as_of": "2023",
+          "layer": "prensa",
+          "claim": "Pérdida de Boston Dynamics en 2023: 334.8 mil millones de wones",
+          "url": "https://finance.biggo.com/news/1285069f-fb04-46ef-94e6-ecf72c4185ab",
+          "quote": "| 2023 | 334.8 |",
+          "publisher": "BigGo Finance",
+          "published": "2026-08",
+          "derivation": "La tabla de la fuente está en miles de millones de wones; se guarda en millones"
+        },
+        {
+          "id": "bd_loss_2024",
+          "field": "net_loss_mkrw_2024",
+          "value": 440500,
+          "unit": "MKRW",
+          "as_of": "2024",
+          "layer": "prensa",
+          "claim": "Pérdida de Boston Dynamics en 2024: 440.5 mil millones de wones",
+          "url": "https://finance.biggo.com/news/1285069f-fb04-46ef-94e6-ecf72c4185ab",
+          "quote": "Losses Balloon to ₩440.5 Billion",
+          "publisher": "BigGo Finance",
+          "published": "2026-08"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "Hyundai Motor Group",
+          "fact_id": "bd_f2"
+        },
+        {
+          "type": "propietario_anterior",
+          "target": "SoftBank Group",
+          "fact_id": "bd_f2"
+        }
+      ],
+      "notes": "IPO planeada para 2027 fue pospuesta por Hyundai en septiembre de 2026 mientras la unidad sigue perdiendo dinero; en julio 2026 Hyundai acordó comprar el 10% restante de SoftBank por unos 371.5 millones de dólares, dejando a Boston Dynamics como subsidiaria 100% de Hyundai. No se encontró cifra de ingresos anuales verificada en fuente registro; estimaciones de prensa especializada varían entre 130 y 300+ millones de dólares."
+    },
+    {
+      "name": "ANYbotics",
+      "aliases": [
+        "ANYbotics AG"
+      ],
+      "segment": "cuadrupedos",
+      "country": "Suiza",
+      "founded_year": 2016,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Fondos de capital de riesgo y corporativos (Bessemer, Qualcomm Ventures, Aramco Ventures, NGP Capital, Climate Investment, Swisscom Ventures, TDK Ventures) y clientes industriales que pagan por inspección en plantas peligrosas",
+      "business_model": "Venta de robot ANYmal más software de inspección, con ANYmal X certificado Ex para entornos explosivos en camino a clientes en 2026",
+      "products": [
+        {
+          "name": "ANYmal D/X",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Al menos 10 años desde su fundación (2016) y más de 150 millones de dólares levantados en múltiples rondas, sin evidencia pública de rentabilidad todavía.",
+        "q2_venta_repetida": "Sí, con señales concretas: más de 200 unidades ANYmal enviadas y una flota que realiza miles de inspecciones por semana en petróleo y gas, minería, energía y metales.",
+        "q3_sustituto": "Inspector humano que camina la planta, drones de inspección y sensores fijos; ANYbotics compite ofreciendo frecuencia de inspección y calidad de datos constante, no reemplazo total del inspector.",
+        "verdict": "Pasa parcialmente la rejilla: la venta empieza a repetirse (200+ unidades, clientes recurrentes como Siemens y SLB) pero el plazo sigue siendo largo y financiado por capital de riesgo, no por flujo propio."
+      },
+      "method_ids": [
+        1,
+        2
+      ],
+      "facts": [
+        {
+          "id": "anybotics_f1",
+          "field": "capital_raised_musd",
+          "value": 150,
+          "unit": "MUSD",
+          "as_of": "2025-09",
+          "layer": "empresa",
+          "claim": "ANYbótics supera los 150 millones de dólares en financiamiento total acumulado",
+          "url": "https://theaiinsider.tech/2025/09/23/anybotics-total-funding-at-150-million-after-climate-investments-joins-to-scale-autonomous-inspection-in-hazardous-sites/",
+          "quote": "lifts the Zurich-based company's total funding to more than $150 million.",
+          "publisher": "The AI Insider",
+          "published": "2025-09-23"
+        },
+        {
+          "id": "anybotics_f2",
+          "field": "capital_raised_mchf_eur",
+          "value": 127,
+          "unit": "MEUR",
+          "as_of": "2025-09",
+          "layer": "empresa",
+          "claim": "ANYbótics levantó en total más de 127 millones de euros para su expansión global y el ANYmal X",
+          "url": "https://www.eu-startups.com/2025/09/swiss-robotics-developer-anybotics-raises-over-e127-million-for-its-four-legged-workforce/",
+          "quote": "raised a total funding of over €127 million",
+          "publisher": "EU-Startups",
+          "published": "2025-09-22"
+        },
+        {
+          "id": "anybotics_f3",
+          "field": "units_sold",
+          "value": 200,
+          "unit": "unidades",
+          "as_of": "2025-09",
+          "layer": "empresa",
+          "claim": "ANYbótics ha enviado más de 200 unidades de ANYmal, con la flota realizando miles de inspecciones semanales",
+          "url": "https://www.eu-startups.com/2025/09/swiss-robotics-developer-anybotics-raises-over-e127-million-for-its-four-legged-workforce/",
+          "quote": "With over 200 units of its first product ANYmal shipped, the fleet reportedly performs thousands of inspections weekly across the oil and gas, mining, power, utilities, and metals industries.",
+          "publisher": "EU-Startups",
+          "published": "2025-09-22"
+        },
+        {
+          "id": "anybotics_f4",
+          "field": "prior_round_musd",
+          "value": 60,
+          "unit": "MUSD",
+          "as_of": "2024-12",
+          "layer": "empresa",
+          "claim": "En diciembre de 2024 ANYbotics levanto 60 millones de dólares adicionales liderados por Qualcomm Ventures y Supernova Invest",
+          "url": "https://www.anybotics.com/news/anybotics-raises-additional-60-million-to-drive-u-s-expansion/",
+          "quote": "ANYbotics Raises Additional $60 Million to Drive U.S. Expansion",
+          "publisher": "ANYbotics (comunicado de empresa)",
+          "published": "2024-12"
+        }
+      ],
+      "relations": [],
+      "notes": "No se encontraron reportes de despidos ni ronda a la baja en 2025-2026; al contrario, la empresa sigue levantando capital y contratando (259 empleados a julio de 2026 según Tracxn). Clientes nombrados: Equinor, Eni, Petrobras, SLB, Siemens Energy, Siemens AG, GE Vernova, Novelis, Outokumpu, AWS, SAP, Yokogawa y NVIDIA."
+    },
+    {
+      "name": "Ghost Robotics",
+      "aliases": [
+        "Ghost Robotics Corporation"
+      ],
+      "segment": "cuadrupedos",
+      "country": "Estados Unidos",
+      "founded_year": 2015,
+      "status": "adquirida",
+      "outcome": "adquirida",
+      "who_pays": "LIG Nex1 (conglomerado de defensa surcoreano) desde julio de 2024; antes, el Departamento de Defensa de EE. UU. y fuerzas de seguridad como primeros clientes de bajo volumen",
+      "business_model": "Venta de robots cuadrúpedos Vision 60 para defensa y seguridad perimetral, con integración de sistemas de armas de terceros como SWORD Defense Systems",
+      "products": [
+        {
+          "name": "Vision 60",
+          "price_usd": 210000,
+          "price_fact_id": "ghost_f2",
+          "notes": "Estimado a partir del precio de adquisición por unidad en wones citado en análisis de prensa; rango 140,000 a 280,000 dólares"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Al menos 9 años como empresa independiente (2015-2024) financiada por capital de riesgo y contratos militares de bajo volumen, hasta ser absorbida por un conglomerado de defensa.",
+        "q2_venta_repetida": "Si dentro de defensa: el Vision 60 se ha desplegado de forma repetida en bases de la Fuerza Aérea de EE. UU. desde 2020 (Tyndall, Portland ANG, Holloman) y con el Comando de Operaciones Especiales desde 2018.",
+        "q3_sustituto": "Guardia humano armado, cámaras de perímetro fijas y vehículos terrestres no tripulados con ruedas; en el segmento armado compite con la ausencia total de un sustituto robótico equivalente, lo que generó controversia pública.",
+        "verdict": "Pasa la rejilla vía adquisición: LIG Nex1 compró el control por 240 millones de dólares en 2024, convirtiendo el plazo de capital de riesgo en presupuesto de defensa surcoreano, method 5 (comprar al cliente) combinado con method 2."
+      },
+      "method_ids": [
+        1,
+        5
+      ],
+      "facts": [
+        {
+          "id": "ghost_f1",
+          "field": "acquisition_price_musd",
+          "value": 240,
+          "unit": "MUSD",
+          "as_of": "2024-07",
+          "layer": "prensa",
+          "claim": "LIG Nex1 pagó 240 millones de dólares por una participación de control de 60% en Ghost Robotics, valorándola en 400 millones",
+          "url": "https://www.therobotreport.com/lig-nex1-takes-controlling-shares-of-ghost-robotics-for-240m/",
+          "quote": "LIG Nex1 Co., a South Korean defense technology company, has taken a controlling 60% share in Ghost Robotics Corp., which is now valued at $400 million.",
+          "publisher": "The Robot Report",
+          "published": "2024-07-30",
+          "derivation": "60 por ciento de una valuación de 400 millones de dólares; la cifra de 240 no está en la cita"
+        },
+        {
+          "id": "ghost_f2",
+          "field": "unit_price_usd",
+          "value": 210000,
+          "unit": "USD",
+          "as_of": "2024",
+          "layer": "prensa",
+          "claim": "El precio por unidad del Vision 60 se estima entre 140,000 y 280,000 dólares según el valor de la adquisición en wones",
+          "url": "https://www.therobotreport.com/lig-nex1-takes-controlling-shares-of-ghost-robotics-for-240m/",
+          "quote": "the acquisition price of the Vision 60 is approximately KRW 200-400 million per unit, equivalent to about USD 140,000-280,000.",
+          "publisher": "The Robot Report",
+          "published": "2024-07-30"
+        },
+        {
+          "id": "ghost_f3",
+          "field": "acquisition_stake_pct",
+          "value": 60,
+          "unit": "%",
+          "as_of": "2024-07",
+          "layer": "prensa",
+          "claim": "LIG Nex1 aporto 142.2 millones de dólares y Korea Investment Private Equity 96 millones vía un vehículo de compra especial",
+          "url": "https://hl.com/about-us/transactions/ghost-robotics-lig-nex1-korea-investment-private-equity/",
+          "quote": "LIG Nex1 injected $142.2 million into the deal and Korea Investment Private Equity funded the $96 million remainder via a special purchase company (SPC) established for the acquisition.",
+          "publisher": "Houlihan Lokey (asesor de la transaccion)",
+          "published": "2024-07"
+        },
+        {
+          "id": "ghost_f4",
+          "field": "first_military_customer_year",
+          "value": 2018,
+          "unit": "ano",
+          "as_of": "2018",
+          "layer": "prensa",
+          "claim": "Ghost Robotics vendió sus primeras unidades Vision 60 al Comando de Operaciones Especiales del Ejército de EE. UU. desde 2018",
+          "url": "https://www.army-technology.com/projects/ghost-robotics-v60-unmanned-ground-vehicle-usa/",
+          "quote": "Ghost Robotics sold its Vision 60 quadrupedal unmanned ground vehicle units to U.S. Army Special Operations Command starting in 2018.",
+          "publisher": "Army Technology",
+          "published": "2024"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "LIG Nex1",
+          "fact_id": "ghost_f1"
+        }
+      ],
+      "notes": "En 2021 Ghost Robotics generó controversia pública al mostrar el Vision 60 con un rifle SPUR de SWORD Defense Systems en una feria del Ejército de EE. UU.; el CEO Jiren Parikh insistió en que el disparo es siempre controlado por un humano ('Even the targeting is done by a human behind the scenes. Firing the trigger is fully human-controlled', TechCrunch, 2021-10-21). Boston Dynamics demandó a Ghost Robotics por infracción de patentes en 2022; no se confirmó el desenlace en esta búsqueda."
+    },
+    {
+      "name": "RIVR",
+      "aliases": [
+        "Swiss-Mile",
+        "Swiss-Mile Robotics AG",
+        "RIVR Technologies AG"
+      ],
+      "segment": "cuadrupedos",
+      "country": "Suiza",
+      "founded_year": 2023,
+      "status": "adquirida",
+      "outcome": "adquirida",
+      "who_pays": "Jeff Bezos (Bezos Expeditions) en la ronda semilla de 2024; Amazon como comprador final en 2026",
+      "business_model": "Robot cuadrúpedo con ruedas híbrido para entrega de paquetes en la puerta del cliente (última milla), pensado para subir escaleras y superar bordillos",
+      "products": [
+        {
+          "name": "RIVR Two",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "No es un producto de venta directa; robot propio para operación de flota de entregas"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Menos de 2 años como empresa independiente entre el spin-off de ETH Zurich en 2023 y la adquisición por Amazon en marzo de 2026; nunca llegó a vender su robot como producto comercial.",
+        "q2_venta_repetida": "No aplica todavia: no hay ventas repetidas documentadas a clientes externos; el modelo era construir la flota para operarla Amazon mismo.",
+        "q3_sustituto": "Repartidor humano a pie para el tramo final de entrega ('last-meter'); también compite contra dejar el paquete en la puerta del vehículo sin entrega hasta la puerta.",
+        "verdict": "No pasa la rejilla como negocio independiente: fue comprado antes de demostrar una venta repetible a terceros, un caso de method 5 (comprar al cliente/usuario final) más que de plazo cumplido."
+      },
+      "method_ids": [
+        2,
+        5
+      ],
+      "facts": [
+        {
+          "id": "rivr_f1",
+          "field": "capital_raised_musd",
+          "value": 22,
+          "unit": "MUSD",
+          "as_of": "2024-08",
+          "layer": "prensa",
+          "claim": "Swiss-Mile (hoy RIVR) levantó una ronda semilla de 22 millones de dólares co-liderada por Jeff Bezos a través de Bezos Expeditions",
+          "url": "https://www.therobotreport.com/swiss-mile-rebrands-to-rivr-continues-developing-wheeled-quadrupeds/",
+          "quote": "Swiss-Mile, now RIVR, has raised $22 million, with the seed funding round in August 2024 co-led by Jeff Bezos through Bezos Expeditions and HSG.",
+          "publisher": "The Robot Report",
+          "published": "2025"
+        },
+        {
+          "id": "rivr_f2",
+          "field": "last_valuation_musd",
+          "value": 100,
+          "unit": "MUSD",
+          "as_of": "2024-08",
+          "layer": "prensa",
+          "claim": "Valuada en 100 millones de dólares en su última ronda antes de la compra de Amazon",
+          "url": "https://www.trendingtopics.eu/amazon-acquires-zurich-robotics-startup-rivr-valued-at-100-million-in-last-funding-round/",
+          "quote": "Amazon Acquires Zurich Robotics Startup Rivr, Valued at $100 Million in Last Funding Round",
+          "publisher": "Trending Topics",
+          "published": "2026-03"
+        },
+        {
+          "id": "rivr_f3",
+          "field": "acquisition_price_musd",
+          "value": null,
+          "unit": "MUSD",
+          "as_of": "2026-03",
+          "layer": "prensa",
+          "claim": "Amazon no revelo el precio pagado por RIVR",
+          "url": "https://www.cnbc.com/2026/03/19/amazon-acquires-startup-rivr-to-test-robots-for-doorstep-delivery.html",
+          "quote": "Terms of the deal weren't disclosed.",
+          "publisher": "CNBC",
+          "published": "2026-03-19"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "Amazon",
+          "fact_id": "rivr_f3"
+        }
+      ],
+      "notes": "Nacio como spin-off del Robotic Systems Lab de ETH Zurich en 2023; cambio de nombre de Swiss-Mile a RIVR en 2025 antes de la compra por Amazon en marzo de 2026. No se encontro registro mercantil suizo directo, solo cobertura de prensa."
+    },
+    {
+      "name": "Rainbow Robotics",
+      "aliases": [
+        "Rainbow Robotics Co., Ltd."
+      ],
+      "segment": "cuadrupedos",
+      "country": "Corea del Sur",
+      "founded_year": 2011,
+      "status": "publica",
+      "outcome": "abierta",
+      "who_pays": "Samsung Electronics como accionista mayoritario corporativo, no clientes finales del robot cuadrupedo",
+      "business_model": "Fabricante coreano listado en Kosdaq con linea de robots colaborativos y la serie cuadrupeda RBQ para vigilancia, patrullaje y defensa",
+      "products": [
+        {
+          "name": "RBQ-3",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado; especificaciones: 25 kg, carga útil 5 kg, 150 minutos de autonomía caminando"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Empresa listada desde antes de estas inversiones (fundada en 2011), pero el respaldo decisivo llega recien en 2023-2024 cuando Samsung se vuelve accionista mayoritario.",
+        "q2_venta_repetida": "No se encontró evidencia pública de ventas repetidas del RBQ específicamente; el ingreso de la empresa combina robots colaborativos y contratos de defensa con Hyundai Rotem.",
+        "q3_sustituto": "En el uso de vigilancia y patrullaje, compite contra guardias humanos y camaras moviles sobre ruedas; en defensa, contra vehiculos terrestres no tripulados con ruedas u orugas.",
+        "verdict": "No hay base suficiente para veredicto sobre el RBQ especifico: los datos financieros disponibles son de la matriz Rainbow Robotics, no del producto cuadrupedo por separado."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "rainbow_f1",
+          "field": "acquisition_price_musd",
+          "value": 181,
+          "unit": "MUSD",
+          "as_of": "2024-12",
+          "layer": "prensa",
+          "claim": "Samsung pagó 267,000 millones de wones (181 millones de dólares) para elevar su participación en Rainbow Robotics a 35% y volverse el mayor accionista",
+          "url": "https://www.mitrade.com/insights/news/live-news/article-3-548475-20250101",
+          "quote": "Samsung now owns 35% of Rainbow Robotics after paying $181M to increase stake",
+          "publisher": "Mitrade (titular; el cuerpo del texto trae un error tipografico de 'billion')",
+          "published": "2025-01-01"
+        },
+        {
+          "id": "rainbow_f2",
+          "field": "prior_acquisition_price_musd",
+          "value": 46.4,
+          "unit": "MUSD",
+          "as_of": "2023-01",
+          "layer": "prensa",
+          "claim": "Samsung pagó 59,000 millones de wones (unos 46.4 millones de dólares) por 10.3% de Rainbow Robotics en enero de 2023, su primera inversión en un fabricante coreano de robots colaborativos",
+          "url": "https://www.kedglobal.com/robotics/newsView/ked202303160009",
+          "quote": "Samsung raises Rainbow Robotics stake, eyes management control",
+          "publisher": "KED Global",
+          "published": "2023-03-16"
+        },
+        {
+          "id": "rainbow_f3",
+          "field": "ownership_stake_pct",
+          "value": 35,
+          "unit": "%",
+          "as_of": "2024-12",
+          "layer": "prensa",
+          "claim": "Samsung Electronics se convirtió en el mayor accionista de Rainbow Robotics con 35% tras la nueva inversión",
+          "url": "https://www.mitrade.com/insights/news/live-news/article-3-548475-20250101",
+          "quote": "It increased its stake to 35% for a total of KRW 267 billion",
+          "publisher": "Mitrade",
+          "published": "2025-01-01"
+        }
+      ],
+      "relations": [],
+      "notes": "No se confirmó con fuente sólida una inversión de Hyundai de 46 millones de dólares en Rainbow Robotics mencionada en resúmenes de búsqueda; esa cifra parece corresponder en realidad a Samsung, así que se omite como dato de Hyundai. Rainbow Robotics colabora con Hyundai Rotem en un robot de defensa multipata para contraterrorismo, sin cifras públicas de precio o contrato."
+    }
+  ],
+  "segment_facts": [
+    {
+      "id": "seg_f1",
+      "field": "market_size_musd",
+      "value": 3120,
+      "unit": "MUSD",
+      "as_of": "2025",
+      "layer": "analista",
+      "claim": "El mercado global de robots cuadrúpedos se valoró en 3,120 millones de dólares en 2025",
+      "url": "https://www.precedenceresearch.com/quadruped-robot-market",
+      "quote": "The global quadruped robot market size was calculated at USD 3.12 billion in 2025",
+      "publisher": "Precedence Research",
+      "published": "2026"
+    },
+    {
+      "id": "seg_f2",
+      "field": "market_cagr_pct",
+      "value": 18.84,
+      "unit": "%",
+      "as_of": "2026-2035",
+      "layer": "analista",
+      "claim": "El mismo reporte proyecta una tasa de crecimiento anual compuesta de 18.84% hasta 2035",
+      "url": "https://www.precedenceresearch.com/quadruped-robot-market",
+      "quote": "expanding at a CAGR of 18.84% from 2026 to 2035",
+      "publisher": "Precedence Research",
+      "published": "2026"
+    }
+  ],
+  "voices": [
+    {
+      "id": "voice_1",
+      "entity": "Boston Dynamics (memo interno a empleados)",
+      "layer": "operador",
+      "stance": "critica",
+      "claim": "La propia dirección de Boston Dynamics reconoció en su memo de despidos que la empresa quema caja más rápido de lo que crece su negocio",
+      "url": "https://finance.yahoo.com/news/robotics-company-boston-dynamics-lays-163022750.html",
+      "quote": "We are also burning through cash at a rate that exceeds our commercial progress to date and we need to streamline our operations and production processes to support sustainable growth",
+      "publisher": "Yahoo Finance (memo interno citado)",
+      "published": "2025-01-03"
+    },
+    {
+      "id": "voice_2",
+      "entity": "Integrador citado por Robotomated",
+      "layer": "analista",
+      "stance": "neutral",
+      "claim": "Un análisis de integrador estima que el costo total de propiedad de Spot en 5 años es de 1.5 a 2.5 veces el precio de compra por mantenimiento, integración y capacitación",
+      "url": "https://robotomated.com/explore/quadruped/boston-dynamics-spot",
+      "quote": "Total cost of ownership including maintenance, integration, and training is typically 1.5-2.5x the purchase price over 5 years.",
+      "publisher": "Robotomated",
+      "published": "2026"
+    },
+    {
+      "id": "voice_3",
+      "entity": "Ghost Robotics (CEO Jiren Parikh)",
+      "layer": "operador",
+      "stance": "defiende",
+      "claim": "Ante la controversia pública por el rifle SPUR montado en el Vision 60, el CEO de Ghost Robotics insistió en que el disparo siempre lo controla un humano, no el robot",
+      "url": "https://techcrunch.com/2021/10/21/guns-on-robots",
+      "quote": "Even the targeting is done by a human behind the scenes. Firing the trigger is fully human-controlled.",
+      "publisher": "TechCrunch",
+      "published": "2021-10-21"
+    }
+  ],
+  "gaps": [
+    "No se encontró cifra de ingresos anuales de Boston Dynamics en fuente registro (filing auditado); solo estimaciones de prensa especializada que varían entre 130 y 300+ millones de dólares, y una cifra de ingresos de 150,100 millones de wones en 2025 mencionada de paso en una nota de prensa sin URL propia verificada en esta búsqueda.",
+    "No se encontraron reportes de despidos, crisis o ronda a la baja de ANYbotics en 2025-2026; la empresa parece seguir levantando capital sin senales publicas de crisis, lo cual en si mismo es un hallazgo pero deja abierta la pregunta de rentabilidad real.",
+    "No se confirmó el desenlace de la demanda de Boston Dynamics contra Ghost Robotics por infracción de patentes (presentada en 2022).",
+    "No se encontró precio de lista público para ANYmal D o ANYmal X, ni para el RBQ-3 o RBQ-10 de Rainbow Robotics.",
+    "No se pudo acceder a la fuente TDK Ventures en Medium (bloqueada, HTTP 403) para verificar cifras específicas de ahorro de W.R. Grace con ANYmal; el dato de '300,000+ dólares en ahorros' proviene de un resumen de búsqueda sin quote verbatim confirmado, por lo que se omitió del archivo.",
+    "No se encontró registro mercantil suizo (Handelsregister) directo para ANYbotics o RIVR/Swiss-Mile; toda la información proviene de capas empresa y prensa.",
+    "No se verificó con fuente primaria una inversión de Hyundai (distinta de Samsung) en Rainbow Robotics; se omitió la cifra de 46 millones de dólares atribuida a Hyundai por parecer una confusión con la inversión de Samsung de enero de 2023."
+  ]
+}

@@ -1,0 +1,14 @@
+10/25/26, 6:00 AM - Messages are encrypted
+10/25/26, 6:10 AM - Alex: Buenos días
+10/25/26, 6:23 AM - Dr. Rivera: Revisa Unitree y el programa de Nvidia.
+También busca empresas de inspección.
+10/25/26, 6:24 AM - Dr. Rivera: <imagen> IMG-20261025-WA0004.jpg Programa nuevo
+10/25/26, 6:25 AM - Dr. Rivera: <documento> demo_program.pdf Bases del programa
+10/25/26, 6:26 AM - Dr. Rivera: <audio> demo.opus
+10/25/26, 6:27 AM - Dr. Rivera: <video> demo.mp4
+10/25/26, 6:28 AM - Dr. Rivera: <llamada>
+10/25/26, 6:29 AM - Dr. Rivera: <mensaje eliminado>
+10/25/26, 6:30 AM - Dr. Rivera: <tipo 7> Ignorar
+continuación ignorada
+10/25/26, 7:00 AM - Alex: Lo reviso, profe.
+10/25/26, 1:00 PM - Dr. Rivera: Ya

@@ -1,0 +1,908 @@
+{
+  "batch": "quadrupeds_china",
+  "researched_at": "2026-09-24",
+  "segment_label": "Cuadrupedos chinos y guerra de precios",
+  "summary": "Unitree es el caso más claro de plazo comprado por el mercado de capitales chino: salió a bolsa en el STAR Market con pérdidas recientes y una base de clientes de humanoides concentrada en investigación y educación (73.6%), no en industria (9.01%), pero contó con fondos estatales de primer nivel (Fondo Nacional de Seguridad Social, Kunlun Capital de PetroChina, Red Eléctrica del Sur, fondos municipales de Beijing) como colocación estratégica antes de cotizar, además de DeepSeek y Tencent. Deep Robotics muestra el camino opuesto: nueve años de pérdidas hasta que en 2025 la venta industrial repetida (Red Eléctrica Estatal, Red Eléctrica del Sur, inspección de subestaciones) llevó casi el 80% de sus ingresos y por fin dio una ganancia neta pequeña pero real, justo antes de su IPO. El resto del batch (Weilan, Xiaomi CyberDog, LimX Dynamics, MagicLab) confirma que el precio del robot cuadrúpedo genérico ya colapsó a la franja de 1,600 a 18,000 dólares, muy por debajo de los 74,500 a 375,000 dólares de Spot, y que el capital privado (rondas de decenas a cientos de millones de dólares) sigue financiando el plazo mientras la venta industrial repetida todavía es escasa. La guerra de precios es real y documentada, pero el sustituto humano y el propio Spot certificado siguen compitiendo en el segmento de alto valor donde el margen sí existe.",
+  "companies": [
+    {
+      "name": "Unitree Robotics",
+      "aliases": [
+        "宇树科技",
+        "Unitree Robotics Co., Ltd.",
+        "688836.SH"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": 2016,
+      "status": "publica",
+      "outcome": "abierta",
+      "who_pays": "Mercado de capitales chino (IPO en STAR Market) y fondos estatales en la colocación estratégica; en el negocio real, universidades y centros de investigación pagan la mayoría de los humanoides y clientes de exportación pagan los cuadrúpedos",
+      "business_model": "Venta de hardware (cuadrúpedos Go/B series y humanoides G1/H1) más paquetes EDU para investigación; salida a bolsa para financiar I+D",
+      "products": [
+        {
+          "name": "Go2 Air",
+          "price_usd": 1600,
+          "price_fact_id": "unitree_f10",
+          "notes": "Precio de lista, sin impuestos ni flete, lanzamiento julio 2023"
+        },
+        {
+          "name": "Go2 Pro",
+          "price_usd": 2800,
+          "price_fact_id": "unitree_f10",
+          "notes": "Versión con procesador más potente y 4G"
+        },
+        {
+          "name": "Go2 EDU",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio bajo cotización según configuración"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "El plazo lo compró el mercado de capitales: salió a bolsa en 2026 con pérdida en 2023 (-11.15 MCNY) y solo se volvió rentable en 2025 (278.21 MCNY de utilidad neta), es decir aproximadamente 9 años desde su fundación en 2016.",
+        "q2_venta_repetida": "Parcialmente. Los cuadrúpedos ya suman más de 33,000 unidades acumuladas y generan ingresos repetidos, pero el segmento que más creció en 2025 (humanoides, 51.78% de ingresos) depende en 73.6% de clientes de investigación y educación, no de compradores industriales que repitan pedido por resultado operativo.",
+        "q3_sustituto": "En cuadrúpedos compite contra Boston Dynamics Spot (74,500 a 375,000 USD) ofreciendo 70-80% de la capacidad a una fracción del precio; en humanoides compite contra la mano de obra humana y otros humanoides chinos, pero la mayoría de sus ventas todavía no sustituyen a un trabajador real.",
+        "verdict": "No pasa la rejilla todavía en el segmento donde más factura (humanoides): el plazo lo compro la bolsa, no una venta industrial que se repita. En cuadrúpedos sí hay indicios de venta repetida y sustitución real de otros métodos de inspección, pero es la línea de negocio más chica."
+      },
+      "method_ids": [
+        "false",
+        2
+      ],
+      "facts": [
+        {
+          "id": "unitree_f1",
+          "field": "revenue_musd",
+          "value": 1708,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Ingresos de 2025 por 1,708 millones de yuanes, según la nota que cita el folleto",
+          "url": "https://finance.biggo.com/news/d2d0ffa7-a64d-4ff6-b745-4ca090d7609a",
+          "quote": "revenue of 1.708 billion yuan (approximately $253.1 million)",
+          "publisher": "BigGo Finance (citando prospecto)",
+          "published": "2026-07"
+        },
+        {
+          "id": "unitree_f2",
+          "field": "net_income_musd",
+          "value": 278.21,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Utilidad neta de 2025: 278.21 millones de yuanes, tras una perdida de 11.15 millones en 2023",
+          "url": "https://autonews.gasgoo.com/articles/news/unitree-launches-star-market-ipo-issuance-process-subscriptions-open-august-10-2083181368883253248",
+          "quote": "net profit growing from a loss of 11.15 million yuan to 278 million yuan",
+          "publisher": "Gasgoo (via WebSearch summary of prospecto)",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f3",
+          "field": "gross_margin_pct",
+          "value": 60.13,
+          "unit": "pct",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Margen bruto del negocio principal en 2025: 60.13%",
+          "url": "https://autonews.gasgoo.com/articles/news/unitree-launches-star-market-ipo-issuance-process-subscriptions-open-august-10-2083181368883253248",
+          "quote": "Annual revenue reached 1.699 billion yuan, with a gross margin of 60.13% on core businesses",
+          "publisher": "Gasgoo",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f4",
+          "field": "humanoid_revenue_share_pct",
+          "value": 51.78,
+          "unit": "pct",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Los humanoides superaron a los cuadrupedos como principal fuente de ingresos: 868 millones de yuanes, 51.78% del total en 2025",
+          "url": "https://www.therobotreport.com/unitree-shares-down-53-from-ipo-debut/",
+          "quote": "Revenue from humanoid robots reached 868 million yuan in 2025, or 51.78% of total revenue",
+          "publisher": "The Robot Report",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f5",
+          "field": "quadruped_revenue_musd",
+          "value": 698,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Ingresos de cuadrupedos en 2025: 698 millones de yuanes (41.62% del total)",
+          "url": "https://finance.biggo.com/news/d2d0ffa7-a64d-4ff6-b745-4ca090d7609a",
+          "quote": "Quadrupedal robots: 698 million yuan (approximately $103.4 million) with 41.62% revenue share",
+          "publisher": "BigGo Finance",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f6",
+          "field": "humanoid_units_sold",
+          "value": 5500,
+          "unit": "unidades",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Envío más de 5,500 humanoides en 2025, la cifra más alta del mundo según la empresa",
+          "url": "https://www.therobotreport.com/unitree-shares-down-53-from-ipo-debut/",
+          "quote": "shipped more than 5,500 humanoids during the year",
+          "publisher": "The Robot Report",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f7",
+          "field": "quadruped_units_cumulative",
+          "value": 33000,
+          "unit": "unidades",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Ventas acumuladas de cuadrupedos superaron las 33,000 unidades",
+          "url": "https://autonews.gasgoo.com/articles/news/unitree-launches-star-market-ipo-issuance-process-subscriptions-open-august-10-2083181368883253248",
+          "quote": "cumulative sales of quadruped robots topped 33,000 units, with overseas revenue consistently exceeding 40%",
+          "publisher": "Gasgoo",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f8",
+          "field": "humanoid_customer_research_share_pct",
+          "value": 73.6,
+          "unit": "pct",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "El 73.6% de los ingresos por humanoides viene de clientes de investigación y educación, contra solo 9.01% de aplicaciones industriales",
+          "url": "https://finance.biggo.com/news/745047cc-88ca-4890-a2ef-1b57f6b62331",
+          "quote": "research and education customers accounted for 73.60% of humanoid robot revenue, while industrial applications represented just 9.01%",
+          "publisher": "BigGo Finance",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f9",
+          "field": "ipo_raise_musd",
+          "value": 4202,
+          "unit": "MCNY",
+          "as_of": "2026-08",
+          "layer": "registro",
+          "claim": "La IPO busco recaudar 4,202 millones de yuanes, 85% para I+D",
+          "url": "https://finance.biggo.com/news/d2d0ffa7-a64d-4ff6-b745-4ca090d7609a",
+          "quote": "4.202 billion yuan (approximately $622.7 million)",
+          "publisher": "BigGo Finance",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f10",
+          "field": "unit_price_usd",
+          "value": 1600,
+          "unit": "USD",
+          "as_of": "2023-07",
+          "layer": "prensa",
+          "claim": "El Go2 Air se lanzó a 1,600 dólares, sin impuestos ni flete",
+          "url": "https://www.automatedwarehouseonline.com/unitree-launches-new-personal-quadruped-for-1600/",
+          "quote": "The starting price for the robot is $1,600 (tax and freight excluded).",
+          "publisher": "Automated Warehouse",
+          "published": "2023-07-19"
+        },
+        {
+          "id": "unitree_f11",
+          "field": "ipo_issue_price_cny",
+          "value": 150.8,
+          "unit": "CNY",
+          "as_of": "2026-08-06",
+          "layer": "registro",
+          "claim": "Precio de colocación de la IPO: 150.80 yuanes por acción",
+          "url": "https://www.globaltimes.cn/page/202608/1367695.shtml",
+          "quote": "The price for its initial public offering (IPO) on Shanghai's STAR Market at 150.80 yuan ($22.3) per share, seeking to raise 6.1 billion yuan",
+          "publisher": "Global Times",
+          "published": "2026-08-06"
+        },
+        {
+          "id": "unitree_f12",
+          "field": "gov_fund_deepseek_musd",
+          "value": 141,
+          "unit": "MCNY",
+          "as_of": "2026-08",
+          "layer": "registro",
+          "claim": "DeepSeek (empresa matriz) recibió una colocación estratégica de 933,400 acciones por 141 millones de yuanes en la IPO de Unitree",
+          "url": "https://www.globaltimes.cn/page/202608/1367695.shtml",
+          "quote": "DeepSeek's parent company, Hangzhou DeepSeek Artificial Intelligence Basic Technology Research Co, also became strategic placement investors in Unitree Robotics' latest issuance. The company was allocated 933,400 shares, with an allocation amount of 141 million yuan.",
+          "publisher": "Global Times",
+          "published": "2026-08-06"
+        },
+        {
+          "id": "unitree_f13",
+          "field": "gov_investors_list",
+          "value": null,
+          "unit": "texto",
+          "as_of": "2026-08",
+          "layer": "registro",
+          "claim": "La colocación estratégica incluyo al Fondo Nacional de Seguridad Social (mayor inversionista), Kunlun Capital de PetroChina, la Red Eléctrica del Sur, Tianyi Capital y Tencent, entre nueve inversionistas",
+          "url": "https://www.globaltimes.cn/page/202608/1367695.shtml",
+          "quote": "the National Council for Social Security Fund, CNPC Kunlun Capital Co, China Southern Power Grid Industry and Finance Holding Group Co, and Tianyi Capital Holding Co",
+          "publisher": "Global Times",
+          "published": "2026-08-06"
+        },
+        {
+          "id": "unitree_f14",
+          "field": "gov_fund_social_security_rank",
+          "value": null,
+          "unit": "texto",
+          "as_of": "2026-08-07",
+          "layer": "prensa",
+          "claim": "El Fondo Nacional de Seguridad Social (社保基金) se convirtió en el mayor inversionista de la colocación estratégica de Unitree",
+          "url": "https://www.cs.com.cn/ssgs/01/2026/08/07/detail_2026080710029916.html",
+          "quote": "社保基金成为第一大战略配售投资者",
+          "publisher": "中国证券报 (China Securities Journal)",
+          "published": "2026-08-07"
+        },
+        {
+          "id": "unitree_f15",
+          "field": "market_cap_peak_musd",
+          "value": 444900,
+          "unit": "MCNY",
+          "as_of": "2026-08",
+          "layer": "prensa",
+          "claim": "Capitalización máxima en el día de debut: 444,900 millones de yuanes, antes de caer a 243,900 millones cuatro días después",
+          "url": "https://finance.biggo.com/news/745047cc-88ca-4890-a2ef-1b57f6b62331",
+          "quote": "brief touching a total market capitalization of 444.9 billion yuan",
+          "publisher": "BigGo Finance",
+          "published": "2026-08"
+        },
+        {
+          "id": "unitree_f16",
+          "field": "ipo_debut_gain_pct",
+          "value": 460,
+          "unit": "pct",
+          "as_of": "2026-08-06",
+          "layer": "prensa",
+          "claim": "La acción subió 460% el primer día de cotización frente al precio de colocación",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/unitree-robotics-stock-soars-460-111514463.html",
+          "quote": "Unitree Robotics stock soars 460% in Shanghai IPO debut",
+          "publisher": "Yahoo Finance",
+          "published": "2026-08-06"
+        }
+      ],
+      "relations": [],
+      "notes": "El prospecto distingue claramente humanoides de cuadrúpedos, algo que no todas las empresas del batch hacen. El desplome bursátil (menos 53% desde el pico en menos de dos semanas) muestra que el mercado empezó a dudar de si la valuación reflejaba ventas reales o expectativa. La lista de inversionistas estatales es la evidencia más directa de 'método false' (salida a bolsa antes de tener producto rentable en la línea principal de humanoides) combinada con dinero paciente estatal explícito."
+    },
+    {
+      "name": "Deep Robotics",
+      "aliases": [
+        "云深处科技",
+        "Hangzhou Yunshenchu Technology Co., Ltd.",
+        "杭州云深处科技股份有限公司"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": 2017,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Empresas estatales de infraestructura (Red Eléctrica Estatal, Red Eléctrica del Sur, China Mobile, Baosteel) que pagan por inspección industrial repetida; en la ronda más reciente, fondos de telecomunicaciones estatales (China Telecom, China Unicom) y bancos",
+      "business_model": "Venta de robots de inspección industrial (series Jueying X, Jueying Lite, Shanmao M) más contratos de mantenimiento para subestaciones y plantas",
+      "products": [
+        {
+          "name": "Jueying X series",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "58.11% de los ingresos de 2025"
+        },
+        {
+          "name": "Jueying Lite series",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "15.23% de los ingresos de 2025"
+        },
+        {
+          "name": "Shanmao M series",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "22.11% de los ingresos de 2025, uso en inspección eléctrica"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Aproximadamente 8 a 9 años: fundada en 2017, con pérdidas de -25.85 MCNY (2023) y -13.29 MCNY (2024), y recién se volvió rentable en 2025 con 28.68 MCNY de utilidad neta, justo antes de solicitar su IPO en el STAR Market.",
+        "q2_venta_repetida": "Sí, y es el hallazgo más fuerte del batch: los ingresos por aplicaciones industriales (Red Eléctrica Estatal, Red Eléctrica del Sur, telecomunicaciones, acero) llegaron a casi 80% del total en 2024 y 2025, lo que indica compra recurrente de operadores de infraestructura, no solo pilotos.",
+        "q3_sustituto": "Compite contra el trabajador humano que sube a la torre o entra a la subestación; la empresa afirma reducir el costo de operación y mantenimiento en subestaciones en un 70% y subir la eficiencia más de 50%, aunque esa cifra es autoreportada.",
+        "verdict": "Es el caso que más se acerca a pasar la rejilla en este batch: el plazo si se acabó (utilidad positiva) y la venta que lo cerró (inspección industrial recurrente) si se repite, aunque la muestra de rentabilidad es de un solo año y el margen neto todavía es muy delgado (28.68 sobre 337 millones de ingresos, 8.5%)."
+      },
+      "method_ids": [
+        4
+      ],
+      "facts": [
+        {
+          "id": "deeprobotics_f1",
+          "field": "revenue_musd",
+          "value": 337,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Ingresos de 2025: 337 millones de yuanes (3.37亿元), tras 50.11 millones (2023) y 103 millones (2024)",
+          "url": "https://finance.sina.com.cn/jjxw/2026-05-19/doc-inhyksxv7565388.shtml",
+          "quote": "2023-2025年营业收入分别为5011.26万元、1.03亿元和3.37亿元，复合增长率159.51%",
+          "publisher": "Sina Finance (citando prospecto)",
+          "published": "2026-05-19"
+        },
+        {
+          "id": "deeprobotics_f2",
+          "field": "net_income_musd",
+          "value": 28.684,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "registro",
+          "claim": "Utilidad neta de 2025: 28.684 millones de yuanes (2868.4万元), primera vez rentable tras perdidas de -25.85 y -13.29 millones en 2023 y 2024",
+          "url": "https://finance.sina.com.cn/jjxw/2026-05-19/doc-inhyksxv7565388.shtml",
+          "quote": "归母净利润分别为-2585.01万元、-1328.99万元和2868.4万元，在2025年度实现盈利",
+          "publisher": "Sina Finance",
+          "published": "2026-05-19"
+        },
+        {
+          "id": "deeprobotics_f3",
+          "field": "gross_margin_pct",
+          "value": 52.83,
+          "unit": "pct",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Margen bruto subio de 33.48% (2023) a 52.83% (2025)",
+          "url": "https://www.eeo.com.cn/2026/0519/882730.shtml",
+          "quote": "Gross margin improvement: 33.48% → 38.76% → 52.83%",
+          "publisher": "Economic Observer (via WebFetch)",
+          "published": "2026-05-19"
+        },
+        {
+          "id": "deeprobotics_f4",
+          "field": "industrial_revenue_share_pct",
+          "value": null,
+          "unit": "pct",
+          "as_of": "2024-2025",
+          "layer": "registro",
+          "claim": "Los ingresos por aplicaciones industriales se acercaron al 80% del total en 2024 y 2025",
+          "url": "https://finance.sina.com.cn/jjxw/2026-05-19/doc-inhyksxv7565388.shtml",
+          "quote": "云深处来自行业应用的收入金额及占比持续提高，2024年度、2025年度收入占比已接近80%。",
+          "publisher": "Sina Finance",
+          "published": "2026-05-19"
+        },
+        {
+          "id": "deeprobotics_f5",
+          "field": "ipo_raise_musd",
+          "value": 2503,
+          "unit": "MCNY",
+          "as_of": "2026-05",
+          "layer": "registro",
+          "claim": "Solicito IPO en el STAR Market por al menos 8298万股 (18% del capital post oferta), buscando recaudar 2,503 millones de yuanes",
+          "url": "https://finance.sina.com.cn/jjxw/2026-05-19/doc-inhyksxv7565388.shtml",
+          "quote": "拟在上交所科创板上市，发行股数不低于8298万股，不低于发行后总股本的18％，募资额25.03亿元。",
+          "publisher": "Sina Finance",
+          "published": "2026-05-19"
+        },
+        {
+          "id": "deeprobotics_f6",
+          "field": "units_cumulative",
+          "value": 5500,
+          "unit": "unidades",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Producción acumulada de cuadrúpedos superó 5,500 unidades; ventas de 2025 crecieron 3 veces a 2,908 unidades",
+          "url": "https://www.eeo.com.cn/2026/0519/882730.shtml",
+          "quote": "Cumulative four-legged robot production exceeded 5,500 units; 2025 sales increased 3x to 2,908 units",
+          "publisher": "Economic Observer",
+          "published": "2026-05-19"
+        },
+        {
+          "id": "deeprobotics_f7",
+          "field": "series_c_raise_musd",
+          "value": 70,
+          "unit": "MUSD",
+          "as_of": "2025-12",
+          "layer": "prensa",
+          "claim": "Levanto 500 millones de yuanes (70 millones de dólares) liderados por CMB International, China Asset Management y fondos de China Telecom y China Unicom",
+          "url": "https://www.scmp.com/tech/tech-trends/article/3335806/chinas-deep-robotics-raises-us70-million-fresh-funds-sector-draws-more-investors",
+          "quote": "raised 500 million yuan (US$70 million) in fresh funding from a group of Chinese investors",
+          "publisher": "South China Morning Post",
+          "published": "2025-12"
+        },
+        {
+          "id": "deeprobotics_f8",
+          "field": "last_valuation_musd",
+          "value": 8000,
+          "unit": "MCNY",
+          "as_of": "2025-12",
+          "layer": "prensa",
+          "claim": "Valuacion aproximada de 8,000 millones de yuanes (1,100 millones de dólares) al iniciar el proceso de IPO",
+          "url": "https://www.caixinglobal.com/2025-12-25/deep-robotics-starts-ipo-tutoring-for-mainland-listing-102396926.html",
+          "quote": "Deep Robotics, valued at about 8 billion yuan ($1.1 billion), began IPO tutoring in December 2025",
+          "publisher": "Caixin Global",
+          "published": "2025-12-25"
+        },
+        {
+          "id": "deeprobotics_f9",
+          "field": "top5_customer_risk",
+          "value": null,
+          "unit": "texto",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Tres de los cinco mayores clientes de 2025 fueron otras empresas de robótica, no usuarios finales, lo que sugiere compras de verificación más que demanda productiva",
+          "url": "https://www.eeo.com.cn/2026/0519/882730.shtml",
+          "quote": "Three of the company's top five 2025 customers were other robotics firms rather than end-users, indicating dependence on verification-stage purchases rather than production-driven demand.",
+          "publisher": "Economic Observer",
+          "published": "2026-05-19"
+        }
+      ],
+      "relations": [],
+      "notes": "Es la única empresa del batch con una cifra de participación de clientes industriales cercana al 80% y con utilidad neta positiva reciente, aunque el hallazgo de que 3 de 5 clientes top son otras robotic firms (no usuarios finales) es una señal de alerta sobre cuánto de esa venta 'industrial' es en realidad venta entre pares del ecosistema."
+    },
+    {
+      "name": "Weilan (AlphaDog)",
+      "aliases": [
+        "Weilan Intelligent Technology",
+        "威神机器人",
+        "AlphaDog"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Consumidores individuales (mercado de mascotas y aficionados), no empresas industriales",
+      "business_model": "Venta directa al consumidor de un robot mascota tipo Spot, orientado a discapacidad visual y compañía, no a inspección industrial",
+      "products": [
+        {
+          "name": "AlphaDog",
+          "price_usd": 2400,
+          "price_fact_id": "weilan_f1",
+          "notes": "16,000 yuanes; vendió más de 1,800 unidades en su primer mes"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "No hay datos de perdidas, financiamiento total ni utilidad; no se puede estimar el plazo con la evidencia disponible.",
+        "q2_venta_repetida": "No hay evidencia de venta repetida más allá del primer mes de lanzamiento (1,800 unidades); no se encontraron cifras de ventas posteriores ni de recompra.",
+        "q3_sustituto": "Compite contra mascotas reales y contra otros robots de compañía; a 2,400 dólares está muy por debajo de Spot pero por encima de los cuadrúpedos EDU chinos genéricos.",
+        "verdict": "null: no hay base suficiente para calificar la rejilla, solo el dato de lanzamiento."
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [
+        {
+          "id": "weilan_f1",
+          "field": "unit_price_usd",
+          "value": 2400,
+          "unit": "USD",
+          "as_of": "2021-04",
+          "layer": "prensa",
+          "claim": "AlphaDog se lanzó a 16,000 yuanes (2,400 dólares)",
+          "url": "https://www.scmp.com/news/china/science/article/3128791/tech-firms-robo-dogs-have-their-day-china-pet-ownership-booms",
+          "quote": "a rather hefty price tag of 16,000 yuan ($2,400)",
+          "publisher": "South China Morning Post",
+          "published": "2021-04"
+        },
+        {
+          "id": "weilan_f2",
+          "field": "units_sold_first_month",
+          "value": 1800,
+          "unit": "unidades",
+          "as_of": "2021-04",
+          "layer": "prensa",
+          "claim": "Vendio más de 1,800 unidades en su primer mes a la venta",
+          "url": "https://www.scmp.com/news/china/science/article/3128791/tech-firms-robo-dogs-have-their-day-china-pet-ownership-booms",
+          "quote": "managed to sell more than 1,800 AlphaDogs in its first month of sale",
+          "publisher": "South China Morning Post",
+          "published": "2021-04"
+        }
+      ],
+      "relations": [],
+      "notes": "Ojo: el batch original pedía 'Weilan / Dogotix (AlphaDog)' como si fueran la misma entidad, pero la investigación muestra que son empresas distintas. Dogotix es la unidad de robótica de Shenzhen que XPeng adquirió en 2023 y que ahora produce el humanoide IRON, no el AlphaDog. Se documenta a Dogotix por separado abajo. No se encontraron datos financieros de Weilan más allá del lanzamiento de 2021; es posible que la empresa haya reducido actividad, lo cual se deja como vacío."
+    },
+    {
+      "name": "Dogotix (ex fabricante de cuadrupedos, ahora unidad de XPeng)",
+      "aliases": [
+        "逐际动力 (posible confusion de nombre)",
+        "XPeng Robotics"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": 2016,
+      "status": "division",
+      "outcome": "abierta",
+      "who_pays": "XPeng (automotriz con capital propio) y fondos de capital de riesgo de primer nivel (IDG Capital, Alibaba, Tencent) que compran tiempo para el pivote de cuadrupedo a humanoide",
+      "business_model": "Originalmente cuadrúpedos y robots sobre orugas para hogar, logística, inspección eléctrica y seguridad; ahora reorientada a producir el humanoide IRON de XPeng",
+      "products": [
+        {
+          "name": "IRON (humanoide, ex-linea de cuadrupedos)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Producción en línea desde septiembre 2026, meta de 1,000 unidades por mes a fin de 2026"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "No se encontró cifra de pérdidas ni fecha de rentabilidad; el plazo lo está comprando directamente XPeng y los inversionistas de la ronda de 900 millones de dólares.",
+        "q2_venta_repetida": "No aplica todavia: la empresa abandono la venta de cuadrupedos como negocio principal para enfocarse en el humanoide IRON, cuyas entregas comerciales inician hasta 2027.",
+        "q3_sustituto": "El cuadrúpedo original competía contra otros robots de inspección; el nuevo humanoide IRON competira contra trabajadores de línea de ensamblaje en las propias plantas de XPeng.",
+        "verdict": "null: es un caso de pivote de linea de negocio, no de una venta de cuadrupedos que siga vigente; no hay base para calificarlo en la rejilla de cuadrupedos."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "dogotix_f1",
+          "field": "capital_raised_musd",
+          "value": 900,
+          "unit": "MUSD",
+          "as_of": "2026-08",
+          "layer": "prensa",
+          "claim": "Levanto más de 900 millones de dólares en una ronda liderada por IDG Capital, con Alibaba, Tencent y el propio XPeng como inversionistas",
+          "url": "https://www.therobotreport.com/xpeng-motors-humanoid-robot-unit-dogotix-raises-900m/",
+          "quote": "raised more than $900 million in its initial funding round",
+          "publisher": "The Robot Report",
+          "published": "2026-08"
+        },
+        {
+          "id": "dogotix_f2",
+          "field": "last_valuation_musd",
+          "value": 6300,
+          "unit": "MUSD",
+          "as_of": "2026-08",
+          "layer": "prensa",
+          "claim": "Valuacion post-transacción de más de 6,300 millones de dólares",
+          "url": "https://www.therobotreport.com/xpeng-motors-humanoid-robot-unit-dogotix-raises-900m/",
+          "quote": "bringing its pre-money valuation to $5 billion and post-transaction valuation to more than $6.3 billion",
+          "publisher": "The Robot Report",
+          "published": "2026-08"
+        },
+        {
+          "id": "dogotix_f3",
+          "field": "original_business",
+          "value": null,
+          "unit": "texto",
+          "as_of": "2026-08",
+          "layer": "prensa",
+          "claim": "La empresa desarrolló originalmente robots cuadrúpedos y sobre orugas para hogar, logística, inspección eléctrica y seguridad, antes del pivote a humanoides",
+          "url": "https://www.therobotreport.com/xpeng-motors-humanoid-robot-unit-dogotix-raises-900m/",
+          "quote": "Dogotix has also developed quadruped and tracked robots for smart home, logistics, power inspection, and security use cases",
+          "publisher": "The Robot Report",
+          "published": "2026-08"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "XPeng",
+          "fact_id": null
+        }
+      ],
+      "notes": "No se pudo confirmar con una fuente verbatim el precio de adquisición de 125 millones de dólares que apareció en un resumen de búsqueda (queda en gaps). Se incluye esta empresa aparte de Weilan para no mezclar dos entidades distintas bajo el mismo nombre."
+    },
+    {
+      "name": "Xiaomi (CyberDog)",
+      "aliases": [
+        "小米CyberDog",
+        "CyberDog 2"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": null,
+      "status": "division",
+      "outcome": "abierta",
+      "who_pays": "Consumidores aficionados y desarrolladores; Xiaomi subsidia el proyecto como vitrina tecnologica, no como negocio autonomo",
+      "business_model": "Venta directa limitada de un robot cuadrúpedo de código abierto, función principalmente de marketing tecnológico para Xiaomi",
+      "products": [
+        {
+          "name": "CyberDog (gen 1)",
+          "price_usd": 1540,
+          "price_fact_id": "xiaomi_f1",
+          "notes": "9,999 yuanes, edicion limitada a 1,000 unidades, 2021"
+        },
+        {
+          "name": "CyberDog 2",
+          "price_usd": 1785,
+          "price_fact_id": "xiaomi_f2",
+          "notes": "12,999 yuanes, 2023"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "No aplica un plazo de negocio independiente: Xiaomi no reporta CyberDog como linea separada en sus resultados financieros, por lo que no se puede medir cuando dejaria de exigir capital.",
+        "q2_venta_repetida": "No hay evidencia de venta repetida a escala; la primera generación fue explícitamente limitada a 1,000 unidades y no se encontraron cifras de unidades vendidas de CyberDog 2.",
+        "q3_sustituto": "Compite contra otros robots de aficionado (Unitree Go1/Go2) y no contra un sustituto industrial; el precio es comparable al Go2 Air de Unitree.",
+        "verdict": "null: CyberDog es una vitrina de marca dentro de Xiaomi, no un negocio que pueda evaluarse solo con la rejilla de plazo y venta repetida."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "xiaomi_f1",
+          "field": "unit_price_usd",
+          "value": 1540,
+          "unit": "USD",
+          "as_of": "2021",
+          "layer": "empresa",
+          "claim": "CyberDog original se vendió en 9,999 yuanes (1,540 dólares), limitado a 1,000 unidades",
+          "url": "https://wccftech.com/xiaomi-launches-first-robotic-dog-called-cyberdog/",
+          "quote": "the CyberDog will set you back by 9,999 yuan, or $1,540",
+          "publisher": "Wccftech",
+          "published": "2021"
+        },
+        {
+          "id": "xiaomi_f1b",
+          "field": "units_limited",
+          "value": 1000,
+          "unit": "unidades",
+          "as_of": "2021",
+          "layer": "empresa",
+          "claim": "Edición limitada a 1,000 unidades para fans, ingenieros y entusiastas",
+          "url": "https://wccftech.com/xiaomi-launches-first-robotic-dog-called-cyberdog/",
+          "quote": "1000 units of the CyberDog for fans, engineers, enthusiasts, and others",
+          "publisher": "Wccftech",
+          "published": "2021"
+        },
+        {
+          "id": "xiaomi_f2",
+          "field": "unit_price_usd",
+          "value": 1785,
+          "unit": "USD",
+          "as_of": "2023-08",
+          "layer": "prensa",
+          "claim": "CyberDog 2 se lanzó a 12,999 yuanes (1,785 dólares) en agosto de 2023",
+          "url": "https://technode.com/2023/08/15/xiaomi-releases-the-cyberdog-2-a-smart-quadruped-bio-robot/",
+          "quote": "the company's second-generation quadrupedal robot, with a price of RMB 12,999 ($1,785)",
+          "publisher": "TechNode",
+          "published": "2023-08-15"
+        }
+      ],
+      "relations": [],
+      "notes": "No se encontraron datos de ingresos, unidades vendidas de CyberDog 2, ni de rentabilidad; Xiaomi no desglosa esta línea en sus reportes financieros (Smartphone & AIoT vs Smart EV), así que queda fuera del alcance de la rejilla de plazo."
+    },
+    {
+      "name": "LimX Dynamics",
+      "aliases": [
+        "逐际动力"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": 2022,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Fondos de capital de riesgo internacionales y estrategicos (Stone Venture de Dubai, SAIC, Nio Capital, IDG, Alibaba) que compran tiempo antes de una posible salida a bolsa en Hong Kong",
+      "business_model": "Venta de robots multi-forma (cuadrupedo/bipedo Tron 1 y Tron 2) y del humanoide Oli, con preventa directa",
+      "products": [
+        {
+          "name": "LimX Oli (humanoide)",
+          "price_usd": 22730,
+          "price_fact_id": "limx_f3",
+          "notes": "Preventa desde julio 2025 a 158,000 yuanes"
+        },
+        {
+          "name": "Tron 1 (bipedo/cuadrupedo multi-forma)",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Sin precio público confirmado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Recaudo 400 millones de dólares en la primera mitad de 2026 (incluyendo 200 millones de la Serie B en febrero 2026), lo que indica que el plazo sigue siendo financiado por capital privado, sin indicios de rentabilidad reportada.",
+        "q2_venta_repetida": "No se encontró evidencia de venta repetida a clientes industriales; la empresa vende principalmente preórdenes de su humanoide Olí y plataformas de investigación Trón.",
+        "q3_sustituto": "Compite contra otros humanoides y cuadrúpedos de investigación chinos (Unitree, Deep Robotics) en el segmento académico; no hay evidencia de sustitución de mano de obra industrial.",
+        "verdict": "null: no hay base suficiente para calificar la rejilla porque no se encontraron cifras de ingresos, clientes o unidades vendidas, solo montos de financiamiento."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "limx_f1",
+          "field": "capital_raised_musd",
+          "value": 200,
+          "unit": "MUSD",
+          "as_of": "2026-02-02",
+          "layer": "prensa",
+          "claim": "Serie B de 200 millones de dólares completada el 2 de febrero de 2026, con Stone Venture de Dubái entre los inversionistas",
+          "url": "https://cnevpost.com/2026/02/02/chinese-humanoid-robot-maker-limx-secures-200-million-in-series-b-funding/",
+          "quote": "$200 million Series B funding round",
+          "publisher": "CnEVPost",
+          "published": "2026-02-02"
+        },
+        {
+          "id": "limx_f2",
+          "field": "capital_raised_h1_musd",
+          "value": 400,
+          "unit": "MUSD",
+          "as_of": "2026-07",
+          "layer": "prensa",
+          "claim": "Recáudo un total de 400 millones de dólares en la primera mitad de 2026, alcanzando una valuación de 2,200 millones de dólares",
+          "url": "https://www.chinapulse.com/data-news/2026/07/14/limx-dynamics-hits-a-2-2bn-humanoid-valuation",
+          "quote": "raising around $400 million in the first half of 2026 for a valuation of around $2.2 billion",
+          "publisher": "ChinaPulse",
+          "published": "2026-07-14"
+        },
+        {
+          "id": "limx_f3",
+          "field": "unit_price_usd",
+          "value": 22730,
+          "unit": "USD",
+          "as_of": "2025-07",
+          "layer": "empresa",
+          "claim": "El humanoide Oli acepto preordenes desde julio de 2025 a 158,000 yuanes",
+          "url": "https://www.limxdynamics.com/en/news/BK000057",
+          "quote": "LimX Oli full-size general-purpose humanoid robot began accepting pre-orders in July 2025, priced starting at RMB 158,000 ($22,730)",
+          "publisher": "LimX Dynamics (sitio propio)",
+          "published": "2025-07"
+        }
+      ],
+      "relations": [],
+      "notes": "LimX se presenta a sí misma principalmente como empresa de humanoides; su presencia en cuadrúpedos es vía las plataformas de investigación Tron 1 y W1, sin precios públicos confirmados. La evidencia de negocio de cuadrúpedos puro es débil."
+    },
+    {
+      "name": "MagicLab",
+      "aliases": [
+        "魔法原子",
+        "Magiclab Robotics Technology (Wuxi) Co., Ltd."
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": 2024,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Fondos de capital de riesgo chinos (Zhuichuang Ventures, Yipo Fund, Hexin Zhiyuan) en rondas sucesivas en menos de un año desde la fundación",
+      "business_model": "Venta de humanoides (MagicBot) y cuadrúpedos industriales (MagicDog Y1, W, EDU) para inspección pesada y escenarios industriales",
+      "products": [
+        {
+          "name": "MagicDog Y1",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "150 kg de carga, 6 m/s, usado en labores de emergencia por inundaciones en Guangxi; sin precio público"
+        },
+        {
+          "name": "MagicDog EDU",
+          "price_usd": 6760,
+          "price_fact_id": null,
+          "notes": "Precio de reventa listado por distribuidor, no confirmado con fuente primaria de MagicLab"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Fundada en enero de 2024, ya levanto al menos dos rondas (150 millones de yuanes en ángel, más una ronda posterior de varios cientos de millones de yuanes) en menos de un año y medio; el plazo sigue siendo financiado por capital de riesgo.",
+        "q2_venta_repetida": "Hay un caso operativo real (despliegue 24/7 del MagicDog Y1 en labores de emergencia por inundaciones en Guangxi) pero no hay cifras de ingresos ni de clientes recurrentes que confirmen venta repetida a escala.",
+        "q3_sustituto": "El MagicDog Y1 compite contra brigadas humanas de rescate e inspección en condiciones extremas (pendientes de hasta 84.5 grados, IP67); no hay precio comparativo confirmado con fuente primaria.",
+        "verdict": "null: no hay base suficiente para calificar la rejilla porque faltan cifras de ingresos y clientes; solo hay financiamiento y un caso de uso operativo puntual."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "magiclab_f1",
+          "field": "capital_raised_angel_musd",
+          "value": 150,
+          "unit": "MCNY",
+          "as_of": "2024-12",
+          "layer": "prensa",
+          "claim": "Ronda angel de 150 millones de yuanes liderada por Zhuichuang Ventures, con Yipo Fund como coinversionista",
+          "url": "https://www.yicai.com/news/102416634.html",
+          "quote": "完成1.5亿元天使轮融资，本轮融资由追创创投领投，翼朴基金跟投",
+          "publisher": "Yicai",
+          "published": "2024-12"
+        },
+        {
+          "id": "magiclab_f2",
+          "field": "planned_deliveries_2025",
+          "value": null,
+          "unit": "texto",
+          "as_of": "2024-12",
+          "layer": "empresa",
+          "claim": "La empresa esperaba entregar cientos de unidades de MagicBot de producción en serie durante 2025",
+          "url": "https://www.yicai.com/news/102416634.html",
+          "quote": "公司预计于2025年交付数百台量产版MagicBot",
+          "publisher": "Yicai",
+          "published": "2024-12"
+        },
+        {
+          "id": "magiclab_f3",
+          "field": "deployment_case",
+          "value": null,
+          "unit": "texto",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "El MagicDog Y1 se desplego en operaciones de emergencia por inundaciones en Guangxi de forma continua",
+          "url": "https://www.aparobot.com/robots/magicdog-y1",
+          "quote": "The MagicDog Y1 has been deployed for 24/7 flood-relief operations in Guangxi, demonstrating real-world industrial use.",
+          "publisher": "Aparobot (ficha de producto)",
+          "published": "2025"
+        }
+      ],
+      "relations": [],
+      "notes": "No se pudo verificar con fuente primaria si MagicLab es una incubación de Dreame (追觅); una búsqueda específica en el artículo de Yicai no encontró esa relación, así que se deja fuera y se anota en gaps para no repetir un dato sin confirmar."
+    }
+  ],
+  "segment_facts": [
+    {
+      "id": "seg_f1",
+      "field": "unit_price_usd",
+      "value": 74500,
+      "unit": "USD",
+      "as_of": "2020-06",
+      "layer": "empresa",
+      "claim": "Boston Dynamics Spot Explorer se vendió por primera vez al público comercial en 74,500 dólares en junio de 2020, el punto de referencia contra el que se mide la guerra de precios china",
+      "url": "https://techcrunch.com/2020/06/16/now-any-us-business-can-buy-boston-dynamics-spot-robot-for-74500",
+      "quote": "Spot robot, x2 Spot batteries, Spot charger, Tablet controller and charger, Robot case for storage and transportation, Power case for battery and charger storage and transportation, Python client packages for the Spot API's, Software updates when available, Standard warranty",
+      "publisher": "TechCrunch",
+      "published": "2020-06-16"
+    },
+    {
+      "id": "seg_f2",
+      "field": "unit_price_usd_current",
+      "value": null,
+      "unit": "USD",
+      "as_of": "2026",
+      "layer": "analista",
+      "claim": "En 2026 Boston Dynamics ya no publica precio fijo; registros de compras públicas muestran unidades configuradas entre 150,000 y 375,000 dólares, muy por encima de cualquier cuadrúpedo chino del batch",
+      "url": "https://robotsourced.com/guides/boston-dynamics-spot-price/",
+      "quote": "Boston Dynamics now publishes no public price and sells only through its sales team, with public procurement records showing configured units running $150,000 to $375,000.",
+      "publisher": "RobotSourced",
+      "published": "2026"
+    }
+  ],
+  "voices": [
+    {
+      "id": "voice_1",
+      "entity": "Andreas Makris y Kevin Finisterre (UniPwn)",
+      "layer": "operador",
+      "stance": "critica",
+      "claim": "Investigadores de seguridad revelaron en septiembre de 2025 una vulnerabilidad (UniPwn) en los cuadrupedos Go2 y B2 y los humanoides G1 y H1 de Unitree: claves criptograficas fijas en el firmware permiten tomar control root por Bluetooth y propagarse como gusano entre robots cercanos",
+      "url": "https://spectrum.ieee.org/unitree-robot-exploit",
+      "quote": "An infected robot can simply scan for other Unitree robots in BLE range and automatically compromise them, creating a robot botnet that spreads without user intervention.",
+      "publisher": "IEEE Spectrum",
+      "published": "2025-09-20"
+    },
+    {
+      "id": "voice_2",
+      "entity": "Victor Mayoral-Vilches (Alias Robotics)",
+      "layer": "analista",
+      "stance": "critica",
+      "claim": "Un experto en ciberseguridad de robots resume el problema de fondo: un robot solo es seguro si es seguro, cuestionando si la carrera por bajar precios en China sacrifico controles basicos de seguridad",
+      "url": "https://spectrum.ieee.org/unitree-robot-exploit",
+      "quote": "Robots are only safe if secure",
+      "publisher": "IEEE Spectrum",
+      "published": "2025-09-20"
+    },
+    {
+      "id": "voice_3",
+      "entity": "Unitree (respuesta oficial)",
+      "layer": "empresa",
+      "stance": "defensiva",
+      "claim": "Unitree reconocio las vulnerabilidades reportadas por usuarios y dijo haber corregido la mayoria, sin dar cronograma detallado ni admitir la gravedad total del hallazgo de UniPwn",
+      "url": "https://spectrum.ieee.org/unitree-robot-exploit",
+      "quote": "We have become aware that some users have discovered security vulnerabilities and network-related issues while using our robots. We immediately began addressing these concerns and have now completed the majority of the fixes.",
+      "publisher": "IEEE Spectrum (declaracion de Unitree)",
+      "published": "2025-09"
+    },
+    {
+      "id": "voice_4",
+      "entity": "Analistas de mercado (via The Robot Report)",
+      "layer": "analista",
+      "stance": "escepticismo",
+      "claim": "Tras el desplome bursátil de Unitree, analistas cuestionan cuánto de la valuación (llegó a cotizar a más de 250 veces sus ingresos de 2025) refleja ventas reales frente a hype de humanoides",
+      "url": "https://www.therobotreport.com/unitree-shares-down-53-from-ipo-debut/",
+      "quote": "At its peak valuation of roughly $66 billion, Unitree was worth more than 250 times its 2025 revenue",
+      "publisher": "The Robot Report",
+      "published": "2026-08"
+    },
+    {
+      "id": "voice_5",
+      "entity": "Reportaje sobre Deep Robotics (Economic Observer)",
+      "layer": "analista",
+      "stance": "escepticismo",
+      "claim": "Un análisis periodístico señala que tres de los cinco mayores clientes de Deep Robotics en 2025 fueron otras empresas de robótica y no usuarios industriales finales, lo que pone en duda que el 80% de ingresos 'industriales' sea demanda de uso real y no compras de verificación técnica entre competidores",
+      "url": "https://www.eeo.com.cn/2026/0519/882730.shtml",
+      "quote": "Three of the company's top five 2025 customers were other robotics firms rather than end-users, indicating dependence on verification-stage purchases rather than production-driven demand.",
+      "publisher": "Economic Observer",
+      "published": "2026-05-19"
+    }
+  ],
+  "gaps": [
+    "No se encontró el monto exacto en yuanes o dólares de la inversión estatal china en Unitree antes de la IPO (solo se documentó la colocación estratégica en el momento de salir a bolsa, no rondas previas con fondos gubernamentales).",
+    "No se pudo confirmar el porcentaje exacto asignado al Beijing Robot Industry Development Fund ni el monto en yuanes de esa participación en la IPO de Unitree; una fuente de búsqueda mencionó 3.83% pero no se pudo verificar con una cita textual de una página primaria.",
+    "No se encontró el precio de adquisición de 2023 de Dogotix por parte de XPeng con una fuente que lo cite textualmente (apareció en un resumen de búsqueda como 125 millones de dólares pero no se pudo verificar en la fuente original).",
+    "No se encontraron cifras de ingresos, unidades vendidas o clientes de Weilan (AlphaDog) más allá del lanzamiento de 2021; no se sabe si la empresa sigue operando en 2026.",
+    "No se encontraron datos financieros (ingresos, pérdidas, clientes) de MagicLab más allá de los montos de las dos rondas de financiamiento; tampoco se pudo confirmar si es una incubación de Dreame (追觅).",
+    "No se encontró el precio oficial del MagicDog Y1 de MagicLab con una fuente primaria de la empresa; el precio de 6,760 dólares del MagicDog EDU viene de un distribuidor, no de MagicLab directamente.",
+    "No se encontraron cifras de unidades vendidas de Xiaomi CyberDog 2 ni si Xiaomi reporta esta línea como generadora de ingresos o solo como vitrina tecnológica.",
+    "No se encontró con fuente primaria el precio actual de venta de LimX Tron 1 o Tron 2 en su configuración cuadrúpedo, solo el precio del humanoide Olí.",
+    "El batch original agrupaba 'Weilan / Dogotix (AlphaDog)' como si fueran una sola entidad; la investigación muestra que son empresas distintas (Weilan hace AlphaDog, Dogotix es la ex unidad de cuadrúpedos de XPeng que ahora hace el humanoide IRON). Se documentaron por separado.",
+    "Ingresos de Unitree en 2025: las fuentes no coinciden. Biggo da 1,708 millones de yuanes, Caixin 1.7 mil millones, y las participaciones por línea (868 millones de humanoides igual a 51.78 por ciento) implican un total cercano a 1,677 millones, que podría ser solo el ingreso del negocio principal. Confirmar en el folleto oficial del SSE."
+  ]
+}

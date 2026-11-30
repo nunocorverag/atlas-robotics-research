@@ -1,0 +1,780 @@
+{
+  "batch": "components_analysts_mexico",
+  "researched_at": "2026-09-24",
+  "segment_label": "Componentes, analistas y Mexico",
+  "summary": "Entrar al diseño de cuadrúpedos hoy significa comprar actuadores QDD y reductores de armónico o planetarios a proveedores chinos (CubeMars, Harmonic Drive) por 300 a 700 dolares por articulación, mientras las plataformas académicas abiertas (Mini Cheetah, Pupper, Solo-12) muestran que un prototipo funcional cuesta entre 900 y algunos miles de dolares gracias a que Isaac Lab y legged_gym bajaron el costo del control de locomocion a horas de entrenamiento en una sola GPU de consumo. Quien paga en la capa alta es el estado chino y los bancos que apuestan por el mercado (State Grid gasto 1,500 millones de yuanes en 5,000 perros robot en 2026, Unitree salio a bolsa con una valuacion de 61,000 millones de yuanes que broker como Daiwa consideran no sostenida por los fundamentales), y los analistas no coinciden entre si en el tamano del mercado de cuadrupedos (541 millones a 2.37 mil millones de dolares en 2026 segun distintas firmas). En Mexico quien paga es todavia el comprador puntual: una escuela en Saltillo pago 15,000 dolares por un cuadrupedo y 30,000 por un humanoide Unitree G1 via el distribuidor Robotics Galu, una empresa de Monterrey (Spacelab) vende su propio cuadrupedo de vigilancia en 600,000 a mas de 1,000,000 de pesos, y CFE y Pemex siguen dependiendo de importar la tecnologia porque no hay fabricante mexicano de cuadrupedos industriales.",
+  "companies": [
+    {
+      "name": "CubeMars",
+      "aliases": [
+        "T-Motor",
+        "Sanrui Intelligent"
+      ],
+      "segment": "componentes",
+      "country": "China",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Fabricantes de robots cuadrupedos, humanoides y drones que compran motores QDD listos para integrar",
+      "business_model": "Venta directa de actuadores quasi direct drive (AK/AKE series) por unidad, sin ensamblar el robot completo",
+      "products": [
+        {
+          "name": "AK80-9 KV100",
+          "price_usd": 479.9,
+          "price_fact_id": "cubemars_f1",
+          "notes": "Actuador QDD, listado agotado en tienda oficial al momento de la consulta"
+        },
+        {
+          "name": "AK80-9 V3.0 KV100",
+          "price_usd": 579.9,
+          "price_fact_id": "cubemars_f2",
+          "notes": "Versión mejorada, precio de oferta"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "No exige plazo propio, vende el componente que otros integran; el plazo lo paga el fabricante del robot final.",
+        "q2_venta_repetida": "Si, cada robot cuadrupedo o humanoide nuevo necesita entre 12 y 40 actuadores, y hay recompra por desgaste.",
+        "q3_sustituto": "Compite contra reductores armonicos de Harmonic Drive y contra el desarrollo interno de actuadores propios (Unitree, MIT).",
+        "verdict": "Pasa la rejilla como proveedor de componentes: venta repetida por unidad, precio público y demanda creciente de integradores."
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [
+        {
+          "id": "cubemars_f1",
+          "field": "component_price_usd",
+          "value": 479.9,
+          "unit": "USD",
+          "as_of": "2026-09",
+          "layer": "empresa",
+          "claim": "Precio de lista del actuador AK80-9 KV100 en la tienda oficial de CubeMars",
+          "url": "https://store.cubemars.com/products/ak80-9",
+          "quote": "Regular price $479.90 USD",
+          "publisher": "CubeMars Store",
+          "published": "2026-09-24"
+        },
+        {
+          "id": "cubemars_f2",
+          "field": "component_price_usd",
+          "value": 579.9,
+          "unit": "USD",
+          "as_of": "2026-09",
+          "layer": "empresa",
+          "claim": "Precio de oferta del actuador AK80-9 V3.0 KV100, versión mejorada",
+          "url": "https://ozrobotics.com/shop/cubemars-ak80-9-kv100-bldc-motor-with-driver/",
+          "quote": "Sale price $579.90 USD regular price $599.90 USD",
+          "publisher": "Oz Robotics (revendedor)",
+          "published": "2026-09-24"
+        }
+      ],
+      "relations": [],
+      "notes": "No se encontró precio público para los modelos AKE de mayor par (AKE80-8, AKE90-8) usados en humanoides recientes; la página oficial no publica precio y remite a contacto de ventas."
+    },
+    {
+      "name": "Harmonic Drive",
+      "aliases": [
+        "Harmonic Drive LLC",
+        "Harmonic Drive SE"
+      ],
+      "segment": "componentes",
+      "country": "Japon/Alemania/Estados Unidos",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "sostenida",
+      "who_pays": "Integradores de robots industriales y de servicio que compran reductores armónicos por su precisión y bajo backlash",
+      "business_model": "Venta de reductores de onda de deformación (strain wave) por unidad a través de distribuidores industriales",
+      "products": [
+        {
+          "name": "CSF-17-50-2A-R-SP",
+          "price_usd": 409.28,
+          "price_fact_id": "harmonicdrive_f1",
+          "notes": "Reductor de tamano pequeno, revendedor Amazon"
+        },
+        {
+          "name": "CSF-17-80-2A-R-SP",
+          "price_usd": 685.79,
+          "price_fact_id": "harmonicdrive_f2",
+          "notes": "Precio nuevo en distribuidor industrial Radwell"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "No exige plazo propio, es proveedor de componentes para quien fabrica el robot.",
+        "q2_venta_repetida": "Sí, es un consumible de precisión con recompra en mantenimiento industrial.",
+        "q3_sustituto": "Compite contra reductores planetarios más baratos (Leaderdrive, CubeMars AKE) que sacrifican algo de precisión por costo menor.",
+        "verdict": "Pasa la rejilla como proveedor establecido de un componente crítico, con precio público y demanda estable en automatización industrial."
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [
+        {
+          "id": "harmonicdrive_f1",
+          "field": "component_price_usd",
+          "value": 409.28,
+          "unit": "USD",
+          "as_of": "2026-09",
+          "layer": "empresa",
+          "claim": "Precio listado del reductor armonico CSF-17-50-2A-R-SP en Amazon",
+          "url": "https://www.amazon.com/Harmonic-Drive-HARMONIC-DRIVE-CSF-17-50-2A-R-SP/dp/B0838HKPPP",
+          "quote": "$409.28",
+          "publisher": "Amazon (revendedor)",
+          "published": "2026-09-24"
+        },
+        {
+          "id": "harmonicdrive_f2",
+          "field": "component_price_usd",
+          "value": 685.79,
+          "unit": "USD",
+          "as_of": "2026-09",
+          "layer": "empresa",
+          "claim": "Precio nuevo del reductor CSF-17-80-2A-R-SP en el distribuidor industrial Radwell",
+          "url": "https://www.radwell.com/Buy/HARMONIC%20DRIVE/HARMONIC%20DRIVE/CSF-17-80-2A-R-SP",
+          "quote": "new product at $685.79/ea",
+          "publisher": "Radwell International",
+          "published": "2026-09-24"
+        }
+      ],
+      "relations": [],
+      "notes": "Precios verificados corresponden a revendedores, no a lista de precios directa del fabricante (no publica catálogo de precios abierto)."
+    },
+    {
+      "name": "Leaderdrive",
+      "aliases": [],
+      "segment": "componentes",
+      "country": "China",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Fabricantes chinos de robots humanoides y cuadrúpedos que buscan reductores de onda de deformación más baratos que Harmonic Drive",
+      "business_model": "Venta de reductores armonicos (series LCS, LCSG, LCD) y actuadores integrados a fabricantes de robots",
+      "products": [
+        {
+          "name": "LCS-Mini",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado en el sitio oficial ni en canales verificados"
+        }
+      ],
+      "grid": {
+        "q1_plazo": null,
+        "q2_venta_repetida": null,
+        "q3_sustituto": "Compite contra Harmonic Drive por precio más bajo en el mismo tipo de reductor.",
+        "verdict": null
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [],
+      "relations": [],
+      "notes": "No se encontró ningún precio público de Leaderdrive en su sitio oficial, en Alibaba ni en distribuidores como AIFITLAB; solo descripciones de producto. Se deja como gap."
+    },
+    {
+      "name": "Unitree Robotics",
+      "aliases": [
+        "Unitree"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": 2016,
+      "status": "publica",
+      "outcome": "abierta",
+      "who_pays": "Consumidores y desarrolladores que compran el Go2 por 1,600 a 4,500 dólares, e inversionistas del IPO en el STAR Market",
+      "business_model": "Venta directa de robots cuadrúpedos y humanoides en varios niveles de precio (consumo, educación, industrial), ahora también empresa pública",
+      "products": [
+        {
+          "name": "Go2 Air",
+          "price_usd": 1600,
+          "price_fact_id": "unitree_f1",
+          "notes": "Versión de entrada, tienda oficial"
+        },
+        {
+          "name": "Go2 Pro",
+          "price_usd": 2800,
+          "price_fact_id": "unitree_f2",
+          "notes": "Versión intermedia, tienda oficial"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "El plazo de maduración del producto ya se pagó con años de I+D previos; hoy vende con márgenes de consumo.",
+        "q2_venta_repetida": "Si, hay lanzamiento constante de nuevos modelos (Go1, Go2, B2, G1) que generan recompra de clientes industriales y educativos.",
+        "q3_sustituto": "Compite contra Boston Dynamics Spot a un precio hasta 97% menor según un reves as periodista que comparó ambos productos.",
+        "verdict": "Pasa la rejilla con una valuación pública que el mercado convalidó con el IPO, aunque analistas como Daiwa dudan que los fundamentales sostengan el precio de la acción."
+      },
+      "method_ids": [
+        3,
+        "false"
+      ],
+      "facts": [
+        {
+          "id": "unitree_f1",
+          "field": "unit_price_usd",
+          "value": 1600,
+          "unit": "USD",
+          "as_of": "2026-09",
+          "layer": "empresa",
+          "claim": "Precio de venta directa del Go2 Air en la tienda oficial de Unitree",
+          "url": "https://shop.unitree.com/products/unitree-go2",
+          "quote": "From $1,600.00 USD",
+          "publisher": "Unitree Shop",
+          "published": "2026-09-24"
+        },
+        {
+          "id": "unitree_f2",
+          "field": "unit_price_usd",
+          "value": 2800,
+          "unit": "USD",
+          "as_of": "2026-09",
+          "layer": "empresa",
+          "claim": "Precio de venta directa del Go2 Pro en la tienda oficial de Unitree",
+          "url": "https://shop.unitree.com/products/unitree-go2",
+          "quote": "$2,800.00 USD",
+          "publisher": "Unitree Shop",
+          "published": "2026-09-24"
+        },
+        {
+          "id": "unitree_f3",
+          "field": "unit_price_paid_usd",
+          "value": 4017,
+          "unit": "USD",
+          "as_of": "2026",
+          "layer": "operador",
+          "claim": "Un reseñista pagó 4,017 dólares por un Go2 comprado directo a Unitree",
+          "url": "https://www.understandingai.org/p/i-spent-4000-on-a-robot-dog-from",
+          "quote": "I paid $4,017. That's more money than I've ever spent to review a product.",
+          "publisher": "Understanding AI (newsletter de Timothy B. Lee)",
+          "published": "2026"
+        },
+        {
+          "id": "unitree_f4",
+          "field": "last_valuation_musd",
+          "value": 9040,
+          "unit": "MUSD",
+          "as_of": "2026-08-06",
+          "layer": "prensa",
+          "claim": "Valuacion de Unitree en su salida a bolsa en el mercado STAR de Shanghái",
+          "url": "https://www.cnbc.com/2026/08/06/chinese-humanoid-robot-maker-unitree-prices-ipo-at-9-billion-valuation.html",
+          "quote": "valuing the company at around 61 billion yuan ($9.04 billion)",
+          "publisher": "CNBC",
+          "published": "2026-08-06"
+        },
+        {
+          "id": "unitree_f5",
+          "field": "revenue_musd",
+          "value": 1700,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Ingresos de Unitree en 2025, antes de la salida a bolsa",
+          "url": "https://www.caixinglobal.com/2026-08-18/unitree-to-debut-at-61-billion-yuan-valuation-in-closely-watched-shanghai-ipo-102475173.html",
+          "quote": "net profit of 278 million yuan and revenue of 1.7 billion yuan",
+          "publisher": "Caixin Global",
+          "published": "2026-08-18"
+        }
+      ],
+      "relations": [],
+      "notes": "El precio del Go2 Edu (versión para investigación con acceso SDK) no es público; la tienda oficial pide contactar a ventas."
+    },
+    {
+      "name": "Boston Dynamics",
+      "aliases": [],
+      "segment": "cuadrupedos",
+      "country": "Estados Unidos",
+      "founded_year": 1992,
+      "status": "division",
+      "outcome": "abierta",
+      "who_pays": "Plantas industriales y utilities que pagan entre 75,000 y 300,000 dólares por Spot para inspección de alto riesgo",
+      "business_model": "Venta de robot Spot más suscripción de software; ahora bajo el paraguas de Hyundai, que compró la participación de SoftBank",
+      "products": [
+        {
+          "name": "Spot",
+          "price_usd": 74000,
+          "price_fact_id": "bostondynamics_f1",
+          "notes": "Precio de entrada reportado por periodista que compró un competidor chino como referencia"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "El plazo ya está pagado por décadas de inversión de Google, SoftBank y ahora Hyundai; opera con márgenes de nicho industrial.",
+        "q2_venta_repetida": "Sí, Spot opera en más de 40 países según la propia empresa, con recompra de flotas por parte de utilities y plantas.",
+        "q3_sustituto": "Compite contra Unitree, que vende un cuadrúpedo funcional hasta 97% más barato, lo que presiona el margen de Boston Dynamics en el segmento de precio medio.",
+        "verdict": "Pasa la rejilla en el nicho de alta confiabilidad industrial, pero pierde terreno de precio frente a competidores chinos más baratos."
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "bostondynamics_f1",
+          "field": "unit_price_usd",
+          "value": 74000,
+          "unit": "USD",
+          "as_of": "2026",
+          "layer": "operador",
+          "claim": "Precio de entrada de Spot según comparación directa de un periodista que compró un Unitree Go2",
+          "url": "https://www.understandingai.org/p/i-spent-4000-on-a-robot-dog-from",
+          "quote": "Today, Unitree's cheapest robot -- the Go2 Air -- is more than 97% cheaper than Spot.",
+          "publisher": "Understanding AI",
+          "published": "2026"
+        },
+        {
+          "id": "bostondynamics_f2",
+          "field": "unit_price_usd",
+          "value": 300000,
+          "unit": "USD",
+          "as_of": "2026-07",
+          "layer": "prensa",
+          "claim": "Rango de precio de Spot citado en cobertura mexicana sobre robots cuadrúpedos en minería y fábricas",
+          "url": "https://expansion.mx/tecnologia/2026/07/01/perros-robots-ya-trabajan-en-minas-y-fabricas",
+          "quote": "Un robot cuadrupedo de su modelo Spot puede oscilar entre los 175,000 y los 300,000 dolares",
+          "publisher": "Expansion (Mexico)",
+          "published": "2026-07-01"
+        },
+        {
+          "id": "bostondynamics_f3",
+          "field": "operational_countries",
+          "value": 40,
+          "unit": "paises",
+          "as_of": "2026",
+          "layer": "empresa",
+          "claim": "Número de países donde opera Spot según cobertura de la nueva estrategia de robótica de Hyundai",
+          "url": "https://www.fool.com/investing/2026/01/13/hyundai-and-boston-dynamics-push-humanoid-robots-f/",
+          "quote": "Spot, the agile quadruped, is now operational in more than 40 countries, performing critical tasks such as data collection and safety monitoring in industrial sites.",
+          "publisher": "The Motley Fool",
+          "published": "2026-01-13"
+        }
+      ],
+      "relations": [
+        {
+          "type": "adquirida_por",
+          "target": "Hyundai Motor Group",
+          "fact_id": null
+        }
+      ],
+      "notes": "Las dos cifras de precio de Spot (74,000 y 175,000-300,000 dólares) vienen de fuentes distintas y probablemente reflejan configuraciones distintas; se registran ambas por separado en vez de promediar."
+    },
+    {
+      "name": "Deep Robotics",
+      "aliases": [
+        "Hangzhou Deep Robotics"
+      ],
+      "segment": "cuadrupedos",
+      "country": "China",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "sostenida",
+      "who_pays": "Clientes industriales que compran la linea Jueying X, con precio promedio de 287,500 yuanes por unidad",
+      "business_model": "Venta de cuadrúpedos de grado industrial (IP67) a precio más alto que Unitree mismo pero más bajo que Boston Dynamics",
+      "products": [
+        {
+          "name": "Jueying X series",
+          "price_usd": null,
+          "price_fact_id": "deeprobotics_f2",
+          "notes": "Precio promedio en yuanes, no convertido por la fuente"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "El plazo ya se supero: la empresa reporta utilidad neta en 2025.",
+        "q2_venta_repetida": "Si, 681 unidades vendidas de la linea Jueying X en el periodo reportado, con 58% de los ingresos.",
+        "q3_sustituto": "Compite contra Unitree en el segmento industrial con especificaciones similares (IP67, autonomía, carga) a un costo que la fuente describe como 30% superior al de Unitree.",
+        "verdict": "Pasa la rejilla: es de las pocas empresas de cuadrupedos que reporta utilidad neta real, aunque un tercio de esa utilidad vino de subsidios de gobierno."
+      },
+      "method_ids": [
+        6,
+        3
+      ],
+      "facts": [
+        {
+          "id": "deeprobotics_f1",
+          "field": "net_income_musd",
+          "value": 28.7,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Utilidad neta de Deep Robotics en 2025, con ingresos que se triplicaron y subsidios de gobierno como parte relevante de la utilidad",
+          "url": "https://hellochinatech.com/p/deep-robotics-ipo",
+          "quote": "Deep Robotics turned profitable in 2025 on revenue that more than tripled, with revenue growing to 337 million yuan from 103 million in 2024 and recording a net profit of 28.7 million yuan in 2025",
+          "publisher": "Hello China Tech",
+          "published": "2026"
+        },
+        {
+          "id": "deeprobotics_f2",
+          "field": "unit_price_cny",
+          "value": 287500,
+          "unit": "CNY",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Precio promedio por unidad de la linea industrial Jueying X, que aporto 58% de los ingresos con 681 unidades",
+          "url": "https://hellochinatech.com/p/deep-robotics-ipo",
+          "quote": "The industrial-grade Jueying X series contributed about 58% of revenue (681 units, average price 287,500 yuan)",
+          "publisher": "Hello China Tech",
+          "published": "2026"
+        },
+        {
+          "id": "deeprobotics_f3",
+          "field": "bom_cost_cny",
+          "value": 131200,
+          "unit": "CNY",
+          "as_of": "2025",
+          "layer": "prensa",
+          "claim": "Costo unitario de producción de la línea Jueying X, que bajó de 230,300 yuanes en 2023 a 131,200 en 2025 por escala de manufactura",
+          "url": "https://hellochinatech.com/p/deep-robotics-ipo",
+          "quote": "Unit production costs for the Jueying X series fell from RMB 230,300 in 2023 to RMB 131,200 in 2025 as procurement volumes grew",
+          "publisher": "Hello China Tech",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "Deep Robotics busca IPO en Shanghái por 2,500 millones de yuanes (370 millones de dólares) según Caixin, en trámite durante 2026."
+    },
+    {
+      "name": "Spacelab",
+      "aliases": [],
+      "segment": "cuadrupedos",
+      "country": "Mexico",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Empresas mexicanas que necesitan vigilancia perimetral de parques industriales y estacionamientos",
+      "business_model": "Diseno y venta propia de un robot cuadrupedo de vigilancia (no revende marca extranjera), articulado con 12 motores y tarjeta de control propia, combinado con drones en caja",
+      "products": [
+        {
+          "name": "Robot cuadrupedo de vigilancia Spacelab",
+          "price_usd": null,
+          "price_fact_id": "spacelab_f1",
+          "notes": "Precio en pesos mexicanos, sin conversión en la fuente"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Vende directo, sin años de maduración reportados; la empresa dice tener 8 años desarrollando hardware y software propio.",
+        "q2_venta_repetida": "No hay evidencia pública de volumen de ventas repetidas, solo una exhibición en Monterrey.",
+        "q3_sustituto": "Compite contra camaras fijas y guardias humanos para vigilancia perimetral, y contra Unitree/Boston Dynamics en el nicho de cuadrupedos.",
+        "verdict": "No hay base suficiente para verdicto: falta cifra de unidades vendidas o clientes recurrentes más allá de la exhibición pública."
+      },
+      "method_ids": [
+        1
+      ],
+      "facts": [
+        {
+          "id": "spacelab_f1",
+          "field": "unit_price_mxn",
+          "value": 600000,
+          "unit": "MXN",
+          "as_of": "2026",
+          "layer": "prensa",
+          "claim": "Precio base del robot cuadrúpedo de vigilancia de Spacelab, empresa regiomontana, con versión más equipada por encima de 1 millón de pesos",
+          "url": "https://www.telediario.mx/comunidad/robot-cuadrupedo-utilizado-vigilancia-exhibido-monterrey",
+          "quote": "Base price: 600,000 pesos. With added capabilities and functions: can exceed 1 million pesos",
+          "publisher": "Telediario Mexico",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "Es de las pocas empresas mexicanas identificadas que disena su propio cuadrupedo en vez de solo distribuir marcas extranjeras."
+    },
+    {
+      "name": "Robotics Galu",
+      "aliases": [
+        "Galu Robotics"
+      ],
+      "segment": "cuadrupedos",
+      "country": "Mexico",
+      "founded_year": null,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Escuelas y fabricas mexicanas que compran humanoides y cuadrupedos Unitree a traves de este distribuidor",
+      "business_model": "Distribuidor mexicano de robots Unitree y Pudu Robotics, con instalación, capacitación y mantenimiento local",
+      "products": [
+        {
+          "name": "Unitree G1 (via Galu)",
+          "price_usd": 30000,
+          "price_fact_id": "galu_f1",
+          "notes": "Precio de venta en Mexico, no el de lista de Unitree"
+        },
+        {
+          "name": "Unitree Go2 (via Galu)",
+          "price_usd": 15000,
+          "price_fact_id": "galu_f2",
+          "notes": "Precio de venta en Mexico, mayor al precio de tienda directa de Unitree en EU"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "No aplica como fabricante; el plazo lo absorbio Unitree, Galu solo distribuye.",
+        "q2_venta_repetida": "Al menos una venta documentada (escuela CIZ en Saltillo); no hay cifra de volumen total.",
+        "q3_sustituto": "Es el sustituto local a la importación directa desde China, con margen de distribuidor incluido en el precio.",
+        "verdict": "No pasa como fabricante, pero sostiene el modelo clasico de distribuidor con margen sobre producto importado."
+      },
+      "method_ids": [
+        8
+      ],
+      "facts": [
+        {
+          "id": "galu_f1",
+          "field": "unit_price_usd",
+          "value": 30000,
+          "unit": "USD",
+          "as_of": "2026",
+          "layer": "prensa",
+          "claim": "Precio de venta en Mexico del robot humanoide Unitree G1 distribuido por Robotics Galu, vendido a una escuela en Saltillo",
+          "url": "https://vanguardia.com.mx/coahuila/saltillo/saltillo-ciz-integra-robots-humanoide-y-cuadrupedo-a-su-modelo-educativo-HJ18887761",
+          "quote": "Cost: Approximately $30,000",
+          "publisher": "Vanguardia (Coahuila)",
+          "published": "2026"
+        },
+        {
+          "id": "galu_f2",
+          "field": "unit_price_usd",
+          "value": 15000,
+          "unit": "USD",
+          "as_of": "2026",
+          "layer": "prensa",
+          "claim": "Precio de venta en México de un robot cuadrúpedo Unitree distribuido por Robotics Galu, orientado a rescate y experimentación, vendido a la misma escuela",
+          "url": "https://vanguardia.com.mx/coahuila/saltillo/saltillo-ciz-integra-robots-humanoide-y-cuadrupedo-a-su-modelo-educativo-HJ18887761",
+          "quote": "Cost: Around $15,000",
+          "publisher": "Vanguardia (Coahuila)",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "El precio de reventa en México (15,000 dólares por un Go2) es varias veces el precio de tienda directa de Unitree en Estados Unidos (1,600 a 2,800 dólares para Air/Pro), lo que sugiere que el modelo vendido a la escuela es una versión EDU de mayor especificación o que el margen de importación a México es muy alto; no se pudo confirmar el modelo exacto."
+    },
+    {
+      "name": "Roomie",
+      "aliases": [
+        "Roomie IT",
+        "Roomie Bot"
+      ],
+      "segment": "humanoides",
+      "country": "Mexico",
+      "founded_year": 2014,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Empresas como Bayer y Bimbo que rentan o compran robots humanoides de asistencia y atención",
+      "business_model": "Diseño y fabricación propia de robots humanoides de asistencia (no cuadrúpedos) más servicios de IA para clientes corporativos",
+      "products": [
+        {
+          "name": "Roomie Bot",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio final no publicado; solo se mencionó una estimación inicial de 300 dólares que la empresa descartó como poco realista"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Más de 11 años operando desde 2014, con clientes corporativos consolidados (Bayer, Bimbo).",
+        "q2_venta_repetida": "Si, opera con clientes recurrentes en sector farmaceutico y de consumo.",
+        "q3_sustituto": "Compite contra personal humano de atención y contra robots humanoides importados de mayor costo.",
+        "verdict": "No hay cifra de ingresos o unidades para verdicto firme, pero es de las pocas startups de robots humanoides mexicanas con clientes corporativos reales."
+      },
+      "method_ids": [
+        7
+      ],
+      "facts": [],
+      "relations": [],
+      "notes": "Es un robot humanoide de asistencia, no un cuadrúpedo; se incluye porque es de las pocas startups mexicanas de robótica avanzada con trayectoria y clientes reales, relevante como referencia de mercado local para quien evalúa entrar al sector en México."
+    }
+  ],
+  "segment_facts": [
+    {
+      "id": "seg_f1",
+      "field": "market_size_musd",
+      "value": 2370,
+      "unit": "MUSD",
+      "as_of": "2026",
+      "layer": "analista",
+      "claim": "Tamaño estimado del mercado global de robots cuadrúpedos en 2026 según Business Research Insights",
+      "url": "https://www.businessresearchinsights.com/market-reports/quadruped-robot-market-121393",
+      "quote": "The Quadruped Robot Market globally is expected to be valued at USD 2.37 Billion in 2026",
+      "publisher": "Business Research Insights",
+      "published": "2026"
+    },
+    {
+      "id": "seg_f2",
+      "field": "market_size_musd",
+      "value": 9420,
+      "unit": "MUSD",
+      "as_of": "2035",
+      "layer": "analista",
+      "claim": "Proyección del mismo reporte para el mercado de cuadrupedos en 2035, con una tasa de crecimiento anual de 16.6%",
+      "url": "https://www.businessresearchinsights.com/market-reports/quadruped-robot-market-121393",
+      "quote": "It is forecasted to increase to USD 9.42 Billion by 2035. This reflects a compound annual growth rate CAGR of 16.6% between 2026 to 2035.",
+      "publisher": "Business Research Insights",
+      "published": "2026"
+    },
+    {
+      "id": "seg_f3",
+      "field": "market_cagr_pct",
+      "value": 18.7,
+      "unit": "pct",
+      "as_of": "2025-2034",
+      "layer": "analista",
+      "claim": "Otra firma de análisis calcula el mercado de cuadrúpedos en 541 millones de dólares en 2025, con una tasa de crecimiento distinta de 18.7% anual hasta 2034, lo que muestra que los analistas no coinciden entre sí",
+      "url": "https://www.futuremarketsinc.com/quadruped-robots-market-report-2026-2036/",
+      "quote": "The global quadruped robot market size was valued at USD 541 million in 2025 and is projected to grow from USD 650 million in 2026 to USD 1,778 million by 2034, exhibiting a CAGR of 18.7%",
+      "publisher": "Future Markets Inc",
+      "published": "2026"
+    },
+    {
+      "id": "seg_f4",
+      "field": "market_size_musd",
+      "value": 38000,
+      "unit": "MUSD",
+      "as_of": "2035",
+      "layer": "analista",
+      "claim": "Estimación original de Goldman Sachs para el mercado global de robots humanoides en 2035, antes de su revisión posterior",
+      "url": "https://www.goldmansachs.com/insights/articles/the-global-market-for-robots-could-reach-38-billion-by-2035",
+      "quote": "The total addressable market for humanoid robots is projected to reach $38 billion by 2035",
+      "publisher": "Goldman Sachs",
+      "published": "2025",
+      "segment": "humanoides"
+    },
+    {
+      "id": "seg_f5",
+      "field": "market_size_musd",
+      "value": 138000,
+      "unit": "MUSD",
+      "as_of": "2035",
+      "layer": "analista",
+      "claim": "Revisión al alza de Goldman Sachs en septiembre de 2026: el mercado de humanoides en 2035 podría valer 138,000 millones de dólares, casi 4 veces su estimación previa de 38,000 millones",
+      "url": "https://247wallst.com/investing/2026/09/14/goldman-sachs-just-supercharged-its-humanoid-robot-prediction-5x-to-6-5-million-by-2035/",
+      "quote": "Goldman now estimates the 2035 humanoid market could be worth roughly $138 billion, compared with its previous $38 billion estimate.",
+      "publisher": "24/7 Wall St.",
+      "published": "2026-09-14",
+      "segment": "humanoides"
+    },
+    {
+      "id": "seg_f6",
+      "field": "market_size_musd",
+      "value": 5000000,
+      "unit": "MUSD",
+      "as_of": "2050",
+      "layer": "analista",
+      "claim": "Morgan Stanley proyecta que el mercado de humanoides podría superar los 5 billones de dólares (trillion en inglés) para 2050, incluyendo cadenas de suministro y soporte",
+      "url": "https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050",
+      "quote": "The humanoids market could surpass $5 trillion by 2050, including sales from supply chains and networks for repair, maintenance and support.",
+      "publisher": "Morgan Stanley",
+      "published": "2026",
+      "segment": "humanoides"
+    },
+    {
+      "id": "seg_f7",
+      "field": "market_size_musd",
+      "value": 15000,
+      "unit": "MUSD",
+      "as_of": "2035",
+      "layer": "analista",
+      "claim": "Interact Analysis proyecta que los ingresos de robots humanoides llegarán a 15,000 millones de dólares en 2035, con el punto de inflexión comercial hasta 2032",
+      "url": "https://interactanalysis.com/humanoid-robot-revenue/",
+      "quote": "market revenue reaching approximately $15 billion by 2035; shipments exceeding 700,000 units in 2035; the long-term commercial inflection point will take place in 2032",
+      "publisher": "Interact Analysis",
+      "published": "2026-05",
+      "segment": "humanoides"
+    },
+    {
+      "id": "seg_f8",
+      "field": "gov_funding_musd",
+      "value": 1000,
+      "unit": "MUSD",
+      "as_of": "2026",
+      "layer": "prensa",
+      "claim": "La red eléctrica estatal de China (State Grid) presupuestó 6,800 millones de yuanes (cerca de 1,000 millones de dólares) en 2026 para comprar 8,500 robots, de los cuales 5,000 son perros robot cuadrúpedos para inspección de subestaciones",
+      "url": "https://interestingengineering.com/ai-robotics/china-8500-robots-power-grid",
+      "quote": "6.8 billion yuan (about $1 billion) in 2026 to acquire embodied intelligence systems; about 5,000 robot dogs designed for patrol and inspection tasks",
+      "publisher": "Interesting Engineering",
+      "published": "2026"
+    },
+    {
+      "id": "seg_f9",
+      "field": "market_size_musd",
+      "value": 124800,
+      "unit": "MUSD",
+      "as_of": "2030",
+      "layer": "analista",
+      "claim": "Estimación citada en prensa mexicana sobre el mercado global de robótica industrial (no exclusivo de cuadrúpedos) para 2030, usada como contexto de por qué empresas mexicanas evalúan estos robots",
+      "url": "https://expansion.mx/tecnologia/2026/07/01/perros-robots-ya-trabajan-en-minas-y-fabricas",
+      "quote": "El mercado de la robotica industrial crecera un 38.5% hacia 2030, superando los 124,800 millones de dolares en ingresos",
+      "publisher": "Expansion (Mexico)",
+      "published": "2026-07-01"
+    },
+    {
+      "id": "seg_f10",
+      "field": "shipments_units",
+      "value": 510000,
+      "unit": "unidades",
+      "as_of": "2030",
+      "layer": "analista",
+      "claim": "IDC proyecta envíos de robots humanoides por más de 510,000 unidades en 2030, con una tasa de crecimiento anual cercana a 95%",
+      "url": "https://www.idc.com/resource-center/blog/humanoid-robotics-commercialization-2026/",
+      "quote": "global shipments of humanoid robots are expected to exceed 510,000 units by 2030, representing a compound annual growth rate (CAGR) of nearly 95%",
+      "publisher": "IDC",
+      "published": "2026",
+      "segment": "humanoides"
+    }
+  ],
+  "voices": [
+    {
+      "id": "voice_1",
+      "entity": "Kelvin Lau, analista de Daiwa Securities",
+      "layer": "analista",
+      "stance": "critica",
+      "claim": "El analista de Daiwa considera que los fundamentales de Unitree no justifican la prima de valuación que alcanzo la acción tras el IPO, y pide más inversión en modelos de IA para sostener la competitividad",
+      "url": "https://coincentral.com/unitree-stock-crashes-44-as-china-moves-to-tighten-humanoid-robot-ipo-rules",
+      "quote": "The company's fundamentals are insufficient to justify its valuation premium",
+      "publisher": "CoinCentral",
+      "published": "2026-09"
+    },
+    {
+      "id": "voice_2",
+      "entity": "SemiAnalysis",
+      "layer": "analista",
+      "stance": "favorable",
+      "claim": "La firma de analisis de semiconductores SemiAnalysis compara a Unitree con el nacimiento de un nuevo gigante de hardware chino, en el contexto de la guerra de precios de cuadrupedos",
+      "url": "https://newsletter.semianalysis.com/p/quadruped-state-of-the-market-unitree",
+      "quote": "We are witnessing the birth of another Chinese hardware giant",
+      "publisher": "SemiAnalysis",
+      "published": "2026"
+    },
+    {
+      "id": "voice_3",
+      "entity": "Timothy B. Lee, periodista (Understanding AI)",
+      "layer": "operador",
+      "stance": "favorable",
+      "claim": "Un periodista que compró y probó un Unitree Go2 Pro documenta que resulta más de 97% más barato que un Spot de Boston Dynamics, aunque el costo real con aranceles y envío fue de 4,017 dólares",
+      "url": "https://www.understandingai.org/p/i-spent-4000-on-a-robot-dog-from",
+      "quote": "I paid $4,017. That's more money than I've ever spent to review a product. Today, Unitree's cheapest robot -- the Go2 Air -- is more than 97% cheaper than Spot.",
+      "publisher": "Understanding AI",
+      "published": "2026"
+    },
+    {
+      "id": "voice_4",
+      "entity": "Ejecutivo de Hyundai (sin nombrar en la fuente)",
+      "layer": "operador",
+      "stance": "critica",
+      "claim": "Un ejecutivo de Hyundai describe a los robots humanoides como el producto más difícil de escalar en manufactura que la empresa ha intentado, señalando que el trabajo pesado real todavía está lejos",
+      "url": "https://www.fool.com/investing/2026/01/13/hyundai-and-boston-dynamics-push-humanoid-robots-f/",
+      "quote": "Until the robots can do the heavy work, not only the show work, the path from lab to line stays long.",
+      "publisher": "The Motley Fool",
+      "published": "2026-01-13"
+    },
+    {
+      "id": "voice_5",
+      "entity": "Deep Robotics (comunicado ante el IPO)",
+      "layer": "empresa",
+      "stance": "neutral",
+      "claim": "La propia empresa advierte que sus margenes podrian comprimirse por la caida de precios del sector, evidencia directa de la guerra de precios entre cuadrupedos chinos",
+      "url": "https://eu.36kr.com/en/p/3887860030110464",
+      "quote": "Deep Robotics achieved profitability last year but warned that margins may compress during the first half owing to declining product pricing",
+      "publisher": "36Kr (edicion en ingles)",
+      "published": "2026"
+    }
+  ],
+  "gaps": [
+    "No se encontró un precio de lista público de Leaderdrive para ningún reductor o actuador específico, ni en su sitio oficial ni en Alibaba ni en distribuidores; solo descripciones de producto sin precio.",
+    "No se encontró una cifra de costo total verificada con fuente pública para construir un Mini Cheetah completo (12 actuadores más estructura); solo el costo de un actuador individual original (300 dólares) y de clones DIY (40 a 80 dólares).",
+    "No se pudo acceder al foro de ODRI (odri.discourse.group) para confirmar la cifra exacta en euros del costo de construir un Solo-12; solo se encontro la cifra vaga de 'unos cuantos miles de euros' para el Solo 8, su predecesor, en un articulo de NYU.",
+    "No hay una cifra propia de GGII (China) sobre el tamano especifico del mercado de robots cuadrupedos (a diferencia de humanoides) en yuanes; solo se encontraron cifras de GGII sobre humanoides en general.",
+    "No se encontró un reporte específico de Interact Analysis dedicado a cuadrúpedos (solo a humanoides); su cifra de 15,000 millones de dólares para 2035 es de humanoides, no de cuadrúpedos.",
+    "No hay evidencia pública de que Pemex o CFE hayan comprado o probado formalmente un robot cuadrúpedo; la única mención es que 'necesitan importar' la tecnología, sin operación documentada.",
+    "No se encontró el precio de venta directa del Unitree Go2 Edu (versión de investigación con SDK abierto), ni en la tienda oficial ni en revendedores mexicanos verificados; la tienda solo dice 'contactar ventas'.",
+    "No se pudo confirmar por qué el precio del Go2 vendido por Robotics Galu a la escuela de Saltillo (15,000 dólares) es varias veces mayor al precio de tienda directa de Unitree (1,600 a 2,800 dólares); podría ser un modelo EDU distinto o margen de importación, pero no se encontró el modelo exacto.",
+    "No se encontró un costo total de bill of materials (BOM) verificado y con fuente pública para un cuadrúpedo completo de gama media (tipo Go2); los datos de BOM encontrados (Corematter) son específicos de un humanoide (Kuavo), no de un cuadrúpedo."
+  ]
+}

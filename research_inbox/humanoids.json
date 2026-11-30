@@ -1,0 +1,785 @@
+{
+  "batch": "humanoids",
+  "researched_at": "2026-09-24",
+  "segment_label": "Humanoides",
+  "summary": "El segmento humanoide muestra la brecha mas grande entre capital levantado y ventas verificadas de todo el estudio: Figure AI vale 39 mil millones de dolares sin ingresos publicos, Apptronik proyecta pedidos de mil millones para 2027 sin backlog confirmado, y Tesla Optimus sigue en cero unidades vendidas a clientes externos tras anos de promesas de produccion masiva. Las excepciones son las chinas UBTech y AgiBot, que ya facturan y entregan cientos o miles de unidades, aunque UBTech todavia pierde dinero y buena parte del crecimiento viene de pedidos estatales o cuasi estatales. Quien paga hoy es capital de riesgo paciente (Google, SoftBank, Mercedes Benz, fondos soberanos) mas un puñado de pilotos industriales (BMW, Mercedes, GXO) que no han confirmado compras recurrentes; quien espera es el cliente masivo de bodega o fabrica que solo aparecera si el precio baja del rango de 20 mil a 150 mil dolares por unidad y la fiabilidad supera la teleoperacion. Sanctuary AI es la señal de alarma: tras despidos, salida del CEO fundador y una nota convertible de rescate, abandono el humanoide completo como producto principal en 2026 para vender su software sobre brazos industriales ajenos, evidencia de que el plazo que exige el hardware humanoide completo fue mas largo de lo que el capital estaba dispuesto a esperar.",
+  "companies": [
+    {
+      "name": "Figure AI",
+      "aliases": [
+        "Figure"
+      ],
+      "segment": "humanoides",
+      "country": "Estados Unidos",
+      "founded_year": 2022,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Inversionistas de capital de riesgo y BMW como cliente piloto industrial; sin ingresos públicos confirmados más allá de un contrato comercial no cuantificado",
+      "business_model": "Venta o despliegue de robots humanoides de proposito general en manufactura, con acuerdo comercial con BMW Manufacturing",
+      "products": [
+        {
+          "name": "Figure 03",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado; en despliegue de expansión en BMW Spartanburg"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Empezo a generar ingresos comerciales en enero de 2025 pero no ha publicado cifras; con 39 mil millones de valuación y solo estimados de decenas de millones en ingresos, el plazo que exige la unidad sigue siendo largo y no cuantificado",
+        "q2_venta_repetida": "El piloto con BMW se amplió de Figure 02 a Figure 03 en Spartanburg, lo que sugiere renovación, pero no hay conteo de unidades ni contrato de compra recurrente confirmado públicamente",
+        "q3_sustituto": "Compite contra trabajadores humanos de linea de ensamble y logistica interna en plantas automotrices",
+        "verdict": "No pasa la rejilla con evidencia dura: la valuación se apoya en capital especulativo, no en ingresos o unidades verificadas"
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "figure_f1",
+          "field": "capital_raised_musd",
+          "value": 1000,
+          "unit": "MUSD",
+          "as_of": "2025",
+          "layer": "empresa",
+          "claim": "Figure superó mil millones de dólares en capital comprometido en su ronda Serie C",
+          "url": "https://www.figure.ai/news/series-c",
+          "quote": "exceeded more than $1 billion in committed capital through our Series C financing round",
+          "publisher": "Figure AI",
+          "published": "2025"
+        },
+        {
+          "id": "figure_f2",
+          "field": "last_valuation_musd",
+          "value": 39000,
+          "unit": "MUSD",
+          "as_of": "2025",
+          "layer": "empresa",
+          "claim": "La Serie C dejó a Figure con una valuación post dinero de 39 mil millones de dólares",
+          "url": "https://www.figure.ai/news/series-c",
+          "quote": "post-money valuation of $39 billion",
+          "publisher": "Figure AI",
+          "published": "2025"
+        },
+        {
+          "id": "figure_f3",
+          "field": "revenue_start",
+          "value": null,
+          "unit": null,
+          "as_of": "2025-01",
+          "layer": "prensa",
+          "claim": "Figure se volvio generadora de ingresos en enero de 2025 con sus primeros despliegues comerciales de Figure 02, sin cifra publicada",
+          "url": "https://www.therobotreport.com/figure-ai-ships-figure-02-humanoid-robot-paying-customer/",
+          "quote": "as of March 2025, Figure has not disclosed revenue numbers, pricing, or total robots produced",
+          "publisher": "The Robot Report",
+          "published": "2025-03"
+        },
+        {
+          "id": "figure_f4",
+          "field": "units_deployed_bmw",
+          "value": null,
+          "unit": "unidades",
+          "as_of": "2026-06",
+          "layer": "analista",
+          "claim": "Ni Figure ni BMW han revelado el número exacto de unidades desplegadas en Spartanburg; analistas de la industria estiman entre 10 y 30",
+          "url": "https://www.industrialsage.com/bmw-figure-ai-humanoid-robots-spartanburg-2026/",
+          "quote": "Figure AI and BMW have not disclosed the precise number of units deployed at Spartanburg, with industry analysts estimating the active fleet at Spartanburg in the range of 10-30 units",
+          "publisher": "Industrial Sage",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "El piloto BMW pasó de probar Figure 02 durante dos semanas en 2024 a un despliegue de expansión de Figure 03 en 2026 para secuenciación logística, tras apoyar más de 30,000 vehículos BMW X3 en el taller de carrocería."
+    },
+    {
+      "name": "Apptronik",
+      "aliases": [],
+      "segment": "humanoides",
+      "country": "Estados Unidos",
+      "founded_year": 2016,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Inversionistas estratégicos (Google, Mercedes Benz, Qatar Investment Authority, John Deere) y pilotos industriales sin compra confirmada aún",
+      "business_model": "Venta de robots humanoides Apollo para manufactura y logistica; proyeccion futura de venta a escala a 80 mil dolares por robot al año",
+      "products": [
+        {
+          "name": "Apollo",
+          "price_usd": 80000,
+          "price_fact_id": "apptronik_f3",
+          "notes": "Cifra es una proyección de un inversionista para volumen a partir de 2027, no un precio de lista actual"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Casi mil millones de dólares levantados desde 2016 sin ingresos públicos; el propio CEO evita dar plazos públicos de cuándo Apollo se producirá ampliamente",
+        "q2_venta_repetida": "Los pilotos con Mercedes Benz, GXO Logistics y Jabil continúan pero ninguno se ha confirmado como contrato de compra recurrente; los pedidos de mil millones de dólares proyectados para 2027 son una expectativa de un inversionista, no un backlog firmado",
+        "q3_sustituto": "Compite contra trabajadores de fabrica en turnos multiples; el argumento de venta es que un robot puede cubrir tres o cuatro turnos y fines de semana",
+        "verdict": "No pasa la rejilla todavia: el capital paciente (metodo 2, dueño con bolsillos profundos via Google y fondos soberanos) sostiene la espera, pero no hay venta que se repita de forma verificable"
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "apptronik_f1",
+          "field": "capital_raised_musd",
+          "value": 520,
+          "unit": "MUSD",
+          "as_of": "2026-02",
+          "layer": "prensa",
+          "claim": "Apptronik levantó 520 millones de dólares en una extensión de su Serie A, con financiamiento total de Serie A por más de 935 millones",
+          "url": "https://www.therobotreport.com/apptronik-brings-in-another-520m-to-ramp-up-apollo-production/",
+          "quote": "Series A-X round: $520 million; Total Series A: Over $935 million",
+          "publisher": "The Robot Report",
+          "published": "2026-02"
+        },
+        {
+          "id": "apptronik_f2",
+          "field": "last_valuation_musd",
+          "value": 5000,
+          "unit": "MUSD",
+          "as_of": "2026-02",
+          "layer": "prensa",
+          "claim": "La ronda de febrero de 2026 valoró a Apptronik en 5 mil millones de dólares (otras fuentes citan 5.5 mil millones)",
+          "url": "https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html",
+          "quote": "Apptronik raises $520 million at $5 billion valuation for Apollo robot",
+          "publisher": "CNBC",
+          "published": "2026-02-11"
+        },
+        {
+          "id": "apptronik_f3",
+          "field": "unit_price_usd",
+          "value": 80000,
+          "unit": "USD",
+          "as_of": "2026-02",
+          "layer": "analista",
+          "claim": "El inversionista Howard Morgan proyecta que a volumen alto Apollo costaria unos 80 mil dolares al año, y espera pedidos por mil millones de dolares a partir de 2027",
+          "url": "https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html",
+          "quote": "Eighty-thousand is cheap!",
+          "publisher": "CNBC",
+          "published": "2026-02-11"
+        }
+      ],
+      "relations": [],
+      "notes": "El CEO Jeff Cardenas declinó dar cifras o fechas concretas de producción masiva. Los pilotos activos son con Mercedes Benz, GXO Logistics y el fabricante contratado Jabil."
+    },
+    {
+      "name": "1X Technologies",
+      "aliases": [
+        "1X",
+        "Halodi Robotics"
+      ],
+      "segment": "humanoides",
+      "country": "Estados Unidos",
+      "founded_year": 2014,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Inversionistas de capital de riesgo (respaldado por OpenAI) y depósitos de 200 dólares de consumidores en preventa; EQT como socio corporativo para pilotos en sus empresas de portafolio",
+      "business_model": "Venta directa a 20 mil dólares o suscripción de 499 dólares al mes para el robot doméstico NEO; despliegue vía EQT en empresas de portafolio 2026 a 2030",
+      "products": [
+        {
+          "name": "NEO",
+          "price_usd": 20000,
+          "price_fact_id": "onex_f1",
+          "notes": "También disponible por suscripción de 499 USD al mes"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Busca hasta mil millones de dólares en una ronda que llevaría su valuación a más de 10 mil millones, doce veces su valuación de enero de 2026 de 820 millones; la ronda no se había cerrado a mediados de julio de 2026",
+        "q2_venta_repetida": "Las preventas de NEO son depositos individuales de consumidores, no compras confirmadas; el acuerdo con EQT plantea hasta 10 mil unidades entre 2026 y 2030 pero es un plan, no ordenes firmadas",
+        "q3_sustituto": "Compite contra el trabajo doméstico humano y contra la nula oferta de robots domésticos autónomos; analistas recomiendan posicionarlo como plataforma de teleoperación remota, no como robot autónomo",
+        "verdict": "No pasa la rejilla: el propio analisis de la industria señala que NEO depende de teleoperacion humana para tareas domesticas, lejos de la autonomia que justificaria el precio"
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "onex_f1",
+          "field": "unit_price_usd",
+          "value": 20000,
+          "unit": "USD",
+          "as_of": "2025-10",
+          "layer": "empresa",
+          "claim": "El acceso anticipado a NEO cuesta 20 mil dólares con un depósito de 200 dólares, o 499 dólares al mes por suscripción",
+          "url": "https://www.therobotreport.com/1x-announces-pre-order-launch-neo-humanoid-robot/",
+          "quote": "Early Access Price: $20,000; Deposit Required: $200; Subscription Alternative: $499 per month",
+          "publisher": "The Robot Report",
+          "published": "2025-10"
+        },
+        {
+          "id": "onex_f2",
+          "field": "last_valuation_musd",
+          "value": 10000,
+          "unit": "MUSD",
+          "as_of": "2026-07",
+          "layer": "prensa",
+          "claim": "1X busca hasta mil millones de dólares a una valuación de al menos 10 mil millones, doce veces su valuación de 820 millones de enero de 2026",
+          "url": "https://www.theinformation.com/articles/humanoid-robot-developer-1x-targets-1-billion-new-funding",
+          "quote": "1X Technologies is seeking up to USD 1 billion in new funding, targeting a valuation of at least USD 10 billion, surging more than twelvefold from its USD 820 million valuation in January",
+          "publisher": "The Information (via EqualOcean)",
+          "published": "2026"
+        },
+        {
+          "id": "onex_f3",
+          "field": "eqt_deal_units",
+          "value": 10000,
+          "unit": "unidades",
+          "as_of": "2026",
+          "layer": "empresa",
+          "claim": "1X se asoció con EQT para desplegar hasta 10 mil humanoides NEO en más de 300 empresas de su portafolio entre 2026 y 2030",
+          "url": "https://www.dealroom.co/news/note/1x-technologies-targets-10b-valuation-as-it-tests-household-robots-in-real-homes",
+          "quote": "1X partnered with EQT to facilitate rollout of up to 10,000 NEO humanoids across EQT's 300+ portfolio companies between 2026 and 2030",
+          "publisher": "Dealroom",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "Mudanza de sede de Noruega a Silicon Valley en 2026 durante la busqueda de la nueva ronda."
+    },
+    {
+      "name": "UBTech Robotics",
+      "aliases": [
+        "UBTech",
+        "Youbibot",
+        "Ubtech"
+      ],
+      "segment": "humanoides",
+      "country": "China",
+      "founded_year": 2012,
+      "status": "publica",
+      "outcome": "abierta",
+      "who_pays": "El mercado bursátil de Hong Kong, más clientes industriales chinos y compradores estatales o cuasi estatales que ya colocan pedidos grandes",
+      "business_model": "Venta directa de robots Walker S / Walker S2 a manufactura e industria, con contratos de suministro por lote",
+      "products": [
+        {
+          "name": "Walker S2",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio de lista no publicado; se reportan valores de contrato agregados en yuanes"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Cotiza en bolsa desde finales de 2023 y sigue perdiendo dinero: perdida neta de 790 millones de yuanes en 2025, aunque bajando 31.9 por ciento frente al año anterior; el plazo de espera para volverse rentable sigue abierto",
+        "q2_venta_repetida": "Si: los ingresos del segmento humanoide crecieron 2,203.7 por ciento interanual en 2025 a 821 millones de yuanes, con 1,079 unidades entregadas y pedidos acumulados de más de 800 millones de yuanes desde inicios de 2025, incluyendo un pedido récord de 90.5 millones de yuanes de una empresa estatal en julio de 2026",
+        "q3_sustituto": "Compite contra brazos roboticos industriales fijos y contra trabajadores de linea en fabricas chinas; su ventaja de venta es la capacidad de reconfigurar tareas sin rediseñar la celda de trabajo",
+        "verdict": "Pasa parcialmente la rejilla: la venta se repite y crece con fuerza, pero la empresa como conjunto sigue sin ser rentable"
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [
+        {
+          "id": "ubtech_f1",
+          "field": "revenue_musd",
+          "value": 2001,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "usd_value": null,
+          "layer": "empresa",
+          "claim": "Ingresos totales de 2025 llegaron a 2.001 mil millones de yuanes, un alza de 53.3 por ciento interanual",
+          "url": "https://autonews.gasgoo.com/articles/icv/ubtech-2025-report-card-revenue-from-full-size-humanoid-robots-grows-over-22-fold-2039900685372407808",
+          "quote": "annual revenue reached 2.01 billion yuan, up 53.3% year-on-year",
+          "publisher": "Gasgoo Autonews",
+          "published": "2026"
+        },
+        {
+          "id": "ubtech_f2",
+          "field": "net_income_musd",
+          "value": -790,
+          "unit": "MCNY",
+          "as_of": "2025",
+          "layer": "empresa",
+          "claim": "La perdida neta de 2025 se redujo 31.9 por ciento a 790 millones de yuanes",
+          "url": "https://autonews.gasgoo.com/articles/icv/ubtech-2025-report-card-revenue-from-full-size-humanoid-robots-grows-over-22-fold-2039900685372407808",
+          "quote": "the net loss for the year narrowed by 31.9% to 790 million yuan",
+          "publisher": "Gasgoo Autonews",
+          "published": "2026"
+        },
+        {
+          "id": "ubtech_f3",
+          "field": "units_sold",
+          "value": 1079,
+          "unit": "unidades",
+          "as_of": "2025",
+          "layer": "empresa",
+          "claim": "Las ventas acumuladas de robots humanoides de tamaño completo llegaron a 1,079 unidades en 2025",
+          "url": "https://autonews.gasgoo.com/articles/icv/ubtech-2025-report-card-revenue-from-full-size-humanoid-robots-grows-over-22-fold-2039900685372407808",
+          "quote": "In 2025, cumulative sales of UBTECH's full-size embodied AI humanoid robots reached 1,079 units",
+          "publisher": "Gasgoo Autonews",
+          "published": "2026"
+        },
+        {
+          "id": "ubtech_f4",
+          "field": "segment_revenue_growth_pct",
+          "value": 2203.7,
+          "unit": "pct",
+          "as_of": "2025",
+          "layer": "empresa",
+          "claim": "Los ingresos del segmento de robots humanoides de tamaño completo crecieron 2,203.7 por ciento interanual, a 821 millones de yuanes",
+          "url": "https://autonews.gasgoo.com/articles/icv/ubtech-2025-report-card-revenue-from-full-size-humanoid-robots-grows-over-22-fold-2039900685372407808",
+          "quote": "Full-size embodied AI humanoid robots and solutions generated 821 million yuan, surging 2,203.7% year-on-year",
+          "publisher": "Gasgoo Autonews",
+          "published": "2026"
+        },
+        {
+          "id": "ubtech_f5",
+          "field": "record_order_mcny",
+          "value": 90.5,
+          "unit": "MCNY",
+          "as_of": "2026-07-18",
+          "layer": "prensa",
+          "claim": "UBTech registró el pedido individual más grande de la industria global de robótica humanoide, de una empresa vinculada al estado por 90.5 millones de yuanes",
+          "url": "https://www.ad-hoc-news.de/boerse/news/ueberblick/ubtech-robotics-record-orders-and-chip-ventures-fail-to-lift-a-stock/69845229",
+          "quote": "The largest individual order in humanoid robotics was placed by Shanghai Miyi Trading Co., Ltd. worth 90.5 million yuan",
+          "publisher": "ad-hoc-news.de",
+          "published": "2026-07"
+        },
+        {
+          "id": "ubtech_f6",
+          "field": "orders_since_2025_mcny",
+          "value": 800,
+          "unit": "MCNY",
+          "as_of": "2026",
+          "layer": "empresa",
+          "claim": "Desde inicios de 2025 los pedidos acumulados de la serie Walker superan los 800 millones de yuanes",
+          "url": "https://www.prnewswire.com/news-releases/ubtech-humanoid-robot-walker-s2-begins-mass-production-and-delivery-with-orders-exceeding-800-million-yuan-302616924.html",
+          "quote": "Since early 2025, UBTECH's Walker series humanoid robots have accumulated orders exceeding 800 million yuan",
+          "publisher": "PR Newswire (UBTech)",
+          "published": "2025-11"
+        }
+      ],
+      "relations": [],
+      "notes": "UBTech es de las pocas humanoides con entregas reales de mas de mil unidades al año, aunque el pedido mas grande vino de una empresa estatal, lo que mezcla venta de mercado con compra dirigida por el estado."
+    },
+    {
+      "name": "AgiBot",
+      "aliases": [
+        "Zhiyuan Robotics",
+        "Zhiyuan Robot",
+        "AGIBOT"
+      ],
+      "segment": "humanoides",
+      "country": "China",
+      "founded_year": 2023,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Inversionistas chinos (Tencent, BYD, JD.com, SAIC) y clientes industriales; en proceso de salida a bolsa en Hong Kong para acceder a capital público",
+      "business_model": "Venta y producción en serie de robots humanoides industriales; proceso de IPO en Hong Kong iniciado en julio de 2026",
+      "products": [
+        {
+          "name": "AGIBOT G2",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Precio no publicado"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Fundada en 2023, ya reporta ingresos de más de mil millones de yuanes en 2025 y busca salir a bolsa en 2026, un plazo corto comparado con las humanoides estadounidenses",
+        "q2_venta_repetida": "Si, con produccion acumulada de 15 mil robots a junio de 2026 y mas de 5,100 unidades humanoides enviadas solo en 2025 segun un informe de Omdia; el ritmo de produccion se acelera (un año para pasar de mil a cinco mil unidades, tres meses para pasar de cinco mil a diez mil)",
+        "q3_sustituto": "Compite contra brazos y celulas de manufactura fijas en fabricas chinas de electronica y automotriz",
+        "verdict": "Pasa la rejilla de forma parcial: hay producción y entregas repetidas verificables, pero las cifras de ingresos y valuación varían mucho según la fuente y no hay prospecto público auditado todavía"
+      },
+      "method_ids": [
+        3
+      ],
+      "facts": [
+        {
+          "id": "agibot_f1",
+          "field": "units_produced_cumulative",
+          "value": 15000,
+          "unit": "unidades",
+          "as_of": "2026-06-28",
+          "layer": "empresa",
+          "claim": "El robot número 15,000 de AGIBOT salió de la línea de producción el 28 de junio de 2026",
+          "url": "https://www.agibot.com/article/231/detail/82.html",
+          "quote": "AGIBOT's 15,000th robot has officially rolled off the production line",
+          "publisher": "AGIBOT",
+          "published": "2026-06-28"
+        },
+        {
+          "id": "agibot_f2",
+          "field": "production_ramp_note",
+          "value": null,
+          "unit": null,
+          "as_of": "2026-06",
+          "layer": "empresa",
+          "claim": "Pasar de mil a cinco mil unidades tomo un año; de cinco mil a diez mil tomo solo tres meses, cuatro veces mas rapido",
+          "url": "https://www.agibot.com/article/231/detail/82.html",
+          "quote": "AGIBOT previously announced that it took around one year to grow from the first 1,000 units to 5,000 units, and the next step from 5,000 to 10,000 units took only three months, with production speed increasing by more than four times compared with the previous phase",
+          "publisher": "AGIBOT",
+          "published": "2026-06"
+        },
+        {
+          "id": "agibot_f3",
+          "field": "last_valuation_musd",
+          "value": 20000,
+          "unit": "MCNY",
+          "as_of": "2026",
+          "usd_value": 3000,
+          "layer": "prensa",
+          "claim": "Valuacion previa a la IPO superior a 20 mil millones de yuanes tras rondas con Tencent, JD.com y SAIC Motor, equivalente a unos 3 mil millones de dólares",
+          "url": "https://www.caixinglobal.com/2026-07-24/agibot-begins-hong-kong-ipo-process-as-chinas-embodied-ai-startups-race-to-list-102467856.html",
+          "quote": "valuation exceeds 20 billion yuan ($3 billion) after funding from Tencent, JD.com, SAIC Motor",
+          "publisher": "Caixin Global",
+          "published": "2026-07-24"
+        },
+        {
+          "id": "agibot_f4",
+          "field": "units_shipped_2025",
+          "value": 5100,
+          "unit": "unidades",
+          "as_of": "2025",
+          "layer": "analista",
+          "claim": "Un informe de Omdia estima envios de robots humanoides de AgiBot superiores a 5,100 unidades en 2025, cifra disputada por otras fuentes",
+          "url": "https://www.caixinglobal.com/2026-07-24/agibot-begins-hong-kong-ipo-process-as-chinas-embodied-ai-startups-race-to-list-102467856.html",
+          "quote": "over 5,100 units shipped",
+          "publisher": "Caixin Global (citando informe de Omdia)",
+          "published": "2026-07-24"
+        },
+        {
+          "id": "agibot_f5",
+          "field": "ipo_valuation_target_hkd",
+          "value": 50000,
+          "unit": "MHKD",
+          "as_of": "2026-07",
+          "usd_value": 6400,
+          "layer": "prensa",
+          "claim": "Los inversionistas ancla de la IPO en Hong Kong buscan una valuación de entre 40 mil y 50 mil millones de dólares de Hong Kong, unos 34.6 a 43.3 mil millones de yuanes",
+          "url": "https://autonews.gasgoo.com/articles/news/xiaozhi-weekly-news-unitree-ipo-subscription-on-august-10-agibot-launches-hk-listing-process-2084289060670513153",
+          "quote": "Cornerstone investors are reportedly targeting a valuation between 40 billion and 50 billion Hong Kong dollars (roughly 34.6 billion to 43.3 billion yuan)",
+          "publisher": "Gasgoo Autonews",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "Hay discrepancia notable entre fuentes sobre ingresos 2025 (de 1.05 mil millones a más de 1.13 mil millones de yuanes) y sobre si la empresa ya es rentable; el prospecto oficial de la IPO no era público a mediados de agosto de 2026."
+    },
+    {
+      "name": "Fourier Intelligence",
+      "aliases": [
+        "Fourier"
+      ],
+      "segment": "humanoides",
+      "country": "China",
+      "founded_year": 2015,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Fondos soberanos y de riesgo (SoftBank Vision Fund 2, Prosperity7 de Saudi Aramco, Guoxin Investment, Xiaomi); clientes de salud y rehabilitación como base histórica antes de entrar a humanoides",
+      "business_model": "Venta de robots humanoides GR-1 / GR-2 para industria y salud, con raíz en robótica de rehabilitación",
+      "products": [
+        {
+          "name": "GR-1",
+          "price_usd": 150000,
+          "price_fact_id": "fourier_f1",
+          "notes": "Rango de costo proyectado 150,000 a 170,000 dólares para producción en masa; no confirmado como precio de venta final"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "Fundada en 2015 como empresa de rehabilitación, giró a humanoides con GR-1 y GR-2; sin ingresos de humanoides publicados, el plazo real no se puede medir con las fuentes disponibles",
+        "q2_venta_repetida": "No hay evidencia pública de ventas repetidas de GR-1 o GR-2 más allá del anuncio de más de 500 unidades entregadas o comprometidas en 2025 según estimaciones de terceros no verificadas con cifra oficial",
+        "q3_sustituto": "Compite contra robots de rehabilitación existentes y contra células de manufactura en su expansión a industria",
+        "verdict": "No hay base suficiente para emitir veredicto: faltan ingresos y unidades verificadas con fuente primaria"
+      },
+      "method_ids": [
+        6
+      ],
+      "facts": [
+        {
+          "id": "fourier_f1",
+          "field": "capital_raised_series_e_mcny",
+          "value": 800,
+          "unit": "MCNY",
+          "as_of": "2025-01-07",
+          "layer": "empresa",
+          "claim": "Fourier completo una ronda Serie E por casi 800 millones de yuanes el 7 de enero de 2025",
+          "url": "https://www.sango-automation.com/news/nearly-800-million-general-robotics-company-f-84084739.html",
+          "quote": "E series financing reaching nearly 800 million yuan, and this round of financing was jointly participated by Guoxin Investment, Pudong Venture Capital, Zhangjiang Science and Technology Investment",
+          "publisher": "Sango Automation",
+          "published": "2025-01-07"
+        },
+        {
+          "id": "fourier_f2",
+          "field": "capital_raised_series_d_mcny",
+          "value": 400,
+          "unit": "MCNY",
+          "as_of": "2022-01",
+          "layer": "prensa",
+          "claim": "La ronda Serie D previa fue de 400 millones de yuanes, completada en enero de 2022",
+          "url": "https://www.sango-automation.com/news/nearly-800-million-general-robotics-company-f-84084739.html",
+          "quote": "a previous Series D round of 400 million yuan completed in January 2022",
+          "publisher": "Sango Automation",
+          "published": "2025-01"
+        },
+        {
+          "id": "fourier_f3",
+          "field": "production_plan_note",
+          "value": null,
+          "unit": null,
+          "as_of": "2023",
+          "layer": "prensa",
+          "claim": "Fourier planeaba iniciar producción en masa a finales de 2023 y entregar miles de unidades en 2024, meta que no se confirmó cumplida con fuente primaria",
+          "url": "https://en.wikipedia.org/wiki/Fourier_(company)",
+          "quote": "Plans were made to begin mass production by the end of 2023 and to deliver thousands of units in 2024",
+          "publisher": "Wikipedia",
+          "published": "2026"
+        }
+      ],
+      "relations": [],
+      "notes": "Fourier es la empresa con menos verificación directa del batch: la mayoría de fuentes secundarias (PitchBook, HumanoidIndex) dan cifras de financiamiento y unidades sin quote verbatim disponible, por lo que se dejaron fuera del listado de facts y se anotan como gap."
+    },
+    {
+      "name": "Tesla Optimus",
+      "aliases": [
+        "Optimus",
+        "Tesla Bot"
+      ],
+      "segment": "humanoides",
+      "country": "Estados Unidos",
+      "founded_year": 2021,
+      "status": "division",
+      "outcome": "abierta",
+      "who_pays": "Los accionistas de Tesla, que financian el programa como parte del gasto de capital general de la empresa; cero ventas externas confirmadas",
+      "business_model": "Uso interno en plantas Tesla (Fremont, Giga Texas) para recolección de datos de entrenamiento; sin comercialización externa activa",
+      "products": [
+        {
+          "name": "Optimus",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Sin precio de venta porque no hay ventas externas"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "El propio Musk dice que es imposible predecir el ritmo de produccion dado que Optimus tiene 10 mil piezas unicas en una linea enteramente nueva; la produccion en Fremont recien arrancaria entre julio y agosto de 2026, años despues del anuncio original",
+        "q2_venta_repetida": "No aplica: cero ventas externas confirmadas a la fecha; las unidades construidas (entre 1,000 y 1,200 según estimados) se usan para recolección de datos internos, no para clientes",
+        "q3_sustituto": "Compite en el discurso de Tesla contra trabajadores de linea de ensamble propios de Tesla, pero sin caso de uso comercial fuera de la empresa",
+        "verdict": "No pasa la rejilla: no hay venta, no hay cliente externo, y el propio CEO se niega a dar cifras de producción"
+      },
+      "method_ids": [
+        2
+      ],
+      "facts": [
+        {
+          "id": "optimus_f1",
+          "field": "external_sales",
+          "value": 0,
+          "unit": "unidades",
+          "as_of": "2026-01",
+          "layer": "empresa",
+          "claim": "Musk describió las unidades existentes en la llamada de resultados del cuarto trimestre de 2025 como principalmente para aprendizaje y recolección de datos, no para realizar tareas productivas",
+          "url": "https://electrek.co/2026/04/22/tesla-optimus-production-fremont-model-sx-line/",
+          "quote": "primarily for learning and data collection rather than performing productive tasks",
+          "publisher": "Electrek",
+          "published": "2026-04-22",
+          "derivation": "Inferencia: la fuente describe las unidades como de aprendizaje y recolección de datos, no da una cifra de ventas"
+        },
+        {
+          "id": "optimus_f2",
+          "field": "production_start",
+          "value": null,
+          "unit": null,
+          "as_of": "2026-04-22",
+          "layer": "empresa",
+          "claim": "Musk confirmó que la producción de Optimus en Fremont arrancaría a finales de julio o agosto de 2026, cuatro meses después de que dejaran de fabricarse el Model S y X",
+          "url": "https://electrek.co/2026/04/22/tesla-optimus-production-fremont-model-sx-line/",
+          "quote": "If we were able to go from stopping production on one line, dismantling that entire line, reinstalling a whole new line, and turning that on in a matter of four months, that is an insanely fast speed.",
+          "publisher": "Electrek",
+          "published": "2026-04-22"
+        },
+        {
+          "id": "optimus_f3",
+          "field": "production_predictability",
+          "value": null,
+          "unit": null,
+          "as_of": "2026-04-22",
+          "layer": "empresa",
+          "claim": "Musk advirtió que el ritmo de producción es imposible de predecir por la cantidad de piezas únicas",
+          "url": "https://electrek.co/2026/04/22/tesla-optimus-production-fremont-model-sx-line/",
+          "quote": "It will move as fast as the least lucky, slowest, dumbest part in the entire 10,000. It is impossible to predict these things.",
+          "publisher": "Electrek",
+          "published": "2026-04-22"
+        }
+      ],
+      "relations": [],
+      "notes": "Estimados no oficiales ubican entre 1,000 y 1,200 unidades construidas en Fremont y Giga Texas a mediados de 2026, todas de uso interno."
+    },
+    {
+      "name": "Sanctuary AI",
+      "aliases": [
+        "Sanctuary Cognitive Systems Corporation"
+      ],
+      "segment": "humanoides",
+      "country": "Canada",
+      "founded_year": 2018,
+      "status": "privada",
+      "outcome": "abierta",
+      "who_pays": "Inversionistas de riesgo en fases tempranas; hacia 2025 la empresa dependia de una nota convertible de rescate para sobrevivir el año fiscal",
+      "business_model": "Giro de 2026: en vez de vender el robot humanoide completo Phoenix, licencia su software Physical AI (Carbon) sobre brazos industriales que las fabricas ya poseen",
+      "products": [
+        {
+          "name": "Phoenix",
+          "price_usd": null,
+          "price_fact_id": null,
+          "notes": "Dejo de ser el producto principal en 2026; ahora es una meta de largo plazo, no la oferta comercial actual"
+        }
+      ],
+      "grid": {
+        "q1_plazo": "El plazo que exigia el humanoide completo resulto mas largo de lo que el capital estaba dispuesto a esperar: en noviembre de 2024 hubo despido de mas de 30 empleados y salida del CEO fundador, y en enero de 2025 la empresa necesito una nota convertible de 10 millones de dolares para financiar el año fiscal",
+        "q2_venta_repetida": "Al pivotear a licenciar software sobre brazos industriales existentes en junio de 2026, la empresa busca ventas que cierren más rápido que un humanoide completo, aunque todavía no hay cifras de clientes o ingresos de este nuevo modelo",
+        "q3_sustituto": "El nuevo modelo compite contra proveedores de software de automatización para brazos robóticos ya instalados, no contra otros humanoides",
+        "verdict": "No pasa la rejilla con el modelo original de humanoide completo; el pivote de 2026 es un reconocimiento explícito de que el hardware no era donde la empresa podía ganar más rápido"
+      },
+      "method_ids": [
+        7
+      ],
+      "facts": [
+        {
+          "id": "sanctuary_f1",
+          "field": "layoffs",
+          "value": 30,
+          "unit": "empleados",
+          "as_of": "2024-11",
+          "layer": "prensa",
+          "claim": "Sanctuary despidió a más de 30 empleados alrededor de la salida forzada del CEO fundador Geordie Rose",
+          "url": "https://thelogic.co/news/exclusive/sanctuary-ai-humanoid-robot-fundraise-efforts/",
+          "quote": "Sanctuary laid off more than 30 employees around the time Rose was pushed out.",
+          "publisher": "The Logic",
+          "published": "2025-01"
+        },
+        {
+          "id": "sanctuary_f2",
+          "field": "rescue_financing_musd",
+          "value": 10,
+          "unit": "MUSD",
+          "as_of": "2025-01-10",
+          "layer": "prensa",
+          "claim": "El CFO escribio en un correo del 10 de enero de 2025 que la empresa emprendia una oferta de nota convertible de 10 millones de dolares para financiar el año fiscal 2025",
+          "url": "https://thelogic.co/news/exclusive/sanctuary-ai-humanoid-robot-fundraise-efforts/",
+          "quote": "undertaking a US$10 million convertible note offering in order to finance the company for fiscal 2025",
+          "publisher": "The Logic",
+          "published": "2025-01"
+        },
+        {
+          "id": "sanctuary_f3",
+          "field": "capital_raised_musd",
+          "value": 140,
+          "unit": "MUSD",
+          "as_of": "2024-07",
+          "layer": "prensa",
+          "claim": "Hasta julio de 2024 Sanctuary había levantado más de 140 millones de dólares desde su fundación en 2018, incluyendo una Serie A de 58.5 millones en marzo de 2022",
+          "url": "https://thelogic.co/news/exclusive/sanctuary-ai-humanoid-robot-fundraise-efforts/",
+          "quote": "As of July 2024, Sanctuary had raised over $140 million since its 2018 founding, including a US$58.5 million Series A round in March 2022",
+          "publisher": "The Logic",
+          "published": "2025-01"
+        },
+        {
+          "id": "sanctuary_f4",
+          "field": "pivot_2026",
+          "value": null,
+          "unit": null,
+          "as_of": "2026-06-17",
+          "layer": "prensa",
+          "claim": "El 17 de junio de 2026 Sanctuary anunció que en vez de esperar a que el hardware humanoide llegara a comercialización masiva, desplegaría su software Physical AI sobre brazos robóticos industriales que las empresas ya tienen",
+          "url": "https://startupfortune.com/sanctuary-ai-will-sell-its-robot-brain-not-just-its-phoenix-humanoid/",
+          "quote": "Frankly, it looks like an admission that hardware is not where Sanctuary can win fastest. That's the tell.",
+          "publisher": "Startup Fortune",
+          "published": "2026-06"
+        }
+      ],
+      "relations": [],
+      "notes": "Daniel Friedmann, expresidente de la empresa aeroespacial MDA, fue nombrado CEO en junio de 2026 con el mandato de escalar lo que ya funcionaba en vez de seguir probando el concepto del humanoide completo."
+    }
+  ],
+  "segment_facts": [
+    {
+      "id": "seg_f1",
+      "field": "market_outlook_note",
+      "value": null,
+      "unit": null,
+      "as_of": "2026",
+      "layer": "analista",
+      "claim": "Analistas de la industria estiman que los humanoides pasarán de pilotos a despliegue de producción limitada en logística y manufactura ligera entre 2027 y 2030, condicionado a resolver confiabilidad, costo y certificación de seguridad",
+      "url": "https://www.humanoidhub.ai/blog/humanoid-robotics-2026-pilots-production-what-s-real-what",
+      "quote": "Industry analysts estimate that humanoid robots will move from pilot deployments to limited production deployment in logistics and light manufacturing between 2027 and 2030",
+      "publisher": "HumanoidHub",
+      "published": "2026"
+    }
+  ],
+  "voices": [
+    {
+      "id": "voice_1",
+      "entity": "1X NEO",
+      "layer": "analista",
+      "stance": "critica",
+      "claim": "Un analista de robótica señala que ningún humanoide ha completado de inicio a fin una tarea doméstica real, y que los demos públicos son fragmentos ensayados lejos de la fiabilidad necesaria para el uso diario en casa",
+      "url": "https://www.therobotreport.com/teleop-not-autonomy-the-path-for-1x-neo-humanoid/",
+      "quote": "I've yet to see a humanoid complete a household chore from start to finish.",
+      "publisher": "The Robot Report",
+      "published": "2026"
+    },
+    {
+      "id": "voice_2",
+      "entity": "1X NEO",
+      "layer": "analista",
+      "stance": "critica",
+      "claim": "El mismo análisis recomienda posicionar a NEO no como robot doméstico autónomo sino como plataforma de teleoperación remota, dado que el hogar es el peor entorno posible para un robot en etapa temprana",
+      "url": "https://www.therobotreport.com/teleop-not-autonomy-the-path-for-1x-neo-humanoid/",
+      "quote": "Position NEO not as a standalone home robot but as a platform that lets humans work remotely.",
+      "publisher": "The Robot Report",
+      "published": "2026"
+    },
+    {
+      "id": "voice_3",
+      "entity": "Apptronik",
+      "layer": "analista",
+      "stance": "neutral",
+      "claim": "El inversionista Howard Morgan defiende que 80 mil dolares al año por un robot Apollo es barato comparado con el costo de turnos humanos multiples, y proyecta pedidos por mil millones de dolares a partir de 2027, aunque es una expectativa de inversionista y no un pedido confirmado",
+      "url": "https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html",
+      "quote": "Eighty-thousand is cheap!",
+      "publisher": "CNBC",
+      "published": "2026-02-11"
+    },
+    {
+      "id": "voice_4",
+      "entity": "Sanctuary AI",
+      "layer": "analista",
+      "stance": "critica",
+      "claim": "Un analista de la industria describe el giro de Sanctuary de vender el humanoide completo a licenciar software sobre brazos existentes como una admisión implícita de que el hardware humanoide no era el terreno donde la empresa podía ganar más rápido",
+      "url": "https://startupfortune.com/sanctuary-ai-will-sell-its-robot-brain-not-just-its-phoenix-humanoid/",
+      "quote": "Frankly, it looks like an admission that hardware is not where Sanctuary can win fastest. That's the tell.",
+      "publisher": "Startup Fortune",
+      "published": "2026-06"
+    },
+    {
+      "id": "voice_5",
+      "entity": "Tesla Optimus",
+      "layer": "operador",
+      "stance": "critica",
+      "claim": "El propio Elon Musk admite que es imposible predecir el ritmo de producción de Optimus dado que depende de la pieza más lenta entre 10 mil componentes únicos en una línea nueva",
+      "url": "https://electrek.co/2026/04/22/tesla-optimus-production-fremont-model-sx-line/",
+      "quote": "It will move as fast as the least lucky, slowest, dumbest part in the entire 10,000. It is impossible to predict these things.",
+      "publisher": "Electrek",
+      "published": "2026-04-22"
+    },
+    {
+      "id": "voice_6",
+      "entity": "sector humanoides general",
+      "layer": "analista",
+      "stance": "neutral",
+      "claim": "Un analisis de la industria aclara que los pilotos actuales de Figure, Apptronik y otras son deliberadamente estrechos en alcance, supervisados de cerca y no disponibles para pedido amplio, por lo que no prueban que puedan desplegarse a escala con entrega y soporte repetibles",
+      "url": "https://www.humanoidhub.ai/blog/humanoid-robotics-2026-pilots-production-what-s-real-what",
+      "quote": "these deployments are intentionally narrow in scope, tightly supervised, and not broadly orderable",
+      "publisher": "HumanoidHub",
+      "published": "2026"
+    }
+  ],
+  "gaps": [
+    "Figure AI no ha publicado cifra alguna de ingresos, precio por unidad o total de robots producidos; solo se confirma que genera ingresos desde enero de 2025",
+    "Apptronik no confirma públicamente los 80,000 dólares por robot ni el pedido de mil millones de dólares para 2027 como cifras propias; son proyecciones de un inversionista (Howard Morgan) reportadas por CNBC, no guidance oficial de la empresa",
+    "Fourier Intelligence no tiene fuente primaria verificable con quote textual para ingresos, valuación total o unidades vendidas de GR-1 o GR-2 en 2025 o 2026; las cifras de PitchBook, HumanoidIndex y Sacra eran resúmenes sin cita verbatim accesible",
+    "AgiBot: hay discrepancia entre fuentes sobre ingresos 2025 exactos (1.05 a 1.13 mil millones de yuanes) y sobre si ya es rentable (250 a 306 millones de yuanes de utilidad neta proyectada); el prospecto oficial de la IPO en Hong Kong no era público a la fecha de esta investigación",
+    "UBTech: no se encontró precio de lista público por unidad de Walker S2, solo valores agregados de contratos en yuanes",
+    "1X Technologies: no se confirmó el cierre de la ronda de mil millones de dólares a 10 mil millones de valuacion; a mediados de julio de 2026 seguía en negociación según Bloomberg",
+    "Tesla Optimus: no hay cifra oficial de unidades construidas; los estimados de 1,000 a 1,200 unidades son de fuentes no oficiales sin cita verbatim de Tesla",
+    "Sanctuary AI: no se encontraron cifras de ingresos o clientes para el nuevo modelo de licenciamiento de software Carbon lanzado en junio de 2026, solo el anuncio estrategico",
+    "No se encontraron testimonios directos y citables de operadores de planta (no analistas ni prensa) sobre el desempeño real de los pilotos de Figure, Apptronik o UBTech; las voces recolectadas son en su mayoria de analistas de medios especializados"
+  ]
+}
