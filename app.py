@@ -620,7 +620,7 @@ with connect() as db:
             st.caption(t('Todavía no hay indicadores financieros que hayan pasado la verificación.'))
         st.write(t(t('**Quién paga.** ') + (tr_data(e['who_pays']) or t('sin dato'))))
         if e['business_model']:
-            st.write(t('**Modelo.** ' + tr_data(e['business_model'])))
+            st.write(t('**Modelo.** ') + tr_data(e['business_model']))
         g = db.execute('SELECT * FROM grid WHERE entity_id=?', (e['id'],)).fetchone()
         if g:
             st.markdown(t(f'{t('**Plazo que exige la unidad.** ')}{t(tr_data(g['q1_plazo']) or t('sin dato'))}{t('  \n**La venta se repite.** ')}{t(tr_data(g['q2_venta_repetida']) or t('sin dato'))}{t('  \n**Sustituto.** ')}{t(tr_data(g['q3_sustituto']) or t('sin dato'))}{t('  \n**Margen.** ')}{t(tr_data(g['q4_margen']) or t('sin dato'))}{t('  \n**Veredicto.** ')}{t(tr_data(g['verdict']) or t('sin dato'))}'))
