@@ -212,3 +212,7 @@ Suggested citation:
 > Nuño Corvera, Gustavo Alexander. (2026). *Atlas: Who pays and who waits in robotics businesses?* Research internship, Tec de Monterrey, August to December 2026. Advisor: Dr. Alberto Muñoz. Public data snapshot: November 30, 2026.
 
 License: **MIT**. See [LICENSE](LICENSE). Quoted research material remains attributable to its linked sources. Bundled D3 retains its separate ISC license in `vendor/LICENSE`.
+
+## Technical Report
+
+The extended technical report (architecture, data model, evidence pipeline, screening method, interface, tests and reproduction) is in [`docs/technical_report/technical_report.pdf`](docs/technical_report/technical_report.pdf), with its LaTeX source in the same folder.

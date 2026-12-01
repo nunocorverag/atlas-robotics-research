@@ -1,0 +1,634 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{booktabs,longtable,array}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\usepackage[expansion=false]{microtype}
+\definecolor{atlasgreen}{HTML}{244B42}
+\definecolor{screenbg}{HTML}{F6F4EE}
+\hypersetup{pdftitle={Technical Report},pdfauthor={Gustavo Alexander Nuno Corvera}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,showstringspaces=false}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\DeclareRobustCommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\src}[2]{\code{#1}, \code{#2}}
+\newcommand{\screen}[3]{%
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{figs/#1}
+\caption{#2. Source: \code{docs/screenshots/#1}. #3}\end{figure}}
+\newcommand{\masked}[4]{%
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\node[anchor=south west,inner sep=0] (shot) at (0,0) {\includegraphics[width=\textwidth]{figs/#1}};
+\begin{scope}[x={(shot.south east)},y={(shot.north west)}]
+#4
+\end{scope}\end{tikzpicture}
+\caption{#2. Source: \code{docs/screenshots/#1}. #3}\end{figure}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{1.0in}
+{\Huge\bfseries Technical Report\par}
+\vspace{0.5in}
+{\Large Who Pays and Who Waits in Robotics Businesses?\par}
+\vspace{0.15in}
+{\Large Comparative Cases and Evidence-Based Opportunity Screening with Atlas\par}
+\vspace{0.8in}
+{\Large Gustavo Alexander Nu\~no Corvera\par}
+\vspace{0.35in}
+{\large Advisor: Dr. Alberto Mu\~noz\par}
+\vspace{0.5in}
+{\large Tec de Monterrey\par}
+\vfill
+{\large December 2026\par}
+\vspace{0.3in}
+Repository: \url{https://github.com/nunocorverag/atlas-robotics-research}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Atlas is a research database and local application for comparing robotics businesses through the questions of financing time, repeated sales, substitutes, and margin. This report expands the companion paper with the technical design actually present in the source: SQLite storage, evidence ingestion, literal quotation verification, scoped retrieval, report generation, review decisions, interface behavior, and reproduction boundaries. It distinguishes the older architectural specification from the current implementation and separates an executable evidence rule from a judgment about business sustainability.
+
+The documented week 9 screening comprises 81 companies, with 6 passing, 12 partial, 31 not passing, and 32 lacking sufficient evidence. These are historical assessment labels, not predictions. A later handoff reports 73 companies; no documented reconciliation establishes that the inventories share an observation boundary. The report therefore preserves the historical totals and treats later exports and screenshot counts as separate artifacts. The implementation prevents several unsupported outputs from entering normal views, but matching a quotation and number cannot establish entity attribution, relevance, currency, accounting meaning, or causation. Human review and buyer-specific economic observations remain necessary.
+
+The technical account is based on offline inspection of the supplied paper, number ledger, platform source, tests, documentation, and screenshots. Existing test and audit results are attributed to their dated records. Application services and research backends were not exercised to prepare this document. The deliverable includes editable LaTeX, original-dimension screenshot assets, a vector data-flow diagram, and a compiled PDF.
+\tableofcontents
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction and research question}
+\section{Purpose and relationship to the paper}
+The companion paper asks who finances the interval between technical capability and a repeatable transaction that supports a robotics business. Its exploratory hypothesis is that sustained operation depends on repeated sales whose contribution supports the organization before financing patience is exhausted. Patient capital alone does not establish sustainability. The paper develops that reasoning through retrospective cases and candidate services. This report explains how Atlas stores, screens, exposes, and preserves the evidence used in that work.
+
+The research question for the artifact is: how can a source-traceable workflow make missing evidence visible when comparing robotics businesses and screening a proposed opportunity? The technical objective is to preserve the chain from a source quotation to a stored fact, an answer, a verdict, and a generated report. The system supports inspection of this chain; it does not estimate a probability of survival or validate a startup.
+
+The original synthesis contains 25 cases with historical working labels of 15 progressed and 10 closed. Those labels have inconsistent historical boundaries, as explained in the paper and \code{NOTES.md}. They are distinct from the broader week 9 grid. Neither population is a random sample, and this report does not recode their outcomes.
+
+\section{Sources and scope}
+The implementation references in this report use repository-relative file names and function names. The primary entry points are \code{app.py} and \src{atlas/__main__.py}{main()}. Storage and migrations are defined in \src{atlas/store.py}{connect()}; evidence checks in \src{atlas/verify.py}{verify_item()}; screening and reports in \code{atlas/analysis.py} and \code{atlas/evaluate.py}. The public repository is \url{https://github.com/nunocorverag/atlas-robotics-research}.
+
+\code{ATLAS_SPEC.md} records design intent, not a checklist of implemented behavior. In particular, its approximate quotation-matching proposal has been replaced by normalized literal matching. The README and \code{docs/atlas_audit_2026_09_28.md} explain that correction. The cohort review's section D informs the distinction between artifact demonstration and evidence of commercial success. No personal correspondence is reproduced.
+
+\section{Meaning of a successful artifact}
+A successful research artifact retains incomplete cases, makes evidence provenance accessible, prevents certain unsupported outputs from becoming published summaries, and records uncertainty. The ability to generate a fluent report is insufficient. Acceptance of the artifact is also distinct from acceptance of the research hypothesis: comparable measures of contribution, financing patience, and outcome horizons are missing, so the present study cannot reject the null hypothesis stated in the paper.
+
+\chapter{System architecture}
+\section{Components and responsibilities}
+Atlas is a local Python application with a SQLite knowledge base. Streamlit supplies page routing, controls, session state, and background-job launch points in \code{app.py}. Presentation helpers and page-specific functions live in \code{atlas/interface.py}, \code{atlas/interface.css}, and \code{atlas/ui/}. The command line invokes the same storage and pipeline functions through \src{atlas/__main__.py}{main()}.
+
+\begin{longtable}{p{0.26\textwidth}p{0.65\textwidth}}
+\caption{Implemented component boundaries.}\label{tab:components}\\
+\toprule Component & Responsibility and code entry point\\\midrule\endfirsthead
+\toprule Component & Responsibility and code entry point\\\midrule\endhead
+Persistence & \src{atlas/store.py}{connect()}, \code{entity()}, \code{add_fact()}, and import functions maintain the database and merge records.\\
+Verification & \src{atlas/verify.py}{verify()}, \code{verify_item()}, and \code{recheck()} assign source states independently of review.\\
+Retrieval & \src{atlas/embeddings.py}{rank()} combines keywords and optional local vectors; \src{atlas/context.py}{scoped_facts()} enforces segment and job evidence scope.\\
+Research and answers & \src{atlas/pipeline.py}{research()}, \code{ask()}, and \code{synthesize()} persist jobs, ingest evidence, and check generated readings.\\
+Analysis & \src{atlas/analysis.py}{analyze()} resolves scope, packs evidence, checks prose, and exports reports.\\
+Idea evaluation & \src{atlas/evaluate.py}{evaluate()} retrieves comparables, validates structured output, applies guards, and stores evaluation files.\\
+Cohort radar & \src{atlas/radar.py}{import_cohort()}, \code{classify_entries()}, and \code{robot_share()} keep published descriptions separate from interpretations.\\
+Exports & \src{atlas/export.py}{export_map()}, \code{snapshot()}, and \code{export_json()} create the standalone map and a selected-table JSON snapshot.\\
+\bottomrule
+\end{longtable}
+
+\section{Data flow and trust boundaries}
+Figure~\ref{fig:flow} shows the data path. The raw batch is retained before synthesis. A generated interpretation does not become independent evidence merely because it is stored. Review can reject a record; approval alone cannot satisfy the visibility predicate for weak source states.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[box/.style={draw=atlasgreen,rounded corners,align=center,text width=3.0cm,minimum height=1.1cm,font=\small},arr/.style={-{Latex},thick,draw=atlasgreen},node distance=0.65cm and 0.7cm]
+\node[box] (input) {Legacy JSON, inbox batches, cohort lists};
+\node[box,right=of input] (import) {Identity resolution and import};
+\node[box,right=of import] (db) {SQLite records and provenance};
+\node[box,below=of db] (verify) {Page retrieval and literal verification};
+\node[box,left=of verify] (review) {Human review and corrections};
+\node[box,left=of review] (raw) {Raw batches, cached pages, job lineage};
+\node[box,below=of verify] (scope) {Visibility gate and scoped evidence pack};
+\node[box,left=of scope] (write) {Answers, synthesis, analysis, idea screen};
+\node[box,left=of write] (guard) {Citation, number, year and output checks};
+\node[box,below=of guard] (out) {App, reports, offline map};
+\node[box,right=of out] (history) {Jobs, versions, warnings};
+\draw[arr] (input)--(import);\draw[arr] (import)--(db);
+\draw[arr] (db)--(verify);\draw[arr] (verify)--(scope);
+\draw[arr] (review)--(verify);\draw[arr] (raw)--(review);
+\draw[arr] (scope)--(write);\draw[arr] (write)--(guard);
+\draw[arr] (guard)--(out);\draw[arr] (guard)--(history);
+\draw[arr] (import.south) -- (review.north);
+\end{tikzpicture}
+\caption{Implemented evidence flow. Review and verification are independent dimensions; the gate selects verified or internal-source records that have not been rejected.}\label{fig:flow}
+\end{figure}
+
+\section{Technology stack and execution model}
+The dependency file specifies Streamlit \code{>=1.38,<2}, Plotly \code{>=5.24,<7}, and pandas \code{>=2.2,<3}. These ranges are constraints, not an exact environment lock. Python supplies \code{sqlite3}, JSON handling, HTTP retrieval, concurrency, and TOML parsing. The use of \code{tomllib} in \src{atlas/config.py}{load()} requires an interpreter providing that standard-library module. The offline map embeds the local D3 asset from \code{vendor/}; browsing the already exported map needs neither a database connection nor new research.
+
+Ollama provides optional local text generation and embeddings. External research is abstracted by \src{atlas/models.py}{ResearchBackend.run()}; no provider-specific identity is needed to understand the evidence contract. Pandoc is optional for Word export. The idea evaluator preserves Markdown and records a warning when Word generation fails. An external research configuration and web access are prerequisites for collecting new evidence, not prerequisites for reading a saved report.
+
+The UI launches work through local daemon threads, including \code{launch_research()}, \code{launch_evaluation()}, and \code{launch_analysis()} in \code{app.py}. A job row persists its status and log, but the worker itself is not a durable queue. Restarting the application can interrupt active work. Database persistence therefore does not imply automatic job recovery.
+
+\chapter{Data model}
+\section{Storage conventions and identity}
+\src{atlas/store.py}{connect()} opens SQLite, enables foreign-key enforcement, creates missing tables, and adds columns needed by older databases. Rows are exposed as dictionaries through \code{rows()}. Time values use UTC ISO strings from \code{now()}. Application state, exported reading files, and the evidence archive have different lifecycles.
+
+\code{norm()} folds case and accents. \code{key()} removes parenthetical qualifiers and recognized corporate suffixes; \code{find_entity()} compares normalized names and aliases. \code{entity()} merges aliases, fills empty profile attributes, and generally preserves existing prose. Segment classification is allowed to change. This reduces duplicates, but a name heuristic can also conflate distinct organizations. Any consequential merge requires inspection of identity and provenance, rather than assuming normalization is proof of identity.
+
+\section{Entities, facts, and provenance}
+\begin{longtable}{p{0.23\textwidth}p{0.68\textwidth}}
+\caption{Core research tables from \code{atlas/store.py}, \code{connect()}.}\label{tab:core}\\
+\toprule Table & Fields and role\\\midrule\endfirsthead
+\toprule Table & Fields and role\\\midrule\endhead
+\code{entities} & Primary key \code{id}; unique \code{name}; JSON-text \code{aliases}; segment, country, founding year, status, outcome, payer, business model, notes, creation and update times. Migrations add \code{kind}, role, affiliation, biography, and influence. Kinds distinguish company, person, institutional actor, and event.\\
+\code{facts} & Primary key \code{id}; nullable \code{entity_id} for segment facts; segment, field, text value, unit, optional real-valued USD representation, observation date, source layer, claim, URL, quotation, publisher, publication date, origin, verification, verification timestamp, review, creation time, derivation, and failed-fetch timestamp.\\
+\code{voices} & Source-layer statements with stance and claim, URL, quotation, publisher and publication date, entity or segment linkage, external identifier, origin, verification, review, verification time, and failed-fetch time. A voice is a perspective, not a numeric fact.\\
+\code{grid} & One row per entity, keyed by \code{entity_id}; \code{q1_plazo}, \code{q2_venta_repetida}, \code{q3_sustituto}, \code{q4_margen}, narrative verdict, verdict class, origin, and review. The answers are text; no formula computes profit from them.\\
+\code{relations} & Source entity, relation type, target entity, and optional supporting fact ID. Relations with no linked fact remain inherited context.\\
+\code{products} & Product ID, entity, name, optional USD price, supporting price fact ID, and notes. A stored price needs visible support before being shown as verified evidence.\\
+\code{methods}, \code{entity_methods} & Financing-time methods and their entity links; method requirements, capital flags, false-method flag, and source metadata.\\
+\code{gaps} & Missing evidence by entity or segment, with text and origin. Gaps preserve uncertainty instead of replacing missing values with zero.\\
+\bottomrule
+\end{longtable}
+
+The fact value is stored as text even when it represents a quantity. This permits heterogeneous fields but requires explicit numeric parsing. A row's \code{unit}, \code{as_of}, \code{published}, and \code{usd_value} are distinct: publication date is not observation date, and an optional converted value does not establish an audited exchange-rate conversion. Gross margin, net result, capital raised, and revenue must remain separate fields.
+
+\code{add_fact()} returns without inserting a missing value. It checks fact identity using entity, segment, field, value, and URL before insertion, including SQL \code{IS} comparisons for nullable identifiers. Reimporting the same fact does not create a new observation simply because its origin changed. This supports idempotency, but it also means the first stored metadata may remain when a repeated batch contains a fuller quotation. Corrections should be reviewed explicitly.
+
+\section{Research lineage and generated artifacts}
+\begin{longtable}{p{0.25\textwidth}p{0.66\textwidth}}
+\caption{History, retrieval, and evaluation tables.}\\
+\toprule Table & Role and principal links\\\midrule\endfirsthead
+\toprule Table & Role and principal links\\\midrule\endhead
+\code{jobs} & Text ID, kind, prompt, backend, status, start and finish times, log, result JSON, and migrated \code{parent_job_id}. Parent links retain followups.\\
+\code{job_facts} & Composite job and fact key. Reused evidence can belong to several jobs without duplicating the fact.\\
+\code{summary_versions} & Version ID, job, segment, result JSON, creation time. Failed candidates remain available without replacing the current reading.\\
+\code{segment_summaries} & Composite segment and origin key; summary text. Published synthesis is distinguished from original batch drafts.\\
+\code{embeddings} & Composite kind, reference ID, and model key; text hash and binary vector. Hashes support incremental updates.\\
+\code{idea_evaluations} & ID, idea, creation time, backend, verdict class, JSON payload, Markdown path, and optional Word path.\\
+\code{cohorts} & Unique cohort key, name, program, geography, event date, source URL, source quote, and notes.\\
+\code{radar_entries} & Cohort and name identity; tagline, layer, layer origin, layer reason, source URL, optional linked entity, and status.\\
+\code{radar_entry_jobs} & Composite entry and job key preserving selected cohort research links.\\
+\bottomrule
+\end{longtable}
+
+\src{atlas/context.py}{job_chain()} traverses ancestors and detects circular history. \code{scoped_facts()} joins visible records through both \code{origin} and \code{job_facts}, so a reused fact remains available to the new job. Segment-only retrieval uses exact effective segment membership. \code{conversation_context()} excludes incompatible or unsupported historical readings from future context; previous prose is context, never a substitute for source evidence.
+
+\section{Request workflow and integrity boundaries}
+The optional request workflow has \code{chat_messages}, \code{requests}, \code{request_messages}, \code{media_text}, \code{leads}, and \code{request_entities}. Together they represent imported messages, request groups, cached extraction, candidate entities, manual status overrides, and reply drafts. This report documents the schema without copying message contents, contact details, or media. These tables are not required to reproduce the paper's aggregate company grid.
+
+Not every apparent link has a declared SQLite foreign key. For example, the schema declares entity references for facts and grid rows, while relation endpoints and product support fields are plain integer columns. \code{add_relation()} additionally prevents duplicate source-type-target triples and can fill a previously absent support fact. Application-level checks and tests remain necessary even when \code{PRAGMA foreign_keys=ON} is enabled.
+
+\section{Export coverage is narrower than the live schema}
+\src{atlas/export.py}{snapshot()} includes entities, facts, grid, methods and links, relations, products, voices, gaps, jobs, job-fact links, segment summaries, and summary versions. It does not include every table created by \code{connect()}: cohorts, radar entries and links, idea evaluations, embeddings, and request-related tables are absent from that table list. Thus \code{export-json} preserves important research history but is not a complete database backup. The README's broad snapshot wording should be read with this implemented boundary. A full restorable archive needs a database backup plus referenced files; a public research release needs a curated subset instead.
+
+\chapter{Evidence pipeline}
+\section{Ingestion and preservation}
+\src{atlas/store.py}{import_legacy()} reads \code{data/cases.json} and \code{data/methods.json}. It maps historical numerical fields into facts, records weekly-report provenance, and marks those records \code{internal_source} and \code{approved}. This is an inheritance rule, not a fresh independent source verification. Historical grid rows are inserted without overwriting an existing row.
+
+\code{import_inbox()} reads JSON batches from the inbox root and its jobs directory. \code{import_batch()} resolves entities, inserts facts, links products and relations, and retains summaries, voices, and gaps. New web facts start unverified and pending. The import approval flag changes review status; it does not manufacture successful verification. For an existing job, imported or reused fact IDs are added to \code{job_facts}. Raw inputs are preserved while an older broad software classification can be mapped to the narrower vision segment.
+
+\src{atlas/pipeline.py}{research()} creates a persistent job, obtains a plan, collects one structured batch per selected entity, and records individual failures. It saves a new raw JSON file using exclusive creation, imports successful batches, and verifies evidence belonging to that job. An empty plan or failure of every entity produces a failed job. Partial success retains named gaps. This behavior avoids equating the existence of a log with a successful investigation.
+
+\section{Source layers}
+The archive separates \code{registro} for filings and registry material, \code{empresa} for company claims, \code{prensa} for reporting, \code{analista} for analysis, \code{operador} for operational perspectives, and \code{entregable} for weekly deliverables. A deployment story can support a reported use case without supporting profitability. A funding announcement establishes neither margin nor customer renewal. A source layer describes provenance, not a universal credibility score.
+
+\section{Literal quotation and number checks}
+\src{atlas/verify.py}{normalize()} removes markup, unescapes entities, folds case and accents, normalizes certain thousands separators, and collapses punctuation and whitespace. \code{page_text()} removes scripts, styles, and other non-content elements. \code{quote_matches()} requires the complete normalized quotation with word boundaries. It does not use approximate sentence similarity.
+
+\code{amounts()} and \code{number_in_text()} recognize scaled numeric forms and several written number forms. Million-currency units require scaled support, so a quantity of robots cannot support the same bare number expressed in millions of currency. \code{_close()} uses a floating-point comparison tolerance, not a business-value tolerance. The sign is handled as an absolute magnitude for quotations that describe a loss verbally; this does not itself verify the loss interpretation.
+
+\code{fetch()} retrieves a direct page and, when needed, a reader rendering. Cached text is keyed by a URL hash and normally expires after seven days. The implementation uses a request timeout of 25 seconds, limits a read to 6,000,000 bytes, and recognizes common block-page markers. \code{verify()} uses a thread pool, defaulting to four workers, with per-domain locks. These controls reduce redundant retrieval and concurrency; they do not guarantee access to a protected source.
+
+\section{Verification states and visibility}
+\begin{longtable}{p{0.27\textwidth}p{0.54\textwidth}p{0.10\textwidth}}
+\caption{Implemented source states and default visibility.}\label{tab:states}\\
+\toprule State & Interpretation in \code{verify_item()} & Visible\\\midrule\endfirsthead
+\toprule State & Interpretation & Visible\\\midrule\endhead
+\code{verified} & Normalized quote found; numeric value supported within the quotation when numeric. & Yes\\
+\code{internal_source} & Non-web legacy source retained from a weekly deliverable. & Yes\\
+\code{number_on_page} & Number found on a retrieved page but literal quotation absent. & No\\
+\code{derived} & A derivation is declared and its input quote is found; arithmetic has not been validated. & No\\
+\code{number_not_in_quote} & Quote found but the required numeric value is absent. & No\\
+\code{quote_not_found} & Literal quote not found; no sufficient fallback support, or a declared derivation lacks its quote. & No\\
+\code{fetch_failed} & No readable page could be retrieved. & No\\
+\code{unverified} & Missing URL or quote, or a non-web source without the legacy origin. & No\\
+\bottomrule
+\end{longtable}
+
+The predicate in \code{atlas/store.py}, \code{VISIBLE}, is:
+\begin{lstlisting}
+verification IN ('verified','internal_source')
+AND review != 'rejected'
+\end{lstlisting}
+A pending but literally verified fact can therefore be visible before human approval. An approved fact with \code{number_on_page} remains hidden. This is more precise than saying all output comes only from approved records. The gate applies to facts and voices; qualitative profiles, grid text, and unlinked contextual relations have different provenance and must not be described as newly source-verified.
+
+\code{recheck()} refreshes old records. If fetching fails after a prior good verification, it preserves that verification and records \code{fetch_failed_at}. Visibility can remain while an availability warning appears. This policy preserves historical evidence but requires the reader to distinguish a past successful check from present source access.
+
+\section{Citation guards and publication of readings}
+\src{atlas/verify.py}{unsupported_numbers()} extracts fact citations and supports quantities only through cited values and original quotations, not researcher-written claims. Entity citations of the form \code{[eID]} identify profiles but do not support new numbers. Grouped fact citations are parsed as citations rather than quantities.
+
+\src{atlas/analysis.py}{guard_text()} also checks years, unknown citation IDs, and prohibited punctuation. \code{guard_report()} works across mutable report fields and permits a bounded repair attempt. Remaining flags are exported as editorial issues. \src{atlas/pipeline.py}{synthesize()} records each candidate in \code{summary_versions}; an unsupported or wholly uncited candidate cannot replace the segment overview. Historical readings whose cited facts become invisible are warned about and excluded from subsequent context or exports where the implementation applies that check.
+
+\section{Human review and semantic limits}
+The Review page in \code{app.py} updates \code{review} to approved or rejected without changing the verification result. It displays quotation, URL, state, and company context and offers fresh verification. Grid classification is separately editable. Review should check the entity, accounting period, unit, currency, comparator, source independence, and whether the quoted text supports the exact interpretation.
+
+The README explicitly limits automated verification. A number on a page can belong to another company, a different year, a different unit, or a comparison that the generated text omits. Support can be pooled across cited facts, and year heuristics can miss amounts resembling years. A check for a wholly uncited summary does not establish that every sentence is cited. A derivation label does not verify mathematics. No automated state establishes representativeness, causation, or a transferable business opportunity.
+
+\chapter{Screening method}
+\section{The four questions and the economic unit}
+The questions are ordered as time, repeated sale, substitute, and margin. The unit must be defined before answering: a delivered component, an inspection round, or a month of monitored cameras. The first question asks how much time and financing the unit requires before it ceases to consume support. The second asks whether the transaction that closes that interval repeats with an identified buyer. The third asks what the customer would otherwise do for the same task in the same operating context. The fourth asks whether repeated contribution can pay for the continuing organization.
+
+For a proposed unit \(u\), the conceptual quantity is
+\[
+C_u = P_u - D_u,
+\]
+where \(P_u\) is payment and \(D_u\) is the cost attributable to delivery. This expression defines contribution; Atlas does not infer its inputs from a financing round or subscription label. Gross margin uses an accounting cost boundary that may differ from the actual service delivery boundary. The database's textual answers do not establish a measured break-even interval.
+
+\section{Implemented company-verdict classification}
+\src{atlas/analysis.py}{verdict_class()} classifies an existing narrative. Empty or explicit no-evidence text becomes \code{sin base}; a leading negative label becomes \code{no pasa}. For less explicit cases a local classifier is given definitions and optional outcome and repeated-sale context. If that route does not return a usable class, textual rules recognize failure, partial qualifications, or positive language; the conservative remainder is \code{sin base}.
+
+\code{CLASS_RULES} associates pass with repeated own sales and self-support, partial with a niche or repeated sales that do not yet support the organization, negative with failure to close the financing interval, and no-base with inadequate or inapplicable material. These are instructions for interpreting stored prose. They are not a financial computation, and they can inherit an earlier researcher's interpretation of an acquisition or subsidy.
+
+\code{fill_verdict_classes()} fills only missing class fields and preserves an already assigned class. Human corrections are available through Review. \code{analyze()} also prefers existing archive classes when generating a comparison table. Consequently, rerunning a report is not equivalent to independently reassessing every company from raw evidence.
+
+\section{Grid generation and clarified research rules}
+In \code{app.py}, the Rejilla branch left-joins entities with non-rejected grid rows and keeps companies that have a nonempty segment. Missing or unrecognized classes display as \code{sin base}; absent answers display as \code{sin dato}. Segment and verdict filters change the displayed population. A stacked chart counts the displayed classes; it is a descriptive view of stored assessments.
+
+The paper's clarified protocol for a new screen is stricter than text classification: pass requires support for all four questions; a negative verdict requires contrary evidence about a necessary condition; partial retains plausible but unresolved conditions; insufficient evidence applies when the transaction cannot meaningfully be assessed. These rules guide future reviews. They were not a deterministic algorithm used to produce the historical week 9 counts. Missing margin disclosure must not be silently recoded as a failed business.
+
+\section{Idea evaluation and enforced bounds}
+\src{atlas/evaluate.py}{retrieve()} resolves relevant companies, also searches after removing explicitly named company names, and caps the scope at twelve companies. This avoids allowing a named supplier to hide other comparables. \src{atlas/analysis.py}{evidence_pack()} supplies visible facts, selected profiles and grid text, verified voices, gaps, and contextual relations and methods. Original quotations are identified as source-supported text; researcher-written summaries are distinguished from them.
+
+The evaluator requests structured answers for the four questions, comparables with fact IDs, an optional financing-time method, three observable rejection criteria, concrete buyer-test steps, missing observations, and an overall verdict. \code{validate()} enforces the structured schema, including allowed classes and required keys. \code{guard_evaluation()} then applies these bounds:
+\begin{enumerate}
+\item Remove unknown fact IDs and comparable names outside the retrieved scope. Comparable citations must belong to that comparable's own visible facts.
+\item A question without valid fact IDs becomes \code{sin base}.
+\item An overall \code{pasa} is reduced if any question is \code{no pasa} or more than one question is \code{sin base}. The former becomes partial unless the multiple-no-base condition forces no-base.
+\item Fewer than three retrieved companies with visible entity facts forces the overall verdict to \code{sin base}, regardless of the original proposed verdict.
+\item Discard a financing method outside the stored method set. Recompute crowding from stored radar entries for the proposed layer; an undetermined layer has no counted matches.
+\end{enumerate}
+These are necessary bounds, not a proof that all remaining pass verdicts satisfy the paper's stricter protocol. In particular, the implementation does not automatically require every question to pass. Human interpretation remains decisive.
+
+\section{Failure behavior and buyer-test output}
+\src{atlas/evaluate.py}{evaluate()} allows two structured generation attempts before \code{fallback_evaluation()} returns a conservative report. Text guards permit a repair attempt and retain unresolved warnings. The fallback makes no unsupported commercial success claim; it identifies missing evidence and observable buyer tests. Markdown, JSON with guards and scope, and optional Word output are saved, and the result is linked to its persistent job.
+
+The three candidate services in the paper remain partial: time, repeated sale, and substitute remain partial, with insufficient margin evidence. A comparable's sales do not establish demand for the student's service. The next observation should be a buyer's commitment and measured delivery cost, followed by evidence of repetition. No buyer interviews, paid pilots, renewals, or validated service margins are reported as completed results.
+
+\chapter{User interface}
+\section*{Figure policy and reading guide}
+\addcontentsline{toc}{section}{Figure policy and reading guide}
+The following sections cover every page in \code{app.py}, \code{PAGES}. Spanish labels are preserved because they belong to the implemented interface. English prose explains each view's role and evidentiary limits. Supplied PNGs retain their original pixel dimensions without cropping or downsampling. Two assets have flattened privacy masks over deployment selectors and a student identifier. Figures occupy the full text width and preserve aspect ratio. This is an original-dimension asset policy, not a claim that a screen pixel has a fixed physical size on paper.
+
+The supplied views span different application states. Header totals, chart values, and generated prose in screenshots are interface illustrations and are not additional research measurements. They must not replace the frozen week 9 table. The masks are flattened into the affected PNGs, so the concealed labels are absent from the delivered figure assets as well as the PDF. Other supplied assets are unchanged. Pages without a supplied screenshot are explicitly identified rather than reconstructed or filled with invented screen content.
+
+\section{Inicio: research entry point}
+\src{atlas/ui/views.py}{show_home()} presents findings, indicators, questions, segment tiles, and people links. \code{finding_supported()} checks whether a finding has supporting visible facts before it is presented. Opening a segment or profile changes the reading context; headline indicators belong to the saved interface state.
+\screen{inicio_1500.png}{Inicio, the research landing view}{This saved header reflects a different inventory from the historical result table.}
+\clearpage
+
+\section{Encargos: request tracking}
+\src{atlas/ui/requests.py}{show_requests()} displays grouped requests, selected extraction leads, linked companies, status, and editable reply drafts. Manual status choices survive later imports. Research links are stored before work begins so failed attempts remain traceable. A draft is a local artifact requiring review, not evidence that a message was sent. No supplied \code{*_1500.png} depicts this page. No correspondence is included here.
+
+\section{Radar: published cohorts and value-chain layers}
+\src{atlas/ui/radar.py}{show_radar()} supports cohort and layer filtering, corrections, and selected background research. \src{atlas/radar.py}{classify_entries()} requires a nonempty tagline; a name alone is insufficient. Layer origins distinguish published lists, automated interpretation, and human revision. \code{robot_share()} excludes non-robotics and unclassified entries from its denominator. Crowding is a count within stored cohorts, not a census of all competitors or a market-size estimate.
+\screen{radar_1500.png}{Radar cohort overview}{Bars describe stored published-list entries and their assigned layers, with explicit denominator limits.}
+\clearpage
+
+\section{Panorama: segment synthesis}
+The Panorama branch in \code{app.py} initially selects vision and separates overview, companies, evidence, and open questions. It exposes linked jobs and distinguishes original research drafts from the current synthesis. Refresh calls \src{atlas/pipeline.py}{synthesize()} for an exact segment. The absence of an accepted synthesis is displayed rather than filled with an unrelated segment's prose. No supplied screenshot depicts Panorama; its behavior is documented from the routing code and UI-check assertions.
+
+\section{Informe: sourced analysis}
+The Informe branch calls \src{atlas/analysis.py}{analyze()} through \code{launch_analysis()}; \code{show_analysis()} in \code{app.py} displays progress, prior analyses, output, citations, and editorial flags. A comparison may inherit stored verdict classes. The saved prose in Figure~\ref{fig:informe} illustrates rendering, not newly verified financial conclusions. A report's existence does not establish semantic correctness.
+\masked{informe_1500.png}{Informe, analysis request and saved reading}{The provider value and student identifier are masked in this rendering. Historical financial prose is shown only as interface context.\label{fig:informe}}{
+\fill[screenbg] (0.607,0.551) rectangle (0.660,0.582);
+\fill[screenbg] (0.235,0.278) rectangle (0.480,0.307);
+}
+\clearpage
+
+\section{Evaluar idea: evidence-bound opportunity screening}
+\src{atlas/ui/evaluate.py}{show_evaluate()} supplies example inputs, an editable idea, execution controls, saved evaluations, downloads, evidence expanders, and a question-level verdict board. The screenshot is the input view. It does not show the completed report or prove the four questions were resolved. The result payload and exported guard information are the relevant artifacts for a reviewer.
+\masked{evaluar_idea_1500.png}{Evaluar idea, saved input view}{The provider value is masked in the rendering. Original pixel dimensions are retained, with the mask flattened into the delivered asset.}{
+\fill[screenbg] (0.239,0.259) rectangle (0.278,0.296);
+}
+\clearpage
+
+\section{Personas: directory and profile}
+\src{atlas/ui/views.py}{show_people()} presents directory cards, event filters, and a selected profile with linked organizations and sourced facts. \code{visible_relations()} supplies relationships with the applicable visibility boundary, while \code{ego_figure()} draws the local network. Directory and profile are two states of the same page. Public biography and relationship context support navigation; they are not evidence that a company satisfies the screen.
+\screen{personas_1500.png}{Personas directory}{Public professional cards link to profile states.}
+\clearpage
+\screen{perfil_1500.png}{Personas profile state}{The profile is a drill-down of the directory, not an additional navigation page. Displayed profile quantities are illustrative archive content.}
+\clearpage
+
+\section{Mapa: standalone relationship network}
+The Mapa branch embeds the output of \src{atlas/export.py}{export_map()}. The exported HTML uses local assets and includes company, person, actor, and event relationships, including the panel view. Filters, selection, zoom, and reset support exploration. Source-supported facts and inherited qualitative context coexist in the card, so a visible edge must be inspected for a linked fact rather than assumed to be newly verified. Simulador and Rentabilidad are separate app pages, not hidden map tabs in the current export.
+\screen{mapa_1500.png}{Mapa with event-panel relationships}{Network layout is an exploration aid and has no causal or economic-distance interpretation.}
+\clearpage
+
+\section{Empresa: company evidence card}
+The Empresa branch in \code{app.py} displays a selected company's profile, facts, products, relations, and perspectives by source layer. \code{show_fact()} exposes provenance and verification detail. A product price must have visible supporting evidence to be treated as supported. A headline capital figure, operating loss, and product price describe different measures and must not be combined into a margin estimate.
+\screen{empresa_boston_dynamics_1500.png}{Empresa, company profile and evidence}{The screenshot is a retained interface state; its headline figures are not additional experimental results.}
+\clearpage
+
+\section{Comparar: aligned measures and scatter exploration}
+The Comparar branch offers preloaded pairs, side-by-side evidence and grid answers for two to four selected companies, and generated comparison reports. Its scatter view selects numeric fields and explicitly filters units per axis. It chooses the maximum recorded value per company for the chosen field and does not align financial periods. Missing-axis cases are reported as excluded. The selected-company measure table and scatter aggregation are different operations; neither establishes comparability of accounting scope.
+\screen{comparar_1500.png}{Comparar numeric-axis exploration}{This saved view illustrates axis and unit controls. Period alignment still requires a manual check.}
+\clearpage
+
+\section{Rejilla: four-question matrix}
+The Rejilla branch displays stored answers and classes, a segment-level stacked chart, filters, and a full-answer selector. It retains blanks. Its displayed total is the number of rows after current filters, not a fixed research denominator. The screenshot contains only the visible portion of the live table; the PNG itself is included without additional cropping.
+\screen{rejilla_1500.png}{Rejilla, company screening matrix}{Historical totals in Chapter~\ref{ch:reproduce} come from the written week 9 snapshot, not from screenshot pixels.}
+\clearpage
+
+\section{Preguntar: local question and research launch}
+The Preguntar branch invokes \src{atlas/pipeline.py}{ask()} for base-grounded answers or launches \code{research()} for new evidence. Retrieved facts and profiles have distinct citation roles. If evidence is absent, a conservative answer should retain that absence. Optional deep research changes the operation from reading saved material to collecting new sources. No supplied screenshot depicts this page.
+
+\section{Trabajos: persistent readings and followups}
+The Trabajos branch displays result summaries, logs and JSON in separate areas, parent and child navigation, and actions for local followups or expanded research. \code{continue_job()} in \code{app.py} passes persistent lineage into the pipeline. Historical readings can carry warnings when cited evidence is no longer visible. Raw text remains stored rather than silently rewritten. No supplied screenshot depicts this page.
+
+\section{Revisión: review and source availability}
+The Revisión branch shows source state, review state, quotation, and URL. It filters older or failed sources, allows approval or rejection, and bypasses the cache when retrying failed evidence. Bulk approval is limited to successfully verified or internal-source pending records. Grid classes have a separate manual editor. Approval does not promote a weak verification state. No supplied screenshot depicts this page.
+
+\section{Métodos: ways of financing time}
+The Métodos branch joins \code{methods} and \code{entity_methods} to display requirements, capital flags, and related cases. The paper's eight methods and student-specific feasibility assessment are a historical analytical synthesis, not a universally optimal financing policy. A method's presence in the archive does not prove that a new buyer will finance the proposed service. No supplied screenshot depicts this page.
+
+\section{Simulador: illustrative unit cash flow}
+The Simulador branch uses \src{mockup/economics.py}{first_year_cash()}, \code{cumulative_series()}, and \code{payback_month()}, with charts from \code{mockup/charts.py}. Controls vary materials, rental revenue, sale price, deployment, operation, and contract duration. The first-year calculation subtracts materials, deployment, and annual operation from either rental revenue or sale proceeds.
+
+The monthly series is a simplified scenario: it separates a fixed upfront rental amount from recurring receipts, applies monthly operation for rental, and annual operation to the sale series. The implementation's upfront rental amount is fixed in the calculation rather than controlled separately in the UI. These assumptions should be inspected before transferring the curve to a buyer's contract. The model omits many possible cash-flow components, including financing terms, taxes, utilization uncertainty, and repair distributions. No supplied screenshot depicts this page.
+
+\section{Rentabilidad: annual-account comparison}
+The Rentabilidad branch reads \code{data/universal_robots.json}, displays annual revenue and net-result series, and presents the underlying rows. The interface labels the accounting currency and scale. It is a separate annual-account view, not an estimate inferred from product prices. Company-wide net result cannot be substituted for the contribution of a new integration service. No supplied screenshot depicts this page.
+
+\chapter{Testing and quality}
+\section{What the offline tests establish}
+\code{scripts/run_tests.py} discovers \code{tests/test_*.py}, executes functions whose names begin with \code{test_}, and prints per-test outcomes followed by a count. It uses plain assertions and does not require a separate test framework. Isolated databases, fake writers, patched backends, and controlled page text make the suite suitable for offline behavioral checks.
+
+\begin{longtable}{p{0.24\textwidth}p{0.67\textwidth}}
+\caption{Test coverage read from the current test sources.}\\
+\toprule Area & Representative tests and significance\\\midrule\endfirsthead
+\toprule Area & Representative tests and significance\\\midrule\endhead
+Imports and identity & \code{test_import_and_idempotency}, \code{test_entity_keys_merge}, and \code{test_v3_migration_and_q4_import} in \code{tests/test_atlas.py} check repeated imports, aliases, and older schema migration.\\
+Source verification & \code{test_literal_verification_rejects_changed_digits_and_wrong_scale}, \code{test_amounts_in_many_formats}, \code{test_blocked_and_gzip_pages}, and \code{test_derived_and_number_on_page} check literal matching and scale behavior.\\
+Visibility and refresh & \code{test_review_cannot_publish_weak_or_rejected_sources}, \code{test_recheck_preserves_visible_fact_on_fetch_failure}, and \code{test_bad_refresh_preserves_reading_and_records_attempt} address output gating and preservation.\\
+Scope and lineage & \code{test_summary_and_followups_keep_their_scope}, \code{test_reused_facts_belong_to_new_job_and_failed_evidence_stays_out}, and \code{test_web_continuation_receives_history_and_records_parent} check persistent evidence membership.\\
+Analysis and citations & \code{test_analysis_guards_sources_and_scope}, \code{test_grouped_citations_are_not_figures}, and \code{test_years_must_come_from_the_cited_source} check structural support and report boundaries.\\
+Radar & \code{tests/test_radar.py} checks human-correction preservation, alias links, rejection of name-only classification, promotion of later entities, and failed-research retry.\\
+Idea evaluation & \code{tests/test_evaluate.py} checks schema shape, missing IDs, overall bounds, minimum visible-company coverage, comparable-specific citations, one repair, conservative failures, persistence, and export warnings.\\
+Requests & \code{tests/test_requests.py} checks parsing, grouping, idempotency, manual-status retention, extraction failure, lead links, and draft guards using fixtures.\\
+UI and export units & Tests check source labels and units, supported findings, people and event exports, valid entity inclusion, and selected navigation behavior.\\
+\bottomrule
+\end{longtable}
+
+These tests verify defined implementation properties. They do not measure classifier accuracy, inter-rater agreement, the truth of web claims, or the commercial success of a screened business. Mocked execution also does not establish current external-backend availability.
+
+\section{How to run the checks}
+Run these commands from a disposable platform working copy with its expected data files and existing environment:
+\begin{lstlisting}
+.venv/bin/python scripts/run_tests.py
+.venv/bin/python scripts/smoke_test.py
+.venv/bin/python scripts/check_ui.py
+\end{lstlisting}
+The smoke check imports legacy cases into a temporary database, exports a temporary map, and asserts every case name appears. Its success marker is \code{Atlas smoke test passed}. The test runner ends with \code{PASS <count> tests, offline}; the count depends on the checked-out version and should be recorded from the actual run, not copied from an old audit.
+
+\code{scripts/check_ui.py} reads the live database in read-only mode into a temporary copy, injects synthetic fixture data, patches the app's connection, and uses Streamlit AppTest to render navigation pages. It checks radar corrections, saved evaluation controls, request status and drafts, company links, reports and grid controls, people navigation, persistent followups, and preloaded comparisons. It prints \code{PASS} markers for covered pages and flows. This is stronger than a server-health HTTP response, which cannot establish that each page rendered correctly.
+
+The optional \code{--screenshots} route launches a local browser, uses desktop and mobile viewports, checks for page exceptions, and saves full-page captures. It requires the existing browser tooling. It can write into the screenshot directory and should be run in a disposable copy. A screenshot is a visual artifact, not by itself an assertion that an economic statement is true.
+
+\section{Dated audit evidence and failure analysis}
+The September 27 to 28 audit reported that 17 baseline tests passed despite reproducible verification defects. After targeted fixes, its report records 22 offline tests and 11 UI pages passing. These counts describe that historical revision, not the current larger test inventory. The audit also reports SQLite integrity \code{ok} and no foreign-key violations.
+
+The audit rechecked 232 web-backed fact and voice records against cached page snapshots. It did not freshly crawl 232 distinct URLs. It retained all 248 stored facts while reducing default visibility from 217 to 184, including 50 legacy internal-source facts. The reduction reflects stricter acceptance rules, not proof that every excluded statement was false.
+
+Failure cases explain why testing must examine trust rules: approximate matching had accepted altered digits; bare quantities had supported monetary scales; review had changed source states; stale or failed synthesis could replace a reading; and total research failure could appear successful. Regression tests now target those boundaries. The dated audit also notes mixed financial periods in comparisons and interruptible local workers. Rendering success alone would not detect either limitation.
+
+\section{Verification performed for this report}
+Preparation was limited to offline source and document inspection, image inspection, and LaTeX compilation. The platform's test suite, UI journey, new source verification, and generation services were not run for this report. No historical test result is represented as a new execution. The compilation check establishes that this document and its figures build; it does not establish the current operational state of the platform.
+
+\chapter{Results reproduction}\label{ch:reproduce}
+\section{Freeze the observation boundary first}
+\begin{table}[htbp]\centering
+\caption{Week 9 screening preserved from the paper and number ledger.}
+\begin{tabular}{lr}\toprule Class & Companies\\\midrule
+Pass & 6\\Partial & 12\\Does not pass & 31\\Insufficient evidence & 32\\\midrule
+Total & 81\\\bottomrule
+\end{tabular}\label{tab:results}
+\end{table}
+The ledger associates week 9 with October 5 to 9, 2026; this is a calendar association, not a proven database-export timestamp. Its review coverage is 37 manually reviewed profiles and 44 pending. It also records 44 missing fourth-question answers and only two companies with stored gross-margin figures, both reported through secondary sources. These are coverage observations, not a financial census.
+
+The later handoff reports 73 companies. No retained reconciliation in the allowed inputs establishes the additions, removals, exclusions, or deduplication that would connect that count with 81. Therefore the report does not describe either as the current database size. Screenshot headers can show still other inventories. Their visible counts document interface states only.
+
+\section{Historical aggregate reproduction without services}
+The arithmetic of Table~\ref{tab:results} can be checked without a database or network:
+\begin{lstlisting}[language=Python]
+counts = {
+    "pass": 6, "partial": 12,
+    "does_not_pass": 31, "insufficient_evidence": 32,
+}
+assert sum(counts.values()) == 81
+assert 37 + 44 == 81
+print(counts, "total", sum(counts.values()))
+\end{lstlisting}
+Expected output contains the four counts and total 81. This reproduces the written aggregate, not the company-level derivation. Full row-level reproduction requires a frozen export preserving company IDs, segment membership, grid answers and classes, review states, and the cited evidence used at that time. The present number ledger explicitly identifies that dated public export as unfinished owner work. A later local export cannot retroactively provide it.
+
+\section{Rebuild an evidence-only base}
+In a disposable copy of the platform with an existing compatible environment:
+\begin{lstlisting}
+.venv/bin/python -m atlas import-legacy
+.venv/bin/python -m atlas import-inbox
+.venv/bin/python -m atlas export-map
+.venv/bin/python -m atlas export-json
+.venv/bin/python -m atlas report cuadrupedos
+.venv/bin/streamlit run app.py
+\end{lstlisting}
+The import commands print counts of processed case or company entries. A count is not necessarily a number of new unique entities because import is idempotent and batches can overlap. The export commands print their destination and create \code{map.html} and \code{data/atlas_export.json}; report writes segment Markdown to standard output. The app opens the stored knowledge base. Do not delete the working database merely to refresh a view: it can hold reviews and conversation history absent from the raw inbox.
+
+Imports of web batches begin unverified, so an offline rebuild need not reproduce a prior visible-fact set unless a dated status-preserving snapshot or database backup is retained. \code{verify --pending} opens sources and is a separate network operation, excluded from the offline path. There is no general snapshot-import command in the inspected CLI; \code{export-json} must not be described as a tested round-trip restore mechanism.
+
+\section{Read-only snapshot inspection}
+For a copied database, the following Python query inspects the current stored grid. It deliberately prints the observed total without asserting that it is 81:
+\begin{lstlisting}[language=Python]
+import sqlite3
+from collections import Counter
+uri = "file:data/atlas.db?mode=ro"
+with sqlite3.connect(uri, uri=True) as db:
+    records = db.execute("""
+        SELECT g.verdict_class
+        FROM entities e
+        LEFT JOIN grid g ON g.entity_id=e.id
+          AND g.review!='rejected'
+        WHERE e.segment IS NOT NULL AND e.segment!=''
+    """).fetchall()
+    labels = {"pasa", "parcial", "no pasa", "sin base"}
+    counts = Counter(c if c in labels else "sin base"
+                     for (c,) in records)
+    print(dict(counts), "total", len(records))
+    print("integrity", db.execute(
+        "PRAGMA integrity_check").fetchone()[0])
+    print("foreign keys", db.execute(
+        "PRAGMA foreign_key_check").fetchall())
+\end{lstlisting}
+This query matches the unfiltered Rejilla population boundary, including its nonempty-segment condition, rather than silently imposing a different company-only filter. An intact database should return \code{ok} for integrity and an empty foreign-key result. Those outcomes test structural integrity, not semantic accuracy. Record the copy's date, checksum, source revision, and exact commands alongside its observed counts.
+
+\section{Optional generated outputs}
+\begin{lstlisting}
+.venv/bin/python -m atlas evaluate \
+  "Inspection service using customer-owned cameras" --backend ollama
+.venv/bin/python -m atlas evaluate-render 1
+.venv/bin/python -m atlas analyze cuadrupedos --backend ollama
+\end{lstlisting}
+These commands require an available local generation model; they are not a service-free reproduction of historical wording. Evaluation prints a result object with job and evaluation IDs, Markdown and JSON paths, optional Word output, and guards. The rendering command requires an existing evaluation ID; \code{1} is illustrative and must be replaced by the actual stored ID. Analysis returns output paths, scope, and flags. Generated text may vary, so preserve the raw payload rather than expecting identical prose.
+
+A comparable result checks the same evidence scope, citations, classes, and unresolved conditions. It does not require a newly generated narrative to reproduce exact sentences. To reproduce the three historical candidate outcomes, retain their saved evaluations and question-level evidence; do not imply that a fresh run independently validates their demand or costs.
+
+\section{Reproduction package and expected boundaries}
+A usable research release needs source, environment constraints, approved public inputs, a dated grid export, the exported map, saved evaluations, and a manifest recording provenance and checksums. Full operational recovery additionally needs SQLite history and referenced output files, with personal request content kept outside a public release. The current JSON export omits several feature tables, as documented in Chapter 3.
+
+Expected outputs should therefore be stated at the appropriate level: 81 for the frozen written week 9 table; observed totals for a later database; a saved offline map for browsing; explicit warnings for unresolved report issues; and passing assertions only for checks actually run. This prevents a software inventory or successful build from becoming an unsupported research result.
+
+\chapter{Limitations and future work}
+\section{Evidence and inference}
+The corpus is purposively assembled and retrospective. Historical outcome labels do not share a fully recoded observation horizon. Public disclosure favors some firms and jurisdictions. Missing economic information is not evidence of failure, and acquisition is not identical to independent self-support. The hypothesis was refined after inspecting cases, so hindsight bias is a material limitation.
+
+Source verification checks lexical and numeric support, not correctness of the source or transferability of the business mechanism. Profiles and unlinked context can contain inherited interpretations. Comparisons still aggregate across dates and may choose a maximum rather than a contemporaneous value. A new service requires its own buyer, price, delivery cost, and repeated-sale observations.
+
+\section{Engineering limitations}
+The SQLite migrations add fields but do not provide a fully versioned migration history. Several relationships rely on application logic rather than foreign keys. Entity normalization can merge names too aggressively. The selected-table JSON export is not a complete backup, and no CLI round-trip restore is implemented. Dependency ranges do not freeze a reproducible environment.
+
+Local workers are interruptible; job persistence is not durable execution. Cached source availability can differ from the original verification time. The audit identifies an HTML-embedding deprecation warning that should be addressed before a Streamlit upgrade. Optional generation and browser tools may be unavailable even when an offline map or saved report remains readable.
+
+\section{Prioritized next work}
+First, freeze and curate the historical company-level data, reconcile the 81 and 73 populations, and record review decisions with explicit outcome definitions and dates. Second, audit financial claims against their original documents and review each calculation and accounting boundary. Independent coding would permit measurement of agreement; it has not yet been done.
+
+For the platform, add a versioned data-release manifest, tested restoration path, complete backup coverage, durable job recovery, and clearer separation of inherited context from literal source-supported records. Financial comparison should support matched periods and explicit accounting definitions rather than relying on maximum-value aggregation. Tests should continue to target false acceptance, not only successful rendering.
+
+For the research, perform the cheapest buyer tests proposed in the saved evaluations, retain commitments and observed delivery costs, and then test renewal or repeated purchase. A positive outcome would supply evidence currently missing from the fourth question. It would not by itself validate the framework across the robotics sector.
+
+\appendix
+\chapter{CLI reference}
+All commands below follow \code{python -m atlas}; an existing project interpreter may be used as in Chapter 8. \src{atlas/__main__.py}{main()} is the authoritative parser. Provider-specific option values are deployment details; this reference uses the local backend where the command supports it.
+
+\begin{longtable}{p{0.37\textwidth}p{0.54\textwidth}}
+\caption{Implemented CLI commands and side effects.}\\
+\toprule Command and options & Behavior\\\midrule\endfirsthead
+\toprule Command and options & Behavior\\\midrule\endhead
+\code{import-legacy} & Imports historical cases and methods; writes database.\\
+\code{import-inbox [--approve]} & Imports root and jobs batches; approval affects review only.\\
+\code{verify [--all|--pending] [--limit N]} & Fetches and checks source records; writes verification states. Default is pending mode.\\
+\code{recheck [--older-than N]} & Refreshes old evidence; default age is 30 days. Writes states and availability timestamps.\\
+\code{export-map} & Writes standalone \code{map.html} using visible evidence.\\
+\code{export-json} & Writes selected-table snapshot to \code{data/atlas_export.json}.\\
+\code{embed} & Updates changed local embedding records. Requires the embedding service.\\
+\code{classify-grid} & Fills missing verdict classes from stored verdict text. Can invoke local generation.\\
+\code{report SEGMENT} & Prints a stored-evidence Markdown report.\\
+\code{analyze REQUEST [--segment SEGMENT] [--backend ollama]} & Writes analysis files and job history from a resolved scope.\\
+\code{ask QUESTION [--deep] [--backend NAME]} & Answers using base evidence; deep mode can launch new research.\\
+\code{research PROMPT [--backend NAME] [--max-entities N]} & Plans, collects, verifies, and synthesizes new evidence. Requires external research configuration and network.\\
+\code{radar-import PATH} & Imports a cohort JSON, preserves reviewed classifications, and links known entities.\\
+\code{radar-classify [--cohort KEY] [--backend ollama]} & Classifies entries with descriptions; writes interpretations.\\
+\code{radar [--cohort KEY]} & Prints cohort layer counts as JSON.\\
+\code{evaluate IDEA [--backend ollama]} & Generates a structured opportunity screen, guards, files, and database history.\\
+\code{evaluate-render ID} & Renders an existing stored evaluation and updates its output artifacts.\\
+\code{ingest-chat PATH [--media DIR] [--ocr]} & Optional request ingestion; writes message groups, extraction cache, and links. Not required for the paper's public evidence release.\\
+\code{requests [--status STATUS]} & Lists requests with ID, date, status, title, and lead count.\\
+\code{request-status ID STATUS} & Saves a manual request status.\\
+\code{research-leads ID [--backend NAME] [--max-entities N]} & Researches selected request leads and persists job links.\\
+\code{draft-reply ID [--backend ollama]} & Saves a draft grounded in linked material; does not send it.\\
+\bottomrule
+\end{longtable}
+
+The parser accepts different backend sets for different commands. A symbolic \code{NAME} is not a literal accepted value; consult \code{--help} in the deployed release. Running help exits through argument parsing before opening the normal database connection. Request statuses are defined by \code{STATUSES} in \code{atlas/requests.py}. No request data is needed to read the company evidence or the technical report.
+
+Other operational scripts include \code{scripts/audit_evidence.py}, read-only by default against cached pages, and \code{scripts/repair_job_summary.py}, which can back up and modify job membership and summary history. \code{--apply} on the audit script changes states and regenerates exports. These are maintenance operations, not steps required to reproduce the historical aggregate.
+
+\chapter{Configuration without secrets}
+\src{atlas/config.py}{load()} reads \code{atlas.toml} directly. The following is a sanitized subset of the inspected settings. It omits provider-specific selectors and replaces the author field with the report's public author name. No contact information, credentials, student identifier, or machine-specific path is included.
+\begin{lstlisting}
+[models]
+basic = "qwen3.5:9b"
+embedding = "embeddinggemma:300m"
+
+[retrieval]
+keyword_weight = 0.65
+semantic_weight = 0.35
+
+[report]
+author = "Gustavo Alexander Nuno Corvera"
+reference_docx = "templates/report_reference.docx"
+
+[research]
+max_entities = 3
+timeout_seconds = 900
+
+[verifier]
+request_timeout_seconds = 25
+max_workers = 4
+\end{lstlisting}
+This is a documentation example, not a complete replacement for the deployment file. New external research additionally needs a valid \code{advanced} backend selector and its configured model fields; optional extraction needs its deployment selector. The relative Word-template path above is illustrative and requires an actual file. Existing saved results and the offline map can be read without those optional services.
+
+\src{atlas/embeddings.py}{rank()} combines keyword and cosine-similarity ranking using the configured weights and falls back to keywords when vector retrieval is unavailable. \code{embed()} updates documents whose text hash changed. The embedding model identifies the vector space; changing it requires compatible regenerated vectors.
+
+Configuration presence does not guarantee that a setting is consumed by every code path. The inspected verifier uses a literal timeout in \code{_get()} and a default worker count in \code{verify()}, while \code{research()} reads its entity and timeout settings through \code{load()}. Treat the code path as authoritative when diagnosing effective behavior. A future cleanup should make configuration use consistent and test it.
+
+\chapter{Repository layout and source index}
+\begin{lstlisting}
+app.py                      Streamlit routing and launch points
+atlas.toml                  deployment settings
+requirements.txt            dependency ranges
+ATLAS_SPEC.md               historical design specification
+README.md                   current operating guide
+atlas/
+  __main__.py               argument parser and command dispatch
+  store.py                  schema, migrations, identity, imports
+  verify.py                 retrieval and evidence states
+  context.py                scoped facts and job lineage
+  pipeline.py               jobs, research, answers, synthesis
+  analysis.py               company classes, reports, text guards
+  evaluate.py               idea screens and conservative fallbacks
+  radar.py                  cohort imports and layer analysis
+  embeddings.py             local vectors and retrieval
+  models.py                 generation adapters
+  schemas.py                structured-output contracts
+  export.py                 selected-table JSON and HTML export
+  map_template.py           standalone map template
+  interface.py              labels and presentation helpers
+  interface.css             local visual styling
+  ui/                       page-specific renderers
+mockup/                     original economics and chart functions
+data/                       local database and retained inputs
+research_inbox/              structured batches and raw job outputs
+reports/                    generated reading artifacts
+vendor/                     local map dependencies
+scripts/                    tests, UI checks, audits, repair tools
+tests/                      offline tests and synthetic fixtures
+docs/
+  atlas_audit_2026_09_28.md  dated quality and evidence audit
+  screenshots/              saved interface states
+map.html                    standalone exported map
+techreport/                 this deliverable, in the paper project
+  main.tex                  editable report source
+  figs/                     supplied PNGs at original dimensions
+  technical_report.pdf      compiled report
+\end{lstlisting}
+The technical-report directory belongs to the paper project, while the implementation paths above are relative to the platform project. The diagram is native TikZ in \code{main.tex}, so no external diagram-rendering service is needed. LaTeX can be compiled from the report directory with:
+\begin{lstlisting}
+pdflatex -interaction=nonstopmode -halt-on-error \
+  -jobname=technical_report main.tex
+pdflatex -interaction=nonstopmode -halt-on-error \
+  -jobname=technical_report main.tex
+\end{lstlisting}
+An additional pass may be used if a layout change leaves cross-references pending. No bibliography processor is required because implementation sources are cited directly by file and function name.
+
+\section*{Source-reading index}
+\addcontentsline{toc}{section}{Source-reading index}
+The companion \code{main.tex} supplies the research framing and \code{NOTES.md} the historical number ledger. The platform README supplies current operation and explicit verification limits. \code{ATLAS_SPEC.md} supplies historical design intent only. The dated audit supplies past checks and failure analysis. The cohort review, \code{analysis.md}, section D, supplies the artifact and reproducibility gaps. Core behavior is checked against the file and function references throughout Chapters 2 to 5, rather than inferred from the specification alone.
+
+No private notes, messages, contact details, or credentials are reproduced. The public repository is \url{https://github.com/nunocorverag/atlas-robotics-research}.
+\end{document}
