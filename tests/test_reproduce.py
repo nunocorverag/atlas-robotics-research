@@ -24,7 +24,7 @@ def test_public_snapshot_round_trip_and_privacy_boundary():
             result = headline(db, metadata)
             assert 'Companies (all company records): 107' in result
             assert 'Companies with a research segment: 89' in result
-            assert 'Grid fail: 31' in result
+            assert 'Grid fail: 16' in result
             assert 'Companies with gross margin (visible evidence): 1' in result
         before = destination.read_bytes()
         try:

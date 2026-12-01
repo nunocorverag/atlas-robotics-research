@@ -1,0 +1,2945 @@
+{
+ "_meta": {
+  "date": "2026-12-01",
+  "rules": "pass only if all four questions pass; does not pass requires contradicting evidence; partial when a plausible repeated transaction has support but conditions remain; insufficient evidence otherwise. Outcome recorded separately."
+ },
+ "records": [
+  {
+   "entity_id": 105,
+   "name": "Agile Robots",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "iros_panel_c"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Stored facts cover only founding at DLR and board composition [f292, f293]; nothing on financing duration."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    }
+   },
+   "verdict_reason": "The company was researched only as the buyer of Franka Emika, so there is nothing to assess against the four questions."
+  },
+  {
+   "entity_id": 86,
+   "name": "KMel Robotics",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "iros_panel_a"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Facts give only founding in late 2011 and acquisition in February 2015 [f253, f254]; who funded operations in between is not backed by a stored fact."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact shows any customer sales, repeated or not; the stored 'no' rests on absence of evidence, not on a contradicting fact [f253, f254]."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact on what buyers used instead or on any offer."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence stored."
+    }
+   },
+   "verdict_reason": "The stored 'does not pass' is not backed by stored facts beyond founding and acquisition dates; the company was pre-commercial and acquired, which is an outcome, not a failure."
+  },
+  {
+   "entity_id": 131,
+   "name": "Dusty Robotics",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only a 45 MUSD Series B in May 2022 is stored [f323]; capital raised says nothing about time to self-support."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "A stored note names a crew marking layouts by hand as the substitute, but no price or productivity comparison is stored."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence stored."
+    }
+   },
+   "verdict_reason": "Only one funding fact is stored, so no meaningful assessment is possible."
+  },
+  {
+   "entity_id": 41,
+   "name": "Boston Dynamics",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "division of a larger company",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "Net losses grew from 255.1 to 528.4 billion KRW (2022 to 2025), nearly 1.7 trillion KRW cumulative since 2021, funded by Hyundai after an 880 MUSD stake purchase [f174, f175, f176, f167, f168, f164]; management said cash burn exceeds commercial progress [voice 20]."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Spot has 1,500+ units and operates in 40+ countries, and Chevron bought ten in 2023 [f172, f62, f115], but no stored fact shows the same customer re-buying or renewing, and the 1,500 and 40 country quotes were not found on the page."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Spot lists at about 75,000 to 300,000 USD while a Unitree Go2 Air is over 97% cheaper [f114, f61, f60]; Michelin generated 72 work orders from Spot data [voice 14], but equivalence for the same task is unresolved."
+    },
+    "q4": {
+     "class": "does not pass",
+     "reason": "No gross margin is stored, and persistent growing net losses plus the management cash-burn admission contradict that margin covers the organization [f167, f176, voice 20]."
+    }
+   },
+   "verdict_reason": "Two necessary conditions are contradicted: multi-year growing losses (time to self-support) and no sign that margin covers the organization; the stored 'partial' leaned on unsupported claims of fleet re-purchase."
+  },
+  {
+   "entity_id": 76,
+   "name": "Grupo Reysa",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "de5e6c7261d1"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The company is a reseller; only a G1 humanoid price is stored [f200], with no repeat purchase evidence."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin or cost data [f200]."
+    }
+   },
+   "verdict_reason": "A reseller with one humanoid price is not a quadruped maker and gives no basis for the four questions."
+  },
+  {
+   "entity_id": 73,
+   "name": "Rainbow Robotics",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "quadrupeds_west"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Samsung bought 10.3% in 2023 and raised its stake to 35% in 2024 [f188, f187, f189]; no stored fact shows when operations stop needing outside capital."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Group revenue rose from 19.3 to 34.1 billion KRW between FY2024 and FY2025 (primary filing), but no fact isolates a repeated transaction or the RBQ quadruped."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored price or comparison against guards or wheeled vehicles."
+    },
+    "q4": {
+     "class": "partial",
+     "reason": "Company-wide gross margin was 32.64% in FY2024 and 34.9% in FY2025 (verified filings), but operating costs are not stored and the figures are not specific to the RBQ."
+    }
+   },
+   "verdict_reason": "Verified margin is positive but company-level, and nothing ties a repeated sale to the quadruped line."
+  },
+  {
+   "entity_id": 74,
+   "name": "Worldwide Brasil",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "de5e6c7261d1"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No facts are stored for this reseller."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The stored 'continuous retail channel' claim has no stored fact behind it, and the note itself says repeat purchases by the same customer are not evidenced."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored price or comparison."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "The stored 'clear margin over factory price' has no stored fact behind it."
+    }
+   },
+   "verdict_reason": "Zero stored facts support the stored 'partial', so the material cannot support any assessment."
+  },
+  {
+   "entity_id": 126,
+   "name": "Preload",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Only a one-line stored note naming video without force or contact as the substitute; no facts."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact addresses this question."
+    }
+   },
+   "verdict_reason": "No facts are stored."
+  },
+  {
+   "entity_id": 47,
+   "name": "Figure AI",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only capital (over 1,000 MUSD) and a 39,000 MUSD valuation are stored [f79, f80], which are not evidence about time to self-support."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The BMW pilot expansion appears only in a note and no fact; no unit count or purchase contract is stored."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Human line and logistics workers named as substitute in a note, with no cost or throughput comparison stored."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; valuation and capital raised do not count [f79, f80]."
+    }
+   },
+   "verdict_reason": "Stored facts are only funding figures, so the stored 'does not pass' is not backed by contradicting evidence."
+  },
+  {
+   "entity_id": 53,
+   "name": "Tesla Optimus",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "division of a larger company",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact on financing duration; funding is internal to Tesla and production timing is only a Musk quote that was not found on its page [voice 10]."
+    },
+    "q2": {
+     "class": "does not pass",
+     "reason": "External sales are zero and units are used for internal data collection [f99], so there is no repeated sale to buyers (the quote was not found on the page, so confidence is moderate)."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored comparison of the robot against line workers."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; no external sales exist [f99]."
+    }
+   },
+   "verdict_reason": "The repeated-sale condition is contradicted because there are no external buyers [f99]; verification of the source quote is weak."
+  },
+  {
+   "entity_id": 84,
+   "name": "Exyn Technologies",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "iros_panel_a"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only a 35 MUSD Series B at a 107 MUSD valuation in December 2022 is stored [f251, f252]; investors fund the unit, but no time to self-support is evidenced."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored unit sales or recurring revenue."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Manual inspection and GPS-dependent drones are named in a note only; no price or performance comparison stored."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; valuation and capital are not margin [f251, f252]."
+    }
+   },
+   "verdict_reason": "Only funding facts are stored, so no meaningful assessment is possible; the stored 'does not pass' lacks contradicting evidence."
+  },
+  {
+   "entity_id": 95,
+   "name": "Diligent Robotics",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "iros_panel_b"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "The company raised 75 to 100 MUSD and was sold for 29 MUSD in stock plus up to 5.3 MUSD earn-out [f265, f266, f264], so outside capital was needed throughout; whether revenue was close to covering costs is not stored."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Moxi runs in 25+ hospitals with 1.25 million deliveries and a fleet of at least 119 units [f267, f268, f271], and revenue per hospital is estimated at 200,000 to 400,000 USD per year [f269, f270], but renewals are not documented and the revenue figure is an estimate."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "A floor technician doing errands is named as the substitute in a note; no cost comparison is stored."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No gross margin or contribution is stored; revenue per hospital is not margin [f269, f270]."
+    }
+   },
+   "verdict_reason": "A plausible recurring per-hospital transaction is supported, but cost, margin and renewal conditions are unresolved; the acquisition is an outcome, not a failure by itself."
+  },
+  {
+   "entity_id": 98,
+   "name": "Sudo AI",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "iros_panel_b"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only a 500 MUSD Pre-A at over 2,000 MUSD valuation in April 2026 is stored [f278, f279]; no sales have started."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No paying recurring customers are stored."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Nvidia Isaac is named as a rival in a note only; no price or performance comparison."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; capital and valuation do not count [f278, f279]."
+    }
+   },
+   "verdict_reason": "Only capital facts are stored and the product has not begun billing, so the stored 'does not pass' rests on absence of evidence."
+  },
+  {
+   "entity_id": 104,
+   "name": "Franka Emika",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "iros_panel_c"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "The company was founded in 2016 [f287], entered preliminary insolvency in August 2023 [f289], and was bought for more than 30 million EUR [f290], so it never stopped needing outside money or rescue."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The stored facts hold only a launch price, headcount and deal data [f286, f288]; no unit, customer or repeat-purchase fact supports the claim that the Panda became a university standard."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "The Panda launched at about 10,500 USD [f286], and the stored answer says rivals started near 30,000 USD, but no stored fact compares the offer with a rival for the same task."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No gross margin or contribution fact exists, and the unverified revenue estimate was deliberately left out of the facts."
+    }
+   },
+   "verdict_reason": "Insolvency after about seven years [f289] and a rescue by an outside buyer [f290] contradict the self-support condition (question 1); no margin evidence offsets it."
+  },
+  {
+   "entity_id": 40,
+   "name": "Leaderdrive",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No facts stored."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No facts stored; only product descriptions were found."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The only claim is lower price than Harmonic Drive, with no stored price or fact (notes say no public price was found)."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin data stored."
+    }
+   },
+   "verdict_reason": "The file holds no facts, so no meaningful assessment is possible."
+  },
+  {
+   "entity_id": 129,
+   "name": "ICON",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Public contracts such as 62.8 MUSD from the Army [f319] and 57.2 MUSD from NASA [f320] plus a 200 MUSD Series D [f317] pay for the wait, but no timeline to self-support is given."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "More than 270 structures were built [f318] and the Army contract covers 10 barracks [f319], but there is no data on repeat customers or renewals."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares printed construction with conventional building on cost or time."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin or contribution evidence; capital raised [f317] and contract size are not margin evidence."
+    }
+   },
+   "verdict_reason": "Volume of builds and public contracts exist, but repeat buyers, substitute comparison and margin are all unsupported."
+  },
+  {
+   "entity_id": 43,
+   "name": "Deep Robotics",
+   "before": {
+    "verdict_class": "pasa",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "pass",
+     "reason": "Net profit turned positive in 2025 at 28.684 MCNY after losses in 2023 and 2024 [f145], so repeated sales now cover the continuing organization, though only for one year."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Jueying X sold 681 units for 58% of revenue [f64] and total 2025 sales grew 3x to 2,908 units [f148], but there is no data on repeat customers or fleet reorders."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Prices span from 2,890 USD for Lite3 [f201] to 85,000 USD for X30 [f203], but no fact compares performance or cost against Unitree or other substitutes for the same task."
+    },
+    "q4": {
+     "class": "pass",
+     "reason": "Filing-verified gross margin rose from 33.48% to 52.83% in 2025 and net profit was positive [f145], though a voice warns of margin compression from price declines [v5, quote not found]."
+    }
+   },
+   "verdict_reason": "Financing and margin conditions are met in 2025, but repeat buying and the substitute comparison are unresolved, so it does not meet the all-four-pass rule."
+  },
+  {
+   "entity_id": 66,
+   "name": "LimX Dynamics",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "quadrupeds_china"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only funding is stored: 200 MUSD Series B [f158] and about 400 MUSD in H1 2026 [f159]; no revenue or break-even evidence."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Only preorders of Oli at 158,000 yuan [f160] are stored; no repeat or delivered sales."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No fact compares the offer with any substitute."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Only capital raised and a preorder price are stored, which cannot support an assessment."
+  },
+  {
+   "entity_id": 45,
+   "name": "Robotics Galu",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No Galu financials are stored; the stored answer only says the wait was absorbed by Unitree."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Only two sale prices to one school are stored [f67, f68], which is not a repeated transaction."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The stored answer calls it a local substitute for direct import, but the facts hold only the resale prices [f67, f68] and no comparison."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "The attached filing margins belong to Unitree, Deep Robotics, UBTech and others, not to this distributor, so they do not show Galu's margin."
+    }
+   },
+   "verdict_reason": "A distributor with two documented sales and no own financials or margin cannot be assessed; the stored 'does not pass' judged it as a manufacturer, which is not the condition."
+  },
+  {
+   "entity_id": 65,
+   "name": "Xiaomi (CyberDog)",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "quadrupeds_china"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "division of a larger company",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Xiaomi does not report CyberDog separately, so no time to self-support can be measured (notes)."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Only a 1,000 unit first edition [f156] and a second-generation launch [f157] are stored; no sales volumes."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Prices of 1,540 USD [f155] and 1,785 USD [f157] are stored but no comparison with Unitree or another substitute is."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin data."
+    }
+   },
+   "verdict_reason": "The product is a brand showcase inside a larger company with no separable economics in the file."
+  },
+  {
+   "entity_id": 49,
+   "name": "1X Technologies",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "The company is venture funded and seeking up to 1 billion USD at a 10 billion USD valuation [f85, quote not found], so outside capital still pays, with no break-even evidence."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The defined transaction is 20,000 USD or 499 USD per month with a 200 USD deposit [f84], and the EQT plan of up to 10,000 units [f86, fetch failed] is a plan, not signed orders."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact on teleoperation or on what the buyer would otherwise use; the stored substitute claim has no fact behind it."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Only prices, deposits, a planned deployment and valuation are stored, so the stored 'does not pass' rests on a teleoperation claim with no fact in the file."
+  },
+  {
+   "entity_id": 52,
+   "name": "Fourier Intelligence",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only funding rounds are stored [f97, f98]; no revenue or break-even evidence."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No verified unit or repeat-sale facts; the 500 unit figure is unverified third-party estimate."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No fact compares the offer with a substitute."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Only funding rounds are verified, so no meaningful assessment is possible."
+  },
+  {
+   "entity_id": 50,
+   "name": "UBTech Robotics",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "The 2025 net loss was 790 MCNY, narrowed 31.9% [f88], on revenue of 2.001 BCNY [f87]; the listed company is still funded by capital markets and not yet self-supporting."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Humanoid revenue was 821 MCNY [f90] with 1,079 units [f89] and orders above 800 MCNY [f92], but one 90.5 MCNY record order came from a state-linked buyer [f91] and repeat buyers are not shown."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the humanoid with fixed arms or line workers on cost or task."
+    },
+    "q4": {
+     "class": "partial",
+     "reason": "Filing gross margin rose from 28.7% to 37.7% (2024 to 2025), but 2025 gross profit of 753.8 MCNY is below the loss-making cost base shown by the 790 MCNY net loss [f88]."
+    }
+   },
+   "verdict_reason": "Plausible repeated sales with real growth, but the organization is still loss making and the substitute comparison is missing."
+  },
+  {
+   "entity_id": 55,
+   "name": "Gecko Robotics",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "inspection_field"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "The company raised 347 MUSD in total [f103] including a 125 MUSD Series D at 1.25 BUSD [f104], so investors still pay; no revenue or break-even data."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "The business model is recurring inspection plus a renewing software subscription, but no stored fact shows customers or renewals."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares robot inspection with human or rope-access inspection."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; valuation and capital raised [f104, f105] are not margin evidence."
+    }
+   },
+   "verdict_reason": "The recurring inspection and subscription model is plausible, but all support is business-model description and funding facts."
+  },
+  {
+   "entity_id": 127,
+   "name": "Ultra",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only a 50 MUSD Series A [f313] is stored; no data on when installation fees and monthly fees cover cost."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "The model charges a monthly fee after integration (business model), which is contractual recurrence, but no customer or renewal facts are stored."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "A full shift ran at 96.4% autonomy [f314], so a human still covers the rest, but no cost comparison with a human packer is stored."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Margin is unpublished; no evidence."
+    }
+   },
+   "verdict_reason": "A recurring fee model with high reported autonomy is plausible, but customer counts, substitute cost and margin are missing."
+  },
+  {
+   "entity_id": 80,
+   "name": "Landing AI",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "35341dbdbf16"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No financial or funding facts are stored; the Verista validation time [f214] describes deployment speed, not time to self-support."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Plan limits of active projects [f215] and cloud or edge deployment [f216] show a subscription structure, but no renewal or customer expansion facts."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Reported accuracy of 93% on steel [f213] and over 99% on semiconductors [f238] support the offer, but no comparison against human inspectors or rule-based vision for cost or error."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; the free plan price is 0 USD [f236]."
+    }
+   },
+   "verdict_reason": "A software subscription is a plausible repeated transaction with some performance support, but plazo and margin are unresolved."
+  },
+  {
+   "entity_id": 38,
+   "name": "CubeMars",
+   "before": {
+    "verdict_class": "pasa",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only list prices are stored [f51, f52]; nothing on funding, losses or time to self-support, and the component buyer funds its own robot program."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Per-unit actuator sales at public list prices [f51, f52] make repeat orders plausible, but no stored fact shows reorders, fleet growth or customer counts."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the actuators with in-house designs or harmonic reducers; the stored answer cites no fact ids."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist. Only list prices [f51, f52] are stored, which are not margin."
+    }
+   },
+   "verdict_reason": "A plausible repeated per-unit component sale exists with public prices, but repeat demand, substitute comparison and margin are unsupported."
+  },
+  {
+   "entity_id": 132,
+   "name": "RobStride Dynamics",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No funding, loss or timeline facts are stored; the stored answer only restates that the buyer integrates the component."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "About 30% of revenue comes from retail sales to developers [f324], which suggests repeat buying, but no fact shows reorders or fleet growth."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the joints with in-house joints or Chinese competitors."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "A plausible repeated component sale has some support [f324], but substitute and margin are unresolved."
+  },
+  {
+   "entity_id": 130,
+   "name": "Origin",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Pilot stage with a target of 150 deployments by end of 2027 [f322] and $20M raised [f321]; no revenue or loss data shows time to self-support."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Only a deployment target [f322] is stored; no evidence of paid repeat transactions."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The 3x faster claim has no stored supporting fact; no cost comparison with a finishing crew."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist. Pricing is not published."
+    }
+   },
+   "verdict_reason": "The stored material shows only funding [f321] and a deployment target [f322], so no meaningful assessment is possible."
+  },
+  {
+   "entity_id": 64,
+   "name": "Dogotix",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "quadrupeds_china"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "division of a larger company",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "The $900M round and $6.3B valuation [f153, f154] show who pays, but no loss or profitability timeline is stored."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The company moved from quadrupeds to XPeng's humanoid, with commercial deliveries only from 2027, so no repeated sale is evidenced."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the humanoid or the old quadruped with a substitute."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "A line-of-business pivot inside XPeng with only capital facts [f153, f154] cannot be assessed on the four questions."
+  },
+  {
+   "entity_id": 67,
+   "name": "MagicLab",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "quadrupeds_china"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Venture rounds are stored (angel round of 150 million yuan [f161]) but no revenue or loss data shows time to self-support."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Only a single operational flood-response deployment is described; no repeat customers or revenue are stored."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the product with rescue crews or competing robots."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "Only financing [f161] and one use case are stored, so no meaningful assessment is possible."
+  },
+  {
+   "entity_id": 44,
+   "name": "Spacelab",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No funding, revenue or timeline facts are stored; only a list price [f66]."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The only fact is a price [f66]; no units sold or repeat customers are stored."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the robot with guards or cameras; a 600,000 peso base price [f66] is not a comparison."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "Only a unit price [f66] is stored, so the grid cannot be assessed."
+  },
+  {
+   "entity_id": 106,
+   "name": "Near Earth Autonomy",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "iros_panel_c"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Founded in 2012 [f294] with $10M equity [f295] and a $15M Army program [f297]; no loss or profit data, so self-support is unresolved rather than contradicted."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Government development programs may repeat with the same customers, but only one contract is stored [f297] and these are programs, not product sales."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the autonomy kits with crewed helicopters or other unmanned systems."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "Stored facts [f294, f295, f297] show contract dependence but do not contradict a necessary condition, so the stored 'does not pass' is not supported; conditions remain unresolved."
+  },
+  {
+   "entity_id": 51,
+   "name": "AgiBot",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent (IPO in process)",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Cumulative 15,000 robots [f93] and a pre-IPO valuation [f94, f96] show scale, but no loss or profitability fact is stored, so who funds the gap is unresolved."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "15,000 units produced [f93] and over 5,100 shipped in 2025 [f95, disputed] show volume, but no fact shows repeat buyers or renewals."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the humanoid with fixed arms or cells; the stored answer cites none."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist. Valuation [f94, f96] is not margin."
+    }
+   },
+   "verdict_reason": "Real production volume exists [f93, f95] but repeat buying, substitute and margin are unresolved."
+  },
+  {
+   "entity_id": 46,
+   "name": "Roomie",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No facts are stored for this company; the stored answer rests on years of operation only."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact shows recurring customers; the stored claim is unsupported by any fact id."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the robot with human staff or imported humanoids."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "The file has no facts for this company, so the stored partial cannot be supported."
+  },
+  {
+   "entity_id": 56,
+   "name": "Energy Robotics",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "inspection_field"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "A $13.5M Series A [f106] shows continued reliance on external capital; no revenue or loss figures are stored."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Over one million inspections completed [f107] shows usage volume, but it is cumulative and no fact shows subscription renewals or customer retention."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "The company claims 32,000+ hazardous hours saved [f108] and up to 40% lower inspection cost [f109], which are self-reported and not compared to a specific human round."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "Usage at scale [f107] and claimed savings [f108, f109] support a plausible subscription, but funding need, renewals and margin are unresolved."
+  },
+  {
+   "entity_id": 60,
+   "name": "Percepto",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "inspection_field"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "More than $120M raised [f118]; no revenue or loss data shows time to self-support."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Recurring sales are only inferred from customer names; no unit, renewal or inspection counts are stored."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the drone with ground robots or human inspectors; the leak-detection quote in [f119] is anecdotal."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "Only funding facts [f118, f119] are stored, so the grid cannot be closed."
+  },
+  {
+   "entity_id": 97,
+   "name": "Field AI",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "iros_panel_b"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Revenue and contracts passed $100M [f274] but $405M raised at a $2B valuation [f272, f273] shows continued dependence on external capital."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "A recurring software license model is described with 30+ customers, but renewals are not evidenced beyond one customer case [f276]."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "The CEO claims a 200x speedup over manual mapping [f277]; this is self-reported and not compared with other autonomy layers."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist. Revenue [f274] is not margin."
+    }
+   },
+   "verdict_reason": "Real revenue [f274] and a plausible license repeat exist, but margin and capital independence are unresolved."
+  },
+  {
+   "entity_id": 81,
+   "name": "Robovision",
+   "before": {
+    "verdict_class": "pasa",
+    "review": "pending",
+    "origin": "35341dbdbf16"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "$65M raised to date [f240, f227]; no fact quantifies the time to self-support."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "A 12-month per-deployment contract is listed at $37,400 [f217] and 1,000+ machines are deployed [f241], with lifecycle services [f219], but renewal rates are not stored."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "A 20% reduction in conveyor stoppages [f243] and about 90% less waste [f244] are self-reported results; no comparison with static vision or in-house projects."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored and no primary filing margins exist."
+    }
+   },
+   "verdict_reason": "A defined recurring price unit exists [f217, f219, f241], but renewals, substitute proof and margin are unresolved, so a clean pass is not supported."
+  },
+  {
+   "entity_id": 39,
+   "name": "Harmonic Drive",
+   "before": {
+    "verdict_class": "pasa",
+    "review": "pending",
+    "origin": "components_analysts_mexico"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "A component maker selling to robot builders needs no own financing runway, but the stored facts contain only reseller prices [f53][f54], both unverified, so time to self-support is not documented."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "The claimed maintenance repurchase has no stored fact behind it; only single reseller list prices exist [f53][f54]."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact compares the reducer with cheaper planetary alternatives; the stored text is unsupported."
+    },
+    "q4": {
+     "class": "partial",
+     "reason": "Verified filings show gross margin of 26.7% (FY Mar-2025) and 30.5% (FY Mar-2026), positive and rising, but no operating cost data shows the organization is covered."
+    }
+   },
+   "verdict_reason": "Verified positive gross margins support a real business, but repeat purchase and substitute claims have no stored facts."
+  },
+  {
+   "entity_id": 128,
+   "name": "Bedrock Robotics",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only capital raised and valuation are stored [f315][f316]; no revenue or customer payment evidence."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored fact shows repeat purchases or fleet growth."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The human operator is named as substitute but no cost or performance comparison is stored."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; funding and valuation are not margin [f315][f316]."
+    }
+   },
+   "verdict_reason": "Only funding and valuation are stored, so the four questions cannot be assessed."
+  },
+  {
+   "entity_id": 62,
+   "name": "ANYbotics",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "inspection_field"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Funding above 150 MUSD [f177][f178] and 60 MUSD in Dec 2024 [f180] show venture capital is still paying the wait; no self-support date is evidenced."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "More than 200 units shipped [f179] and 500 reserved for 2023-2025 [f124] show volume, but no fact shows reorders or renewals by the same buyers."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The human inspector and other Ex-certified robots are named but no stored fact compares cost or performance."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence is stored."
+    }
+   },
+   "verdict_reason": "Unit volume exists but repeat purchase and margin are unevidenced; reservations [f124] exceed shipments [f179]."
+  },
+  {
+   "entity_id": 69,
+   "name": "Ghost Robotics",
+   "before": {
+    "verdict_class": "pasa",
+    "review": "pending",
+    "origin": "quadrupeds_west"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Venture and military contracts funded about 9 years until a 60% control sale [f181][f183]; who pays now is the defense budget, but no break-even evidence is stored."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Sales to US Army Special Operations since 2018 [f184] suggest repeat military buyers, but no repeat or reorder figures are stored."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The human guard and fixed cameras are named but no stored fact shows the robot beats them on the same task."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Unit price estimate of 140-280 kUSD [f182] is not margin; no margin evidence is stored."
+    }
+   },
+   "verdict_reason": "The acquisition [f181] is an outcome and not a pass; repeat sales and margin remain unevidenced."
+  },
+  {
+   "entity_id": 71,
+   "name": "RIVR",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "quadrupeds_west"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Acquired in 2026 after a 22 MUSD seed [f185]; no stored fact shows a period of self-support or customer payment."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No repeat sales to external customers are documented; the model was a fleet operated by the acquirer."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The human courier is named but no stored comparison exists."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; funding and valuation only [f185][f186]."
+    }
+   },
+   "verdict_reason": "The pre-commercial company was acquired, which is an outcome, and the material cannot support an assessment of the four conditions."
+  },
+  {
+   "entity_id": 63,
+   "name": "Weilan (AlphaDog)",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "pending",
+    "origin": "quadrupeds_china"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "unknown",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No funding or loss data is stored; only the 2021 price and first-month sales [f151][f152], both with unverified quotes."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Only first-month sales of 1,800 units [f152] with an unverified quote; no later sales or repurchase."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Price of 2,400 USD [f151] is stored but no comparison with real pets or other robots is evidenced."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Only two unverified launch facts exist, which cannot support an assessment."
+  },
+  {
+   "entity_id": 125,
+   "name": "Mecka",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "data_service_construction_oct2026"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Revenue run rate above 100 MUSD [f312] suggests customers pay now, but it is company-declared and funding of 60 MUSD [f311] is also present."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "The run rate [f312] implies recurring revenue, but concentration and repeat purchase by the same buyers are not shown."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Substitutes are internal capture, teleoperation and simulation, but no stored fact shows the data is cheaper or better."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; run rate and funding are not margin [f311][f312]."
+    }
+   },
+   "verdict_reason": "Declared revenue [f312] supports a plausible repeated sale, but concentration, substitute and margin are unresolved."
+  },
+  {
+   "entity_id": 48,
+   "name": "Apptronik",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Capital of 520 MUSD at a 5 BUSD valuation [f81][f82] pays the wait, with no revenue date or timeline given."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Pilots are not confirmed purchases and the 1 BUSD in orders is an investor expectation, not a backlog [f83]."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Human multi-shift labor is the substitute and an investor argues 80 kUSD per year is cheap [f83], but this is an unverified projection."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence stored."
+    }
+   },
+   "verdict_reason": "Capital supports the wait but no repeated purchase is evidenced; the evidence shows absence, not contradiction."
+  },
+  {
+   "entity_id": 54,
+   "name": "Sanctuary AI",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "humanoids"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "Over 140 MUSD raised [f102], layoffs of 30 plus staff [f100] and a 10 MUSD convertible to fund the fiscal year [f101] show the full-humanoid model outlasted its funding."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No stored customer or revenue data for the original or pivoted model."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The pivot to software on existing arms has an analyst critique but no stored substitute comparison."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Evidence contradicts the time-to-self-support condition for the full humanoid model [f100][f101][f102]; the 2026 software pivot is unevidenced."
+  },
+  {
+   "entity_id": 57,
+   "name": "ExRobotics",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "pending",
+    "origin": "inspection_field"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "A raise of up to 7 MEUR closed in Nov 2025 [f110] shows external capital still funds growth."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "More than 100 deployments [f111] show use, but no fact shows repeat buyers or recurring contracts; RaaS is stated only in the business model."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The human inspector and other Ex robots are named but no stored comparison exists."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Deployments [f111] and RaaS suggest a plausible repeat transaction, but buyer repetition, substitute and margin are unresolved."
+  },
+  {
+   "entity_id": 58,
+   "name": "Taurob",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "inspection_field"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "division of a larger company",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Dietsmann moved from 20% to 50% in 2021 [f112] after a 2019 deal [f113]; amounts are unknown, so self-support cannot be assessed."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No fact on repeat sales; the product is now packaged inside Dietsmann contracts."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Other Ex robots and the human inspector are named but no comparison is stored."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "The stake purchase [f112] is an outcome, not a failure, and the material cannot assess the four conditions."
+  },
+  {
+   "entity_id": 61,
+   "name": "Skydio",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "inspection_field"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Roughly 672 MUSD raised at a 4.4 BUSD valuation [f121][f120] shows capital still funds the wait, but 60,000 drones shipped [f122] indicates real sales."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "A US Army order of over 2,500 drones for 52 MUSD [f123] and 60,000 units [f122] show volume, but reorders by the same buyers are not shown."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Drones substitute for ground inspection or patrols, but no stored comparison of cost or performance exists."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; revenue and valuation are not margin."
+    }
+   },
+   "verdict_reason": "Sales volume [f122][f123] supports a repeated defense transaction; segment focus is not evidence against it, but substitute and margin are unresolved."
+  },
+  {
+   "entity_id": 82,
+   "name": "V7",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "pending",
+    "origin": "35341dbdbf16"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "A customer cut time to model from about a year to 4 to 8 weeks [f222][f223], but 33 MUSD raised [f234] and no self-support evidence."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "More than 300 clients [f246] and a package pricing model suggest recurring use, but no renewal or expansion figures are stored."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Labeling speedup of 9 to 10 times against a prior tool [f235] and 33% faster releases [f248] support beating in-house tooling; robot control is out of scope."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence stored."
+    }
+   },
+   "verdict_reason": "Customer outcomes [f222][f235] support a plausible recurring data tool; the stored fail rests on scope, not contradicting evidence, and renewal and margin are unresolved."
+  },
+  {
+   "entity_id": 20,
+   "name": "Rethink Robotics",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "It never crossed to a self-supporting unit (notes); it raised about 149.5 MUSD [f30] over 2008 to 2018 [f28][f29] and closed."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence of repeated purchases by buyers in the file."
+    },
+    "q3": {
+     "class": "does not pass",
+     "reason": "The substitute was an industrial arm that did the job better (notes)."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin data in the file."
+    }
+   },
+   "verdict_reason": "Evidence shows it never became self-supporting and lost to a better substitute for the same task (notes), so a necessary condition fails."
+  },
+  {
+   "entity_id": 17,
+   "name": "Cruise",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "A single patient payer, General Motors, funded it for 2013 to 2024 [f20][f21] with about 10,000 MUSD raised [f22], and it still shut down without self-support (notes)."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence of repeated sales by buyers."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute comparison in the file."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin data in the file."
+    }
+   },
+   "verdict_reason": "Over a decade of heavy funding from one payer ended in closure without self-support, which contradicts the time-to-self-support condition."
+  },
+  {
+   "entity_id": 24,
+   "name": "Starsky Robotics",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only a failed Series B (notes) and the 2016 to 2020 life span [f38][f39] are known; no unit economics."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    }
+   },
+   "verdict_reason": "The file holds only founding and end years and a Series B that did not close (notes), so no assessment is possible."
+  },
+  {
+   "entity_id": 5,
+   "name": "Unitree",
+   "before": {
+    "verdict_class": "pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "pass",
+     "reason": "Universities and research centers bought while the product matured (notes), and the company moved from a 2023 net loss of 11.15 MCNY [f131] to a 2025 net profit of 278 MCNY [f59]."
+    },
+    "q2": {
+     "class": "pass",
+     "reason": "Cumulative quadruped sales passed 33,000 units [f136] and 5,500 humanoids shipped in 2025 [f135]; revenue rose from 159.1 to 392.8 to 1,699.3 million yuan between 2023 and 2025 (primary filing). Research and education buyers account for 73.6% of humanoid revenue [f137]."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Entry prices of 1,600 USD [f55] against higher street prices up to 4,500 USD [f192] and a reported 70% quadruped share [f197] suggest it beats alternatives on price, but the file names no substitute or same-task comparison; security flaws were acknowledged [v17]."
+    },
+    "q4": {
+     "class": "pass",
+     "reason": "Primary filing gross margin was 60.13% main business and 60.44% overall in 2025 (verified), rising from 44% in 2023, with positive 2025 net profit [f59]."
+    }
+   },
+   "verdict_reason": "Repeated sales and margin are supported, but the substitute question is not resolved by direct comparison, so it cannot be a full pass."
+  },
+  {
+   "entity_id": 10,
+   "name": "General Instinct",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    }
+   },
+   "verdict_reason": "Only a 2026 founding [f12] and that it sells an inference layer to robotics firms (notes) are known."
+  },
+  {
+   "entity_id": 7,
+   "name": "PickNik",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Government and federal contracts pay meanwhile (notes) and about 2 MUSD of equity was raised [f9], but no timeline to self-support is given."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Consulting and federal contracts are described as repeating (notes), without renewal data."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin data."
+    }
+   },
+   "verdict_reason": "A plausible repeated transaction (consulting and federal contracts) is stated in the notes only, with substitute and margin unresolved."
+  },
+  {
+   "entity_id": 15,
+   "name": "Synaptics",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "A large established chip vendor; time to self-support is not applicable to the evidence given."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "It sells processors and connectivity to original equipment makers (notes), a plausible repeat transaction, but no renewal or volume data."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "It also sells connectivity to customers that chose compute from another vendor (notes), but no same-task comparison."
+    },
+    "q4": {
+     "class": "partial",
+     "reason": "Primary filings show gross margin of 44.7% for FY2025 and 45.8% for FY2024, but no operating cost data to show it covers the organization."
+    }
+   },
+   "verdict_reason": "The stored negative rests on pay on delivery and a pending acquisition (notes), which is not itself a verdict; the filings show positive margins and OEM sales with conditions unresolved."
+  },
+  {
+   "entity_id": 32,
+   "name": "Mentee Robotics",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Mobileye, as buyer at 900 MUSD (notes), can fund two declared years from test to series production aimed at 2028, so it is financed meanwhile but self-support is distant."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No sales evidence in the file."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin data."
+    }
+   },
+   "verdict_reason": "Acquisition is not a verdict and the file has no sales, substitute or margin evidence; only the funded path to 2028 is known (notes)."
+  },
+  {
+   "entity_id": 30,
+   "name": "Oddness",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "A 0.7 MUSD pre-seed [f47] funds it, with contracted clients such as Coca-Cola Andina and Cencosud (notes), but no timeline to self-support."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "It offers equipment purchase plus monthly subscription or robot as a service (notes) to clients under contract, with no renewal data."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin data."
+    }
+   },
+   "verdict_reason": "Subscription-style contracts with named clients support a plausible repeated transaction, with substitute and margin unresolved."
+  },
+  {
+   "entity_id": 8,
+   "name": "PSYONIC",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Only the public insurer as payer (notes); no timeline."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Insufficient evidence in the file."
+    }
+   },
+   "verdict_reason": "The file has only a 2015 founding [f10], a public insurer payer and a capital note (notes)."
+  },
+  {
+   "entity_id": 36,
+   "name": "AEye",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No timeline or payer data; negative margins suggest no self-support yet but this is not stated."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No sales repetition evidence."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "does not pass",
+     "reason": "Primary filings show gross margin of -137.77% in 2025 and -285.15% in 2024, so repeated sales do not yet cover even direct costs."
+    }
+   },
+   "verdict_reason": "Negative gross margin in both years contradicts the margin condition."
+  },
+  {
+   "entity_id": 35,
+   "name": "Innoviz",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No timeline or payer data."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No repeat sales evidence in the file."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "partial",
+     "reason": "Primary filings show gross margin improved from -5% in 2024 to 23% in 2025, which is thin and without operating cost data; Nasdaq flagged a sub 1 USD price (notes)."
+    }
+   },
+   "verdict_reason": "Only margin data exist; nothing supports a repeated transaction or substitute advantage."
+  },
+  {
+   "entity_id": 3,
+   "name": "Velodyne",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Capital raised was 150 MUSD [f4] before the 2022 end [f3], but no timeline to self-support is given."
+    },
+    "q2": {
+     "class": "does not pass",
+     "reason": "Its customers were few autonomous driving developers (notes) and the main one stopped buying, so repetition broke."
+    },
+    "q3": {
+     "class": "does not pass",
+     "reason": "The main customer built its own sensor and competed (notes)."
+    },
+    "q4": {
+     "class": "does not pass",
+     "reason": "Primary filings show gross margin of 26% in 2020 falling to -10% in 2021."
+    }
+   },
+   "verdict_reason": "The main buyer left to a self-built substitute and gross margin turned negative, contradicting repeat sale, substitute and margin conditions."
+  },
+  {
+   "entity_id": 26,
+   "name": "Universal Robots",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "division of a larger company",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "pass",
+     "reason": "Gross result turned positive in 2010 and the first full profitable year was 2011, after about USD 2M of capital over two years (notes)."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence in the file on repeat purchases, fleet growth or recurring service."
+    },
+    "q3": {
+     "class": "does not pass",
+     "reason": "The stored answer says a cheaper Chinese arm that does enough is the substitute, and nothing in the file shows UR beating it (notes)."
+    },
+    "q4": {
+     "class": "does not pass",
+     "reason": "Gross margin is positive (51.0 percent segment 2025, 57.5 percent 2024) but falling at the company level (34.3 percent 2024, 27.5 percent 2025), and the Teradyne Robotics segment lost USD 99.4M before tax in 2025 and 77.6M in 2024."
+    }
+   },
+   "verdict_reason": "Early self-support was real [f42], but a cheaper substitute and falling margin with segment losses contradict durable coverage."
+  },
+  {
+   "entity_id": 23,
+   "name": "Embark Trucks",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No evidence on time to self-support; the only documented figure is an IPO valuation, not capital (notes)."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No sales evidence in the file, only founding and end years [f36][f37]."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute evidence in the file."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence in the file."
+    }
+   },
+   "verdict_reason": "The file holds only dates [f36][f37] and an IPO note, so the company cannot be assessed; closure is an outcome, not a verdict."
+  },
+  {
+   "entity_id": 4,
+   "name": "Tesla",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No evidence on time to self-support."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "The stored answer names car purchase plus an optional assisted-driving package, but no renewal or repeat data is in the file."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute evidence beyond a note that Tesla is a customer that breaks suppliers (notes)."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence in the file."
+    }
+   },
+   "verdict_reason": "Only a plausible transaction is stored, with no facts to test any of the four questions."
+  },
+  {
+   "entity_id": 31,
+   "name": "Aktoria",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No evidence on time to self-support."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence of repeat sales."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "The stored substitute is an in-house teleoperation team, but latency and cost claims are unverified (notes)."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Only unverified vendor claims exist (notes), so no question can be answered."
+  },
+  {
+   "entity_id": 6,
+   "name": "Olix",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "The investor pays for now and first delivery is planned for 2H 2027 (notes), with USD 312M raised [f7], but no time to self-support is given."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No sale has occurred yet, so no repeat transaction is evidenced."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute evidence."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Capital raised [f7] is not margin evidence, and nothing else exists."
+    }
+   },
+   "verdict_reason": "Pre-delivery company funded by investors [f6][f7] with no sales, substitute or margin evidence."
+  },
+  {
+   "entity_id": 9,
+   "name": "Rerun",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No time to self-support evidence; only USD 17M raised [f11]."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Per the notes the kit is given away and catalog and storage are charged, which is a plausible recurring transaction, but no buyer data supports it."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute evidence."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Capital raised [f11] is not margin evidence."
+    }
+   },
+   "verdict_reason": "A plausible recurring catalog and storage charge exists (notes), but timing, substitute and margin are unresolved."
+  },
+  {
+   "entity_id": 13,
+   "name": "Agility Robotics",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Stored answer puts break-even around month 20 per rented robot, but the company funds the robot meanwhile and no source is cited."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Rental is charged over 60 monthly payments, which repeats within one contract, but no renewal or fleet growth is shown."
+    },
+    "q3": {
+     "class": "does not pass",
+     "reason": "Buying the same robot leaves about 76,000 more cash per robot in year one while renting leaves 53,000 less, so the buy substitute beats the offer."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "Notes state that a subscription with negative cash flow does not demonstrate margin, and no margin data exists."
+    }
+   },
+   "verdict_reason": "The buy-versus-rent comparison contradicts the offer beating its substitute, and margin is unproven (notes)."
+  },
+  {
+   "entity_id": 29,
+   "name": "Motion",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Funding is a USD 2M pre-seed [f45] and five pilots, with no time to self-support stated."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "A monthly fee bundling financing, insurance, maintenance and administration is a plausible recurring transaction, but only pilots exist (notes)."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute evidence."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "A plausible recurring monthly fee with five pilots (notes), but financing the balance sheet on USD 2M [f45] and all other conditions are unresolved."
+  },
+  {
+   "entity_id": 27,
+   "name": "Robust AI",
+   "before": {
+    "verdict_class": "parcial",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No time to self-support evidence; capital raised is USD 43M stored [f44] and 22.5M as of Oct 2020 [f249]."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "More than 100 units are deployed with logistics customers, which shows deployment but not renewals or repeat orders."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "Carter lacks manipulation, which was the complexity and cost in Rethink, so it may be cheaper, but no comparison with the buyer's alternative is shown."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "The company is private and publishes no accounts, so no profitability or margin data exists (notes)."
+    }
+   },
+   "verdict_reason": "Deployed base and a simpler product support a plausible sale, but repeat sales and margin are unproven [f44][f249]."
+  },
+  {
+   "entity_id": 19,
+   "name": "Anki",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No time to self-support evidence; dates only [f26][f27]."
+    },
+    "q2": {
+     "class": "does not pass",
+     "reason": "The stored answer says it sold a toy once, so the transaction did not repeat."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute evidence."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; capital was over 200M with no exact figure (notes)."
+    }
+   },
+   "verdict_reason": "A one-time toy sale contradicts the repeated sale condition, and the company closed in 2019 [f27]."
+  },
+  {
+   "entity_id": 37,
+   "name": "Aeva",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No evidence in the file."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence in the file; backlog is not evidence of repeat sales (notes)."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No evidence in the file."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No evidence in the file."
+    }
+   },
+   "verdict_reason": "The file contains only a note that the company is alive and recovering (notes)."
+  },
+  {
+   "entity_id": 33,
+   "name": "Luminar",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "The stored answer says unit margin never closed, and gross margin was negative in 2024 and 2025."
+    },
+    "q2": {
+     "class": "does not pass",
+     "reason": "Sales were concentrated in one customer, Volvo, and were not spread across buyers (notes)."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute evidence."
+    },
+    "q4": {
+     "class": "does not pass",
+     "reason": "Primary filings show gross margin of -34.07 percent in 2024 and -118.49 percent in 2025 on revenue of 75,395 and 66,014 (thousands)."
+    }
+   },
+   "verdict_reason": "Negative gross margin and a single concentrated customer contradict margin and repeat sale conditions; the company entered chapter 11 [f49]."
+  },
+  {
+   "entity_id": 16,
+   "name": "Argo AI",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "It ran 2016 to 2022 on about 3,600 MUSD [f17][f18][f19] paid by Ford and Volkswagen, and both stopped funding in the same month (notes), so it never reached self-support."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence of a repeated transaction with buyers."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No material on what the buyer would use instead."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; capital raised is not margin."
+    }
+   },
+   "verdict_reason": "Roughly six years and 3,600 MUSD of partner funding ended with both funders withdrawing, contradicting the self-support condition."
+  },
+  {
+   "entity_id": 1,
+   "name": "Mobileye",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Eight years from founding to first paying customer [f1] and capital came after units shipped (notes); who financed the wait is not stated."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "It charges per unit shipped and grows with vehicle production (stored answer, notes), but no fact shows renewals or volumes."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "A large customer could stop buying and build its own chip (stored answer), so the substitute exists but no comparison is documented."
+    },
+    "q4": {
+     "class": "partial",
+     "reason": "Reported gross margin was 50% in 2023, 45% in 2024 and 48% in 2025 on 1,894 MUSD revenue (filing), but operating costs are not given to show it covers the organization."
+    }
+   },
+   "verdict_reason": "A per-unit repeated sale and a solid gross margin are supported, but self-support timing, substitute and cost coverage remain unresolved."
+  },
+  {
+   "entity_id": 2,
+   "name": "Waymo",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "partial",
+    "outcome": "division of a larger company",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "Thirteen years from the 2006 paper to commercial service [f2], financed by internal Google capital (notes); no break-even date."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "Passengers pay per ride (stored answer), a defined repeating transaction, but no fact shows ride volumes or repeat use."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "Nothing in the file compares the service with the buyer's alternative."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "A per-ride repeated transaction is plausible, but financing duration, substitute and margin are unresolved."
+  },
+  {
+   "entity_id": 12,
+   "name": "CuspAI",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No numeric term documented; paying customers exist but who funds the gap is unclear (notes); capital is 450 MUSD [f15]."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Notes say it has paying customers but nothing shows repeat purchase."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "The file shows paying customers and capital raised but nothing on repetition, substitute or margin."
+  },
+  {
+   "entity_id": 11,
+   "name": "Physical Intelligence",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Founded 2024 [f13] with 600 MUSD raised [f14] and funded by investors (notes); no product yet (notes), so no self-support timeline."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No finished product yet (notes), so no repeated sale to assess."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; capital raised is not margin."
+    }
+   },
+   "verdict_reason": "Without a finished product there is no transaction to judge."
+  },
+  {
+   "entity_id": 14,
+   "name": "RoboCurve",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "The customer absorbs the wait and pays before results are shown (stored answer, notes); only 10 MUSD seed raised [f16]."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence that measurement purchases repeat."
+    },
+    "q3": {
+     "class": "partial",
+     "reason": "It replaces unverified demo video with reproducible scoring (stored answer), but no evidence that buyers prefer it."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Pay-first measurement is plausible but the file lacks any repetition or margin evidence."
+  },
+  {
+   "entity_id": 25,
+   "name": "K-Scale Labs",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "Prototypes cost over 100k each against a planned 8k selling price (stored answer), and the company ran only 2024 to 2025 [f40][f41]."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Only 2.9 MUSD of revenue, not capital (notes); no evidence of repeat purchase."
+    },
+    "q3": {
+     "class": "does not pass",
+     "reason": "Unitree offers a body at 4,900 USD (stored answer), below the 8k price."
+    },
+    "q4": {
+     "class": "does not pass",
+     "reason": "Unit cost more than 12 times the price implies negative margin (stored verdict and answer, not a filing)."
+    }
+   },
+   "verdict_reason": "Documented unit cost far above price, with a cheaper rival, contradicts viable margin; the company closed in 2025 [f41]."
+  },
+  {
+   "entity_id": 28,
+   "name": "Manifold",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "independent",
+    "confidence": "low"
+   },
+   "questions": {
+    "q1": {
+     "class": "partial",
+     "reason": "A six-month tuning period would be paid by Manifold (stored answer), while the customer advances nothing; who finances this is unresolved."
+    },
+    "q2": {
+     "class": "partial",
+     "reason": "It charges per piece picked (stored answer, notes), a defined repeating unit, but no evidence of actual repeats."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "The substitute is a human picker (stored answer) but no cost or performance comparison is given."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "The file has no facts, only a pay-per-pick model; the stored does-not-pass is not backed by contradicting evidence."
+  },
+  {
+   "entity_id": 18,
+   "name": "Zume",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "does not pass",
+     "reason": "It operated 2015 to 2023 [f23][f24] on 445 MUSD [f25] from investors including SoftBank and still closed (notes)."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "No evidence of repeated sales."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence; capital raised is not margin."
+    }
+   },
+   "verdict_reason": "Eight years and 445 MUSD of patient capital ended in closure, contradicting self-support."
+  },
+  {
+   "entity_id": 21,
+   "name": "Jibo",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "closed",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Ran 2012 to 2018 [f31][f32] with 73 MUSD [f33], but no evidence of what revenue covered."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Consumers paid (notes) but no evidence of repeat purchase or services."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "insufficient evidence",
+     "reason": "No margin evidence."
+    }
+   },
+   "verdict_reason": "Closure with asset sale and servers shut in 2019 (notes) is an outcome, not evidence on the four questions."
+  },
+  {
+   "entity_id": 34,
+   "name": "Cepton",
+   "before": {
+    "verdict_class": "sin base",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "insufficient evidence",
+    "outcome": "acquired",
+    "confidence": "medium"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "No payer or timeline information; payer is 'sin dato'."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Revenue grew 76% to 13,056 USD thousands in 2023 (filing), but no evidence of repeat buyers."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "partial",
+     "reason": "Gross margin rose from 2.61% in 2022 to 27.19% in 2023 (filing, derived), but 3,550 USD thousands of gross profit is not shown to cover operating costs."
+    }
+   },
+   "verdict_reason": "Only margin figures exist; repetition, substitute and financing are unsupported."
+  },
+  {
+   "entity_id": 22,
+   "name": "Quanergy",
+   "before": {
+    "verdict_class": "no pasa",
+    "review": "approved",
+    "origin": "legacy"
+   },
+   "after": {
+    "verdict_class": "does not pass",
+    "outcome": "closed",
+    "confidence": "high"
+   },
+   "questions": {
+    "q1": {
+     "class": "insufficient evidence",
+     "reason": "Operated 2012 to 2022 [f34][f35]; the documented figure is SPAC valuation, not capital raised (notes); no payer data."
+    },
+    "q2": {
+     "class": "insufficient evidence",
+     "reason": "Sales were 3,928 USD thousands in 2021 (filing), but no evidence of repeat buyers."
+    },
+    "q3": {
+     "class": "insufficient evidence",
+     "reason": "No substitute information."
+    },
+    "q4": {
+     "class": "does not pass",
+     "reason": "Gross margin was about 0% in 2021 and 14% in 2020 on under 4,000 USD thousands of sales (filing), far too little to cover an organization."
+    }
+   },
+   "verdict_reason": "Near zero gross margin before the 2022 closure contradicts the margin condition."
+  }
+ ]
+}
