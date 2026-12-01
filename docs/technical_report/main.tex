@@ -522,6 +522,66 @@ The public release contains the source code, pinned requirements (Streamlit 1.64
 
 Expected outputs are stated at the appropriate level: 81 for the frozen written week 9 table; the values in Section~\ref{sec:release} for the release snapshot; observed totals for any later database; and passing assertions only for checks actually run. This prevents a software inventory or successful build from becoming an unsupported research result.
 
+\chapter{How the explanation changed and what primary filings add}\label{ch:followup}
+
+\section{Claims tested during the study}
+The screening questions were not designed in advance. Each one was added when a claim the study relied on failed against evidence. Table~\ref{tab:tr-evolution} lists those claims in the order they came up.
+
+\begin{longtable}{p{0.07\textwidth}p{0.25\textwidth}p{0.38\textwidth}p{0.22\textwidth}}
+\caption{Claims tested during the study, in order.}\label{tab:tr-evolution}\\
+\toprule Period & Claim tested & Evidence & Outcome\\\midrule\endfirsthead
+\toprule Period & Claim tested & Evidence & Outcome\\\midrule\endhead
+Aug. & Better technology explains which company wins & In the 10 closed cases of the original comparison the product worked; what differed was who paid and when & Rejected; the screen is organized by payer\\
+Aug. & H, v1: whether the payer can wait decides the outcome & Argo AI was shut down in 2022 with Ford and Volkswagen as backers; Cruise accumulated more than USD 10 billion of operating losses before GM stopped funding it in 2024 & Overturned: patient payers did not prevent closure\\
+Sep. & H, v2: having patient capital decides the outcome & Rethink Robotics had venture funding and closed in 2018; Universal Robots consumed about USD 2 million before supporting itself & Overturned: both had patient capital. H, v3: how long the unit needs financing and whether its sale repeats\\
+Sep. & ``Universal Robots was profitable from 2010'' & Danish audited accounts: positive gross result in 2010, first full profitable year 2011, thirteen profitable years, losses in 2024 and 2025 & Corrected by one year; later margin erosion found (Section~\ref{sec:tr-margins})\\
+Sep. & A new quadruped maker must build a cheaper body & Unitree Go2 from USD 1,600 against USD 74,500 for Spot at launch & Rejected: the body is already cheap; the repeated sale is the inspection service\\
+Sep. & ANYbotics was in financial crisis & More than EUR 127 million raised and more than 200 units shipped by September 2025 & Not supported by public evidence\\
+Oct. & A repeated sale is enough & Diligent Robotics served more than 25 hospitals and was sold for USD 29 million after raising more than USD 100 million & Insufficient: the fourth question, margin, was added\\
+Oct. & Margin can be read from the grid & 2 of 81 profiles recorded a gross margin, both from press reports & Gap identified; closed in part on December 1 (Section~\ref{sec:tr-margins})\\
+Nov. & The three candidate services can pass the screen & Comparables exist; no buyer price or delivery cost & All three partial\\
+Dec. & The two press margins are correct & Unitree and Deep Robotics prospectuses & Confirmed, with the metric clarified\\\bottomrule
+\end{longtable}
+
+The pattern matters for how the tool is built. Every correction came from going one level closer to the original document: from a slide to audited accounts, from a press report to a prospectus, from an anecdote to a funding announcement. Atlas stores the quotation and the source for each figure so that the next correction is cheap.
+
+\section{Gross margins from primary filings}\label{sec:tr-margins}
+The week 9 screen recorded a gross margin for 2 of 81 companies. On December 1, 2026 every company in the release snapshot that is listed, has filed a prospectus, or publishes audited accounts was searched in its own filings: STAR Market prospectuses on the Shanghai Stock Exchange and CNINFO, HKEX annual reports, DART business reports, Japanese consolidated results, SEC Forms 10-K, 20-F and 424B4, and the Danish Business Authority registry. Each record keeps the document title, URL, page or section and a verbatim excerpt. The script \code{scripts/verify_followup_margins.py} opens each URL and checks that the excerpt or its numbers appear; the Danish files are served compressed and were checked by hand. One company, Aeva Technologies, was excluded because its filing URL could not be opened for verification.
+
+\begin{longtable}{p{0.24\textwidth}p{0.17\textwidth}rp{0.1\textwidth}p{0.3\textwidth}}
+\caption{Gross margin by company and fiscal year from primary filings. R = reported by the company; D = derived from reported revenue and gross profit.}\label{tab:tr-margins}\\
+\toprule Company & Fiscal year & Margin & Basis & Document\\\midrule\endfirsthead
+\toprule Company & Fiscal year & Margin & Basis & Document\\\midrule\endhead
+Unitree & 2023 / 2024 / 2025 & 44.75 / 57.22 / 60.44\% & R, overall & STAR Market prospectus (main business: 44.22 / 56.74 / 60.13\%)\\
+Deep Robotics & 2023 / 2024 / 2025 & 33.48 / 38.76 / 52.83\% & R, overall & STAR Market prospectus (main business: 33.45 / 38.69 / 52.82\%)\\
+Mobileye & 2024 / 2025 & 45 / 48\% & R & Form 10-K\\
+Synaptics & FY2024 / FY2025 & 45.8 / 44.7\% & R & Form 10-K (fiscal years end in June)\\
+UBTech & 2024 / 2025 & 28.7 / 37.7\% & R & HKEX annual reports\\
+Rainbow Robotics & 2024 / 2025 & 32.64 / 34.90\% & D & DART business reports\\
+Harmonic Drive & FY2024 / FY2025 & 26.69 / 30.45\% & D & Consolidated results, fiscal years ending March 2025 and 2026\\
+Universal Robots & 2023 / 2024 & 48.5 / 34.3\% & D, group & Danish annual report 2024 (2023 restated)\\
+Universal Robots & 2024 / 2025 & 32.8 / 27.5\% & D, parent & Danish annual report 2025\\
+Teradyne, Robotics segment & 2024 / 2025 & 57.5 / 51.0\% & D & Form 10-K segment note (revenue less segment cost of revenues)\\
+Innoviz & 2024 / 2025 & $-$5 / 23\% & R & Form 20-F\\
+Cepton & 2022 / 2023 & 2.61 / 27.19\% & D & Form 10-K (last filed)\\
+Velodyne & 2020 / 2021 & 26 / $-$10\% & R & Form 10-K (last filed)\\
+Quanergy & 2020 / 2021 & 14.23 / $-$0.28\% & D & Form 424B4 prospectus\\
+Luminar & 2024 / 2025 & $-$34.07 / $-$118.49\% & D & Form 10-K\\
+AEye & 2024 / 2025 & $-$285.15 / $-$137.77\% & D & Form 10-K\\\bottomrule
+\end{longtable}
+
+\subsection{What the filings show}
+\textbf{The press figures were right, and imprecise.} Unitree's 60.13\% is its main-business margin; the overall margin is 60.44\%. Deep Robotics' three press figures are its overall margins. Both companies gained more than 15 points in two years while revenue multiplied: Unitree's revenue went from 159.1 to 1,699.3 million yuan between 2023 and 2025, Deep Robotics' from 50.1 to 337.5 million.
+
+\textbf{The ends of the grid agree with the filings.} The three passing companies with filings keep at least 30\% of revenue after the cost of goods. All four negative latest-year margins belong to lidar makers, and the six lidar makers with filings ended in closure, merger, acquisition or a unit that sells below cost. A sale that loses money per unit cannot be repeated into self-support.
+
+\textbf{A margin is necessary, not sufficient.} Mobileye and Synaptics keep 45\% or more and did not receive a pass, because other questions failed or lacked evidence. Rainbow Robotics was classed as insufficient only because its margin had not been collected; with 34.9\% from its own filing, its fourth answer can now be completed.
+
+\textbf{A margin is not permanent.} Universal Robots' group margin fell from 48.5\% in 2023 to 34.3\% in 2024, and the parent's from 32.8\% to 27.5\% in 2025, the years in which it returned to losses while, by public accounts, lower-priced Chinese collaborative arms gained share. The Teradyne segment figure stays above 50\% because it uses a narrower cost of revenues than the Danish accounts; the two are not comparable and the Danish figures are used for the trend.
+
+\subsection{Limits of the comparison}
+Filings follow different accounting standards (Chinese, IFRS, Korean, Japanese, Danish and U.S. GAAP), fiscal calendars and cost boundaries, so the table compares orders of magnitude and trends within one company, not exact values across companies. The 75 private companies in the snapshot publish no margin, so the fourth question remains open for most of the population. The follow-up records are stored separately from the release snapshot in \code{data/followup/gross_margins_primary_2026-12-01.json}; the snapshot counts in Chapter~\ref{ch:reproduce} are unchanged.
+
 \chapter{Limitations and future work}
 \section{Evidence and inference}
 The corpus is purposively assembled and retrospective. Historical outcome labels do not share a fully recoded observation horizon. Public disclosure favors some firms and jurisdictions. Missing economic information is not evidence of failure, and acquisition is not identical to independent self-support. The hypothesis was refined after inspecting cases, so hindsight bias is a material limitation.
