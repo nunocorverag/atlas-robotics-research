@@ -196,6 +196,16 @@ Each actual model request, including retries and background jobs, consumes the c
 
 The [Gemini free tier may use prompts and responses to improve Google products](https://ai.google.dev/gemini-api/docs/pricing). Send only public research data and public questions. Do not import private requests or messages into the public deployment.
 
+## Follow-up: gross margins from primary filings (2026-12-01)
+
+`data/followup/gross_margins_primary_2026-12-01.json` holds gross margin records for 14 companies in the release snapshot, taken from their own prospectuses, annual reports and SEC, HKEX, DART, Japanese and Danish filings. Each record keeps the document URL and a verbatim excerpt. To re-check them:
+
+```bash
+python scripts/verify_followup_margins.py
+```
+
+The script opens each URL and reports whether the excerpt or its numbers appear on the page. Downloaded filings are cached in `~/.cache/atlas_followup`, outside the repository.
+
 ## Tests
 
 The standard-library runner discovers `test_*` functions in `tests/test_*.py`. Tests isolate databases in temporary directories and mock model or page-fetching calls.
