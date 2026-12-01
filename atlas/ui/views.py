@@ -6,7 +6,7 @@ from pathlib import Path
 
 import plotly.graph_objects as go
 import streamlit as st
-from atlas.i18n import localized_format, t, tr_data, display_figure
+from atlas.i18n import localized_format, t, tr_data, display_figure, language
 
 from atlas.ui.cloud import ready
 
@@ -62,7 +62,10 @@ def fact_value(f):
             # Display large amounts in billions rather than thousands of millions.
             billions = number / 1000
             text = f'{billions:,.0f}' if billions.is_integer() else f'{billions:,.1f}'
-            return f'{text} {t("mil")} {unit_label(unit_code)}'
+            label = unit_label(unit_code)
+            if language() == 'en':
+                return f'{text} billion {label.replace("million ", "", 1)}'
+            return f'{text} {t("mil")} {label}'
         value = f'{number:,.0f}' if number.is_integer() else f'{number:,.2f}'.rstrip('0').rstrip('.')
     except (TypeError, ValueError):
         value = str(f['value'])
