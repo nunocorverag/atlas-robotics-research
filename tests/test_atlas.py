@@ -465,15 +465,15 @@ def _ui_people_fixture(db):
 
 def test_ui_field_labels_and_units():
     from atlas.interface import field_label, unit_label
-    assert field_label('humanoid_revenue_share_pct') == 'Porcentaje de ingresos por humanoides'
-    assert field_label('ipo_raise_musd') == 'Capital obtenido en la salida a bolsa'
-    assert field_label('net_loss_mkrw_2025') == 'Pérdida neta'
-    assert field_label('gov_funding_musd') == 'Financiamiento público'
-    assert unit_label('MUSD') == 'millones de dólares'
-    assert unit_label('MCNY') == 'millones de yuanes'
-    assert unit_label('MKRW') == 'millones de wones'
-    assert unit_label('MEUR') == 'millones de euros'
-    assert unit_label('MXN') == 'pesos mexicanos'
+    assert field_label('humanoid_revenue_share_pct') == 'Humanoid share of revenue'
+    assert field_label('ipo_raise_musd') == 'Capital raised at IPO'
+    assert field_label('net_loss_mkrw_2025') == 'Net loss'
+    assert field_label('gov_funding_musd') == 'Public funding'
+    assert unit_label('MUSD') == 'million dollars'
+    assert unit_label('MCNY') == 'million yuan'
+    assert unit_label('MKRW') == 'million won'
+    assert unit_label('MEUR') == 'million euros'
+    assert unit_label('MXN') == 'Mexican pesos'
     assert unit_label('pct') == '%'
 
 
@@ -516,8 +516,8 @@ def test_inicio_and_personas_render_with_fixture():
             at = AppTest.from_file(str(root / 'app.py'), default_timeout=30).run()
             assert not at.exception, at.exception
             assert at.sidebar.radio[0].value == 'Inicio'
-            assert any('Quién paga y quién espera' in x.value for x in at.title)
-            assert any(b.label == 'Explorar personas →' for b in at.button)
+            assert any('Who pays and who waits' in x.value for x in at.title)
+            assert any(b.label == 'Explore people →' for b in at.button)
             at.sidebar.radio[0].set_value('Personas').run()
             assert not at.exception, at.exception
             assert any('Ana Vega' in x.value for x in at.markdown)
@@ -525,8 +525,8 @@ def test_inicio_and_personas_render_with_fixture():
             next(b for b in at.button if b.key and b.key.startswith('person_')).click().run()
             assert not at.exception, at.exception
             assert any('Investiga robots de inspección.' in x.value for x in at.markdown)
-            assert any('Índice h' in x.label for x in at.expander)
-            assert any('No pasó la verificación' in x.label for x in at.expander)
+            assert any('h-index' in x.label for x in at.expander)
+            assert any('Failed verification' in x.label for x in at.expander)
 
 
 def test_relation_target_can_become_person():

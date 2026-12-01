@@ -1,5 +1,7 @@
 # Atlas: who pays and who waits in robotics businesses?
 
+The interface defaults to English, with a Spanish toggle in the sidebar.
+
 Atlas is a Streamlit and SQLite research platform for comparing robotics businesses through their buyers, repeat sales, substitutes, and margins. It supports Gustavo Alexander Nuño Corvera's research internship at Tec de Monterrey with Dr. Alberto Muñoz, August to December 2026.
 
 The research question is: **who pays for a robotics business, and who finances the wait before repeat customer revenue can sustain it?** Atlas connects company cases, sourced figures, public industry participants, and a four-question screening grid. The interface and research records are in Spanish. This documentation is in English.

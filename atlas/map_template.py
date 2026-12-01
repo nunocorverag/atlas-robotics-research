@@ -435,3 +435,119 @@ if (params.get('panel') === 'iros') focusPanel();
 
 if __name__ == "__main__":
     main()
+
+
+def localized_template(lang='en'):
+    """Translate static map labels before inserting data or the D3 library."""
+    if lang == 'es':
+        return TEMPLATE
+    import re
+    from .i18n import TRANSLATIONS
+
+    labels = dict(TRANSLATIONS)
+    labels.update(MAP_LABELS)
+    html = TEMPLATE.replace('lang="es"', 'lang="en"')
+    # HTML text and accessibility labels are display-only, including HTML in JS templates.
+    def text_node(match):
+        text = match.group(1)
+        return '>' + labels.get(text, text) + '<'
+    html = re.sub(r'>([^<>]+)<', text_node, html)
+    for attribute in ('placeholder', 'aria-label'):
+        html = re.sub(attribute + r'="([^"]+)"',
+                      lambda match: attribute + '="' + labels.get(match.group(1), match.group(1)) + '"', html)
+    # Values in presentation dictionaries and stand-alone messages, excluding enum keys.
+    internal = {'pasa', 'parcial', 'no pasa', 'sin base', 'sostenida', 'abierta', 'adquirida',
+                'cerrada', 'registro', 'empresa', 'prensa', 'analista', 'operador', 'entregable'}
+    for source, target in labels.items():
+        if source in internal:
+            continue
+        quoted = '"' + source + '"'
+        html = re.sub(re.escape(quoted) + r'(?!\s*:)', lambda _: '"' + target.replace('"', '\\"') + '"', html)
+    html = re.sub(r'const WORD = \{[^;]+;', 'const WORD = {};', html)
+    for year in range(2022, 2026):
+        html = html.replace(f'Pérdida neta {year}', f'Net loss {year}')
+    for source, target in MAP_FRAGMENTS.items():
+        html = html.replace(source, target)
+    return html
+
+
+MAP_LABELS = {'Atlas: quién paga y quién espera': 'Atlas: who pays and who waits',
+ 'Buscar nodo': 'Search nodes',
+ 'Filtrar segmento': 'Filter segment',
+ 'Todos los segmentos': 'All segments',
+ 'Centrar mapa': 'Center map',
+ 'sostenida': 'self-supporting',
+ 'abierta': 'open',
+ 'adquirida': 'acquired',
+ 'cerrada': 'closed',
+ 'métodos': 'methods',
+ 'pares comparados': 'comparison pairs',
+ 'dueños y compras': 'owners and acquisitions',
+ 'borde por veredicto': 'border by verdict',
+ 'Panel IROS': 'IROS panel',
+ 'Filtrar origen de la evidencia': 'Filter evidence origin',
+ 'todas las fuentes': 'all sources',
+ 'solo registro auditado': 'audited filings only',
+ 'lo que dice la empresa': 'what the company says',
+ 'prensa': 'press',
+ 'analistas': 'analysts',
+ 'quien lo opera': 'operators',
+ 'entregables semanales': 'weekly deliverables',
+ 'Cómo leer el mapa': 'How to read the map',
+ 'Tamaño: capital verificado.': 'Size: verified capital.',
+ 'Borde punteado: capital sin dato.': 'Dotted border: capital unknown.',
+ 'Rombo: dueño o comprador.': 'Diamond: owner or buyer.',
+ 'Círculo rojo: persona.': 'Red circle: person.',
+ 'Cuadrado azul: evento.': 'Blue square: event.',
+ 'Selecciona un segmento o acerca el mapa para leer los nombres. Pulsa un nodo para fijar su ficha.': 'Select '
+                                                                                                      'a '
+                                                                                                      'segment '
+                                                                                                      'or '
+                                                                                                      'zoom '
+                                                                                                      'in to '
+                                                                                                      'read '
+                                                                                                      'names. '
+                                                                                                      'Click '
+                                                                                                      'a '
+                                                                                                      'node '
+                                                                                                      'to '
+                                                                                                      'pin '
+                                                                                                      'its '
+                                                                                                      'details.',
+ 'Capital levantado': 'Capital raised',
+ 'Precio de compra': 'Acquisition price',
+ 'Empleados': 'Employees',
+ 'Fin': 'End',
+ 'Años al primer cliente que paga': 'Years to first paying customer',
+ 'Dinero público': 'Public funding',
+ 'Precio de componente': 'Component price',
+ 'Participación comprada': 'Acquired stake',
+ 'Recaudado en la salida a bolsa': 'Capital raised at IPO',
+ 'Ingresos por humanoides': 'Humanoid revenue',
+ 'Lo que reporta la prensa': 'What the press reports',
+ 'Lo que dicen analistas': 'What analysts say',
+ 'abrir': 'open',
+ 'fuente': 'source',
+ 'Cifras': 'Figures',
+ 'no pide capital': 'requires no capital',
+ 'pide capital': 'requires capital',
+ 'Afiliación': 'Affiliation',
+ 'Influencia': 'Influence',
+ 'evento': 'event',
+ 'dueño, comprador o socio': 'owner, buyer or partner',
+ 'sin resultado': 'no outcome',
+ 'Quién paga': 'Who pays',
+ 'Años al primer cliente': 'Years to first customer',
+ 'Cómo compró tiempo': 'How it bought time',
+ 'Plazo que exige la unidad.': 'Time required to support the unit.',
+ 'La venta se repite.': 'The sale repeats.',
+ 'Sustituto.': 'Substitute.',
+ 'Veredicto.': 'Verdict.',
+ 'Margen.': 'Margin.',
+ 'Productos': 'Products',
+ 'Dueños, compras y socios': 'Owners, acquisitions and partners',
+ 'Lo que no se encontró': 'What was not found',
+ 'fijado, clic para soltar': 'pinned, click to release',
+ 'El panel IROS todavía no está en el archivo.': 'The IROS panel is not in the archive yet.'}
+
+MAP_FRAGMENTS = {'} empresas · ': '} companies · ', '} personas · ': '} people · ', '} segmentos · ': '} segments · ', '} evidencias visibles': '} visible evidence records', '} empresas visibles': '} visible companies', 'segmento · ${': 'segment · ${', 'persona · ${': 'person · ${', 'fuente: ${': 'source: ${'}

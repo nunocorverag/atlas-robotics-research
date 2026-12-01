@@ -7,6 +7,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+from .i18n import model_language
 from .analysis import RULES, guard_text, evidence_pack, resolve_scope, sources
 from .config import load
 from .context import cited_fact_ids
@@ -218,7 +219,7 @@ def render(data, facts, flagged, methods=()):
     return '\n'.join(lines) + '\n'
 
 
-def evaluate(db, idea, backend='claude', writer=None, output_dir=None):
+def evaluate(db, idea, backend='claude', writer=None, output_dir=None, lang='es'):
     if not idea.strip() or backend not in ('claude', 'codex', 'ollama', 'gemini'):
         raise ValueError('Idea or backend invalid')
     jid = start(db, 'evaluation', idea, backend)
@@ -227,6 +228,7 @@ def evaluate(db, idea, backend='claude', writer=None, output_dir=None):
         log(db, jid, f'scope: {len(scope)} companies')
         log(db, jid, f'evidence: {len(facts)} facts')
         def generate(prompt, schema):
+            prompt = model_language(prompt, lang)
             if writer:
                 return writer(prompt, schema)
             if backend == 'ollama':

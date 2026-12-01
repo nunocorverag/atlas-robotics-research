@@ -6,6 +6,7 @@ from pathlib import Path
 
 import plotly.graph_objects as go
 import streamlit as st
+from atlas.i18n import localized_format, t, tr_data, display_figure
 
 from atlas.ui.cloud import ready
 
@@ -36,7 +37,7 @@ def ui_rows(db, sql, args=()):
 
 
 def display_relation(value):
-    return RELATION_LABELS.get(value, (value or '').replace('_', ' ').capitalize())
+    return t(RELATION_LABELS.get(value, (value or '').replace('_', ' ').capitalize()))
 
 
 def visible_relations(db, entity_id):
@@ -58,10 +59,10 @@ def fact_value(f):
     try:
         number = float(f['value'])
         if re.fullmatch(r'M[A-Z]{3}', unit_code) and unit_code != 'MXN' and abs(number) >= 1000:
-            # 528,400 millones de wones reads better as 528.4 mil millones de wones
+            # Display large amounts in billions rather than thousands of millions.
             billions = number / 1000
             text = f'{billions:,.0f}' if billions.is_integer() else f'{billions:,.1f}'
-            return f'{text} mil {unit_label(unit_code)}'
+            return f'{text} {t("mil")} {unit_label(unit_code)}'
         value = f'{number:,.0f}' if number.is_integer() else f'{number:,.2f}'.rstrip('0').rstrip('.')
     except (TypeError, ValueError):
         value = str(f['value'])
@@ -102,26 +103,21 @@ def person_events(db, people):
 
 
 def person_card(person, key):
-    st.markdown(f'<div class="person-card"><div class="avatar">{escape(initials(person["name"]))}</div>'
-                f'<div><div class="person-name">{escape(person["name"])}</div>'
-                f'<p>{escape(person.get("role") or "Cargo por documentar")}</p>'
-                f'<small>{escape(person.get("affiliation") or "Afiliación por documentar")}</small></div></div>',
+    st.markdown(t(f'<div class="person-card"><div class="avatar">{t(escape(initials(person['name'])))}</div><div><div class="person-name">{t(escape(person['name']))}</div><p>{t(escape(tr_data(person.get('role')) or t('Cargo por documentar')))}</p><small>{t(escape(tr_data(person.get('affiliation')) or t('Afiliación por documentar')))}</small></div></div>'),
                 unsafe_allow_html=True)
-    if st.button('Ver perfil', key=key, width='stretch'):
+    if st.button(t('Ver perfil'), key=key, width='stretch'):
         st.session_state['_open_person'] = person['name']
         st.rerun()
 
 
 def show_home(db, entities, segments, visible_count, show_result, show_fact, ask, open_job):
-    heading('Quién paga y quién espera',
-            'Empresas, personas y evidencia para entender quién convierte la robótica en negocio.',
-            'Observatorio de robótica')
+    heading(t('Quién paga y quién espera'),
+            t('Empresas, personas y evidencia para entender quién convierte la robótica en negocio.'),
+            t('Observatorio de robótica'))
     companies = [e for e in entities if e.get('kind') == 'company' and e.get('segment')]
     people = ui_rows(db, "SELECT * FROM entities WHERE kind='person' ORDER BY name")
     jobs = ui_rows(db, "SELECT * FROM jobs WHERE kind='research' ORDER BY started DESC LIMIT 3")
-    coverage([('empresas', len(companies)), ('personas', len(people)),
-              ('cifras verificadas', visible_count), ('segmentos', len(segments)),
-              ('investigaciones', db.execute("SELECT COUNT(*) FROM jobs WHERE kind='research'").fetchone()[0])])
+    coverage([(t('empresas'), len(companies)), (t('personas'), len(people)), (t('cifras verificadas'), visible_count), (t('segmentos'), len(segments)), (t('investigaciones'), db.execute("SELECT COUNT(*) FROM jobs WHERE kind='research'").fetchone()[0])])
     st.divider()
     findings = json.loads((ROOT / 'data/findings.json').read_text())
     for i, finding in enumerate(findings):
@@ -130,40 +126,40 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
             WHERE e.name IN ({','.join('?' for _ in related)}) AND f.{VISIBLE.replace(' review', ' f.review')}
             ORDER BY f.id''', tuple(e['name'] for e in related)) if related else []
         with st.container(border=True):
-            st.markdown(f'<div class="finding-no">{i + 1:02d} / {escape(LABELS.get(finding["segment"], finding["segment"]))}</div>', unsafe_allow_html=True)
-            st.markdown(f'### {finding["title"]}')
-            if finding_supported(finding['body'], visible):
-                st.write(finding['body'])
-                st.caption('Conclusión de los entregables. Abajo, las cifras y fuentes que la sostienen.')
-                with st.expander(f'Fuentes verificadas relacionadas ({len(visible)})'):
+            st.markdown(t(f'<div class="finding-no">{t(i + 1):02d} / {t(escape(LABELS.get(finding['segment'], finding['segment'])))}</div>'), unsafe_allow_html=True)
+            st.markdown(t(f'### {t(tr_data(finding['title']))}'))
+            if finding_supported(tr_data(finding['body']), visible):
+                st.write(t(tr_data(finding['body'])))
+                st.caption(t('Conclusión de los entregables. Abajo, las cifras y fuentes que la sostienen.'))
+                with st.expander(t(f'{t('Fuentes verificadas relacionadas (')}{t(len(visible))})')):
                     for f in visible:
                         show_fact(f)
             else:
-                st.caption('La lectura espera evidencia verificada para mostrar todas sus cifras.')
+                st.caption(t('La lectura espera evidencia verificada para mostrar todas sus cifras.'))
             cols = st.columns(min(len(related), 3) + 1)
             for j, e in enumerate(related[:3]):
-                if cols[j].button(e['name'] + ' →', key=f'finding_company_{i}_{j}', type='tertiary'):
+                if cols[j].button(t(e['name'] + ' →'), key=f'finding_company_{i}_{j}', type='tertiary'):
                     st.session_state['_open_company'] = e['name']
                     st.rerun()
-            if cols[-1].button('Ver segmento →', key=f'finding_segment_{i}', type='tertiary'):
+            if cols[-1].button(t('Ver segmento →'), key=f'finding_segment_{i}', type='tertiary'):
                 st.session_state['panorama_segment'] = finding['segment']
                 st.session_state['_open_view'] = 'Panorama'
                 st.rerun()
     st.divider()
-    eyebrow('Pregunta al archivo')
+    eyebrow(t('Pregunta al archivo'))
     with st.form('home_ask'):
-        prompt = st.text_input('Una pregunta, con respuesta y citas', placeholder='¿Qué empresa tiene ingresos verificables?')
-        submitted = st.form_submit_button('Preguntar al Atlas', disabled=not ready(show_message=False), type='primary')
+        prompt = st.text_input(t('Una pregunta, con respuesta y citas'), placeholder=t('¿Qué empresa tiene ingresos verificables?'))
+        submitted = st.form_submit_button(t('Preguntar al Atlas'), disabled=not ready(show_message=False), type='primary')
     if submitted and prompt.strip() and ready():
         try:
-            with st.spinner('Buscando en la evidencia'):
+            with st.spinner(t('Buscando en la evidencia')):
                 st.session_state['home_result'] = ask(db, prompt)
         except Exception as exc:
-            st.error(f'No se pudo responder: {exc}')
+            st.error(t(f'{t('No se pudo responder: ')}{t(exc)}'))
     if st.session_state.get('home_result'):
         show_result(db, st.session_state['home_result'])
     st.divider()
-    eyebrow('Explorar por segmento')
+    eyebrow(t('Explorar por segmento'))
     for pair in [segments[i:i + 2] for i in range(0, len(segments), 2)]:
         cols = st.columns(2)
         for col, segment in zip(cols, pair):
@@ -180,34 +176,34 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
             summary = db.execute("SELECT summary FROM segment_summaries WHERE segment=? AND origin='sintesis'", (segment,)).fetchone()
             passed = db.execute("SELECT COUNT(*) FROM entities e JOIN grid g ON g.entity_id=e.id WHERE e.segment=? AND g.review!='rejected' AND g.verdict_class='pasa'", (segment,)).fetchone()[0]
             with col, st.container(border=True):
-                st.markdown(f'#### {LABELS.get(segment, segment)}')
-                st.caption(f'{len(members)} empresas · {count} cifras verificadas · {passed} pasan la rejilla')
+                st.markdown(t(f'#### {t(LABELS.get(segment, segment))}'))
+                st.caption(t(f'{t(len(members))}{t(' empresas · ')}{t(count)}{t(' cifras verificadas · ')}{t(passed)}{t(' pasan la rejilla')}'))
                 if summary:
                     excerpt = re.sub(r'\[f\d+\]', '', summary['summary']).strip().split('\n')[0]
-                    st.write(excerpt[:145] + ('...' if len(excerpt) > 145 else ''))
+                    st.write(t(excerpt[:145] + ('...' if len(excerpt) > 145 else '')))
                 else:
-                    st.caption('Síntesis pendiente. Abre el segmento para revisar sus fuentes.')
-                if st.button('Abrir panorama →', key='tile_' + segment, type='tertiary'):
+                    st.caption(t('Síntesis pendiente. Abre el segmento para revisar sus fuentes.'))
+                if st.button(t('Abrir panorama →'), key='tile_' + segment, type='tertiary'):
                     st.session_state['panorama_segment'] = segment
                     st.session_state['_open_view'] = 'Panorama'
                     st.rerun()
     st.divider()
-    eyebrow('Investigaciones recientes')
+    eyebrow(t('Investigaciones recientes'))
     if jobs:
         for job in jobs:
-            if st.button(job['prompt'], key='home_job_' + job['id'], type='tertiary'):
+            if st.button(t(job['prompt']), key='home_job_' + job['id'], type='tertiary'):
                 open_job(job['id'])
-            st.caption('Completada' if job['status'] == 'done' else 'En curso' if job['status'] == 'running' else 'No completada')
+            st.caption(t(t('Completada') if job['status'] == 'done' else t('En curso') if job['status'] == 'running' else t('No completada')))
     else:
-        st.info('Todavía no hay investigaciones guardadas.')
+        st.info(t('Todavía no hay investigaciones guardadas.'))
     st.divider()
-    eyebrow('Personas detrás de las empresas')
+    eyebrow(t('Personas detrás de las empresas'))
     if people:
         for person in people[:4]:
             person_card(person, 'home_person_' + str(person['id']))
     else:
-        st.info('Los perfiles aparecerán cuando se incorporen los participantes de la investigación.')
-    if st.button('Explorar personas →', key='go_people'):
+        st.info(t('Los perfiles aparecerán cuando se incorporen los participantes de la investigación.'))
+    if st.button(t('Explorar personas →'), key='go_people'):
         st.session_state['_open_view'] = 'Personas'
         st.rerun()
 
@@ -238,22 +234,22 @@ def ego_figure(person, relations):
 def show_people(db, show_fact):
     people = ui_rows(db, "SELECT * FROM entities WHERE kind='person' ORDER BY name")
     if not people:
-        heading('Personas', 'Los perfiles se publicarán cuando sus datos y relaciones estén cargados.', 'Directorio')
-        st.info('Todavía no hay personas en el archivo.')
+        heading(t('Personas'), t('Los perfiles se publicarán cuando sus datos y relaciones estén cargados.'), t('Directorio'))
+        st.info(t('Todavía no hay personas en el archivo.'))
         return
     selected = st.session_state.get('person')
     if selected and any(p['name'] == selected for p in people):
         person = next(p for p in people if p['name'] == selected)
-        if st.button('← Volver a personas', key='people_back'):
+        if st.button(t('← Volver a personas'), key='people_back'):
             st.session_state.pop('person', None)
             st.rerun()
-        eyebrow('Perfil de persona')
-        heading(person['name'], ' · '.join(x for x in (person['role'], person['affiliation']) if x))
+        eyebrow(t('Perfil de persona'))
+        heading(t(person['name']), t(' · '.join((x for x in (tr_data(person['role']), tr_data(person['affiliation'])) if x))))
         if person['bio']:
-            st.write(person['bio'])
+            st.write(t(tr_data(person['bio'])))
         if person['influence']:
-            st.markdown('#### Influencia')
-            st.write(person['influence'])
+            st.markdown(t('#### Influencia'))
+            st.write(t(tr_data(person['influence'])))
         facts = ui_rows(db, 'SELECT * FROM facts WHERE entity_id=? ORDER BY id', (person['id'],))
         good = [f for f in facts if f['verification'] in ('verified', 'internal_source') and f['review'] != 'rejected']
         highlights = [f for f in good if f['field'] in {'h_index', 'citations', 'papers', 'companies_founded', 'capital_raised_by_companies_musd'}]
@@ -273,62 +269,62 @@ def show_people(db, show_fact):
         if founded and not any(f['field'] == 'companies_founded' for f in highlights):
             kpis.append(('Empresas fundadas', str(len({r['other_id'] for r in founded}))))
         if capital_facts and not any(f['field'] == 'capital_raised_by_companies_musd' for f in highlights):
-            kpis.append(('Capital de sus empresas', f'{sum(float(f["value"]) for f in capital_facts):,.0f} millones de dólares'))
+            kpis.append(('Capital de sus empresas', f'{sum((float(f['value']) for f in capital_facts)):,.0f}{t(' millones de dólares')}'))
         if kpis:
             coverage(kpis)
-            with st.expander('Fuentes de los indicadores'):
+            with st.expander(t('Fuentes de los indicadores')):
                 for f in highlights + capital_facts:
                     show_fact(f)
                 for company in founded:
-                    st.write(f'{display_relation(company["type"])}: {company["name"]}')
-        st.markdown('#### Empresas que fundó o dirige')
+                    st.write(t(f'{t(display_relation(company['type']))}: {company['name']}'))
+        st.markdown(t('#### Empresas que fundó o dirige'))
         if companies:
             for company in companies:
                 with st.container(border=True):
-                    st.markdown(f'**{company["name"]}** · {display_relation(company["type"])}')
+                    st.markdown(t(f'**{company['name']}** · {t(display_relation(company['type']))}'))
                     if company['outcome']:
-                        st.caption('Resultado: ' + company['outcome'])
+                        st.caption(t(t('Resultado: ') + tr_data(company['outcome'])))
                     figures = ui_rows(db, f'SELECT * FROM facts WHERE entity_id=? AND {VISIBLE} ORDER BY id LIMIT 4', (company['other_id'],))
                     for f in figures:
-                        st.caption(fact_summary(f) + f' · [f{f["id"]}]')
+                        st.caption(t(fact_summary(f) + f' · [f{t(f['id'])}]'))
                     if figures:
-                        with st.expander('Ver fuentes de la empresa'):
+                        with st.expander(t('Ver fuentes de la empresa')):
                             for f in figures:
                                 show_fact(f)
                     if not company.get('segment'):
-                        st.caption('Sin ficha propia todavía: se conoce solo por esta relación.')
-                    elif st.button('Abrir empresa →', key='person_company_' + str(company['other_id'])):
+                        st.caption(t('Sin ficha propia todavía: se conoce solo por esta relación.'))
+                    elif st.button(t('Abrir empresa →'), key='person_company_' + str(company['other_id'])):
                         st.session_state['_open_company'] = company['name']
                         st.rerun()
         else:
-            st.caption('No hay empresas fundadas o dirigidas con relación documentada.')
+            st.caption(t('No hay empresas fundadas o dirigidas con relación documentada.'))
         for kind, title in [('actor', 'Universidades y fondos'), ('event', 'Eventos')]:
             related = [r for r in relations if r['kind'] == kind]
             if related:
-                st.markdown('#### ' + title)
+                st.markdown(t('#### ' + t(title)))
                 for r in related:
-                    st.write(f'{display_relation(r["type"])}: {r["name"]}')
+                    st.write(t(f'{t(display_relation(r['type']))}: {r['name']}'))
         if relations:
-            st.markdown('#### Red de relaciones')
-            st.plotly_chart(ego_figure(person, relations[:12]), width='stretch', key='ego_' + str(person['id']))
-        st.markdown('#### Evidencia de la persona')
+            st.markdown(t('#### Red de relaciones'))
+            st.plotly_chart(display_figure(ego_figure(person, relations[:12])), width='stretch', key='ego_' + str(person['id']))
+        st.markdown(t('#### Evidencia de la persona'))
         if good:
             for f in good:
                 show_fact(f)
         else:
-            st.info('Todavía no hay cifras verificadas para esta persona.')
+            st.info(t('Todavía no hay cifras verificadas para esta persona.'))
         bad = [f for f in facts if f not in good]
         if bad:
-            with st.expander(f'No pasó la verificación ({len(bad)})'):
+            with st.expander(t(f'{t('No pasó la verificación (')}{t(len(bad))})')):
                 for f in bad:
                     show_fact(f)
         return
-    heading('Personas que mueven la robótica', 'Fundadores, directivos e investigadores conectados con empresas y eventos.', 'Directorio de personas')
+    heading(t('Personas que mueven la robótica'), t('Fundadores, directivos e investigadores conectados con empresas y eventos.'), t('Directorio de personas'))
     events = person_events(db, people)
-    choice = st.selectbox('Filtrar por evento', ['Todos los eventos'] + events)
+    choice = st.selectbox(t('Filtrar por evento'), ['Todos los eventos'] + events, format_func=localized_format())
     if choice != 'Todos los eventos':
         people = [p for p in people if any(r['kind'] == 'event' and r['name'] == choice for r in visible_relations(db, p['id']))]
-    st.caption(f'{len(people)} personas')
+    st.caption(t(f'{t(len(people))}{t(' personas')}'))
     for pair in [people[i:i + 2] for i in range(0, len(people), 2)]:
         cols = st.columns(2)
         for col, person in zip(cols, pair):

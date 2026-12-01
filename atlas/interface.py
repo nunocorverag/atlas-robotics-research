@@ -6,35 +6,35 @@ import re
 from zoneinfo import ZoneInfo
 
 import streamlit as st
+from atlas.i18n import t, language
 
 
 def apply_style():
     css = (Path(__file__).with_name('interface.css')).read_text()
-    st.markdown(f'<style>{css}</style>', unsafe_allow_html=True)
+    st.markdown(t(f'<style>{t(css)}</style>'), unsafe_allow_html=True)
 
 
 def eyebrow(text):
-    st.markdown(f'<div class="eyebrow">{escape(text)}</div>', unsafe_allow_html=True)
+    st.markdown(t(f'<div class="eyebrow">{t(escape(text))}</div>'), unsafe_allow_html=True)
 
 
 def heading(title, description=None, section=None):
     if section:
-        eyebrow(section)
-    st.title(title)
+        eyebrow(t(section))
+    st.title(t(title))
     if description:
-        st.markdown(f'<p class="page-deck">{escape(description)}</p>', unsafe_allow_html=True)
+        st.markdown(t(f'<p class="page-deck">{t(escape(t(description)))}</p>'), unsafe_allow_html=True)
 
 
 def masthead(page, count, segments):
     st.markdown(
-        f'<div class="masthead"><span>ATLAS / {escape(page.upper())}</span>'
-        f'<span>{count} empresas <i>·</i> {segments} segmentos</span></div>',
+        t(f'<div class="masthead"><span>ATLAS / {t(escape(t(page).upper()))}</span><span>{t(count)}{t(' empresas <i>·</i> ')}{t(segments)} {t('segmentos')}</span></div>'),
         unsafe_allow_html=True)
 
 
 def date_label(value):
     if not value:
-        return 'Sin fecha'
+        return t('Sin fecha')
     try:
         return datetime.fromisoformat(value).astimezone(ZoneInfo('America/Mexico_City')).strftime('%d.%m.%Y · %H:%M')
     except ValueError:
@@ -48,17 +48,15 @@ def job_stamp(job):
     status = job['status']
     kind = {'research': 'Investigación', 'analysis': 'Informe', 'evaluation': 'Evaluación de idea'}.get(job['kind'], 'Consulta')
     st.markdown(
-        f'<div class="job-stamp"><span class="status {escape(status)}">'
-        f'{escape(JOB_STATUS.get(status, status))}</span>'
-        f'<span>{kind}</span><span>{escape(date_label(job["started"]))}</span></div>',
+        t(f'<div class="job-stamp"><span class="status {t(escape(status))}">{t(escape(JOB_STATUS.get(status, status)))}</span><span>{t(kind)}</span><span>{t(escape(date_label(job['started'])))}</span></div>'),
         unsafe_allow_html=True)
 
 
 def coverage(items):
     """Small, accessible counts instead of repeated full-width KPI cards."""
-    content = ''.join(f'<div><strong>{escape(str(value))}</strong><span>{escape(label)}</span></div>'
+    content = ''.join(f'<div><strong>{escape(str(value))}</strong><span>{escape(t(label))}</span></div>'
                       for label, value in items)
-    st.markdown(f'<div class="coverage">{content}</div>', unsafe_allow_html=True)
+    st.markdown(t(f'<div class="coverage">{t(content)}</div>'), unsafe_allow_html=True)
 
 
 FIELD_LABELS = {
@@ -123,14 +121,15 @@ WORDS = {
 
 
 def unit_label(unit):
-    return UNIT_LABELS.get(unit, str(unit or '').replace('_', ' '))
+    return t(UNIT_LABELS.get(unit, str(unit or '').replace('_', ' ')))
 
 
 def field_label(field):
     if field in FIELD_LABELS:
-        return FIELD_LABELS[field]
+        return t(FIELD_LABELS[field])
     clean = re.sub(r'_(?:musd|mcny|mkrw|meur|mhkd|mchf|mxn|usd|cny|eur|krw|pct)(?=_|$)', '', field or '')
     clean = re.sub(r'_\d{4}$', '', clean)
     if clean in FIELD_LABELS:
-        return FIELD_LABELS[clean]
-    return ' '.join(WORDS.get(word, word) for word in clean.split('_')).capitalize()
+        return t(FIELD_LABELS[clean])
+    return (' '.join(clean.split('_')) if language() == 'en' else
+            ' '.join(WORDS.get(word, word) for word in clean.split('_'))).capitalize()

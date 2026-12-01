@@ -10,6 +10,7 @@ import json
 import re
 import uuid
 
+from .i18n import model_language
 from .config import load
 from .context import FACT_SELECT, cited_fact_ids, conversation_context, job_chain, scoped_facts, segment_for_job
 from .models import ResearchBackend, answer, gemini, RUNTIME
@@ -94,7 +95,7 @@ def profiles(db, question, limit=12):
     return lines
 
 
-def grounded(db, question, model=answer, parent_job_id=None):
+def grounded(db, question, model=answer, parent_job_id=None, lang='es'):
     facts = scoped_facts(db, job_id=parent_job_id) if parent_job_id else relevant(db, question)
     facts = facts[-80:]
     history = conversation_context(db, parent_job_id) if parent_job_id else ''
@@ -108,19 +109,19 @@ def grounded(db, question, model=answer, parent_job_id=None):
         'hagas cuentas que no estén en los hechos. No uses rayas largas.\n\n'
         f'Conversación previa (no es evidencia):\n{history}\n\nPregunta: {question}\n\nHechos:\n{context}'
     )
-    result = model(prompt)
+    result = model(model_language(prompt, lang))
     bad = unsupported_numbers(result, facts)
     return {'answer': result, 'unsupported_numbers': bad, 'facts': facts,
             'unsupported_citations': sorted(cited_fact_ids(result) - {f['id'] for f in facts})}
 
 
-def ask(db, question, deep=False, backend=None, model=answer, parent_job_id=None):
+def ask(db, question, deep=False, backend=None, model=answer, parent_job_id=None, lang='es'):
     if backend == 'gemini':
         model = gemini
     selected = 'gemini' if backend == 'gemini' else (RUNTIME.get() or {}).get('default', 'ollama')
     jid = start(db, 'ask', question, selected, parent_job_id)
     try:
-        result = grounded(db, question, model, parent_job_id)
+        result = grounded(db, question, model, parent_job_id, lang)
         result['job'] = jid
         for f in result['facts']:
             db.execute('INSERT OR IGNORE INTO job_facts VALUES(?,?)', (jid, f['id']))

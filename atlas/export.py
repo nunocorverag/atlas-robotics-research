@@ -1,8 +1,10 @@
 """Portable JSON and offline map exports."""
+import hashlib
 import json
 from pathlib import Path
 
-from .map_template import TEMPLATE
+from .map_template import localized_template
+from .i18n import TRANSLATIONS, load_translations
 from .context import cited_fact_ids
 from .store import ROOT, VISIBLE, find_entity, rows
 
@@ -58,7 +60,7 @@ def _capital(facts):
     return max(values) if values else None
 
 
-def export_map(db, path=ROOT / 'map.html'):
+def export_map(db, path=ROOT / 'map.html', lang='en'):
     entities = rows(db, 'SELECT * FROM entities ORDER BY name')
     facts = rows(db, f'SELECT * FROM facts WHERE {VISIBLE} ORDER BY id')
     voices = rows(db, f'SELECT * FROM voices WHERE {VISIBLE} ORDER BY id')
@@ -153,9 +155,34 @@ def export_map(db, path=ROOT / 'map.html'):
         'verified': sum(1 for f in facts if f['verification'] == 'verified'),
     }
     d3 = (ROOT / 'vendor/d3.v7.min.js').read_text()
+    if lang == 'en':
+        overlay = load_translations()
+        def prose(text):
+            if not isinstance(text, str):
+                return text
+            key = hashlib.sha1(text.strip().encode()).hexdigest()[:16]
+            return overlay.get(key, TRANSLATIONS.get(text, text))
+        def localize(node):
+            for key, value in node.items():
+                if key in {'quote', 'url', 'source_url', 'id', 'eid', 'name', 'segment',
+                           'kind', 'layer', 'type', 'verdict_class', 'method_ids', 'target'}:
+                    continue
+                if isinstance(value, dict):
+                    localize(value)
+                elif isinstance(value, list):
+                    for item in value:
+                        if isinstance(item, dict):
+                            localize(item)
+                    if key in {'gaps', 'summaries'}:
+                        node[key] = [prose(item) for item in value]
+                elif isinstance(value, str):
+                    node[key] = prose(value)
+        for node in nodes:
+            localize(node)
+        methods = {key: prose(value) for key, value in methods.items()}
     payload = json.dumps({'nodes': nodes, 'links': links, 'methods': methods,
                           'panel_event': panel_events[0] if panel_events else None,
                           'stats': stats}, ensure_ascii=False).replace('</', '<\\/')
-    html = TEMPLATE.replace('/*__D3__*/', d3).replace('/*__DATA__*/', payload)
+    html = localized_template(lang).replace('/*__D3__*/', d3).replace('/*__DATA__*/', payload)
     Path(path).write_text(html)
     return path

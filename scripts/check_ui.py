@@ -51,7 +51,9 @@ with TemporaryDirectory() as tmp:
     def fake_ask(db, question, **kwargs):
         return real_ask(db, question, model=lambda p: 'No hay dato en la base para cerrar el retorno de inversión.', **kwargs)
     with patch.object(store,'connect',lambda:real_connect(path)), patch.object(pipeline,'ask',fake_ask):
-        at=AppTest.from_file(str(ROOT / 'app.py'),default_timeout=30).run()
+        at=AppTest.from_file(str(ROOT / 'app.py'),default_timeout=30)
+        at.query_params['lang'] = 'es'
+        at.run()
         for page in at.sidebar.radio[0].options:
             at.sidebar.radio[0].set_value(page).run()
             assert not at.exception, (page,[(x.message) for x in at.exception])
@@ -138,7 +140,9 @@ with TemporaryDirectory() as tmp:
         print('PASS Panorama -> job -> followup -> parent, persisted in isolated database')
         # Landing-page navigation buttons must switch pages without touching the radio after it exists.
         for prefix, target in (('Ver segmento', 'Panorama'), ('Explorar personas', 'Personas'), ('Abrir panorama', 'Panorama')):
-            nav = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30).run()
+            nav = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30)
+            nav.query_params['lang'] = 'es'
+            nav.run()
             button = next((b for b in nav.button if b.label.startswith(prefix)), None)
             if button is None:
                 continue
@@ -147,7 +151,9 @@ with TemporaryDirectory() as tmp:
             assert nav.sidebar.radio[0].value == target, (prefix, nav.sidebar.radio[0].value)
         print('PASS Inicio navigation buttons')
         # Every preloaded comparison must fill the company picker (a precedence bug once crashed this).
-        comp = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30).run()
+        comp = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30)
+        comp.query_params['lang'] = 'es'
+        comp.run()
         comp.sidebar.radio[0].set_value('Comparar').run()
         quick = next(s for s in comp.selectbox if s.label == 'Comparaciones frecuentes')
         for option in quick.options[1:]:

@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
+from .i18n import model_language
 from .config import load
 from .interface import field_label
 from .context import FACT_SELECT, cited_fact_ids
@@ -406,7 +407,7 @@ def low_quality(data, scope, facts):
     return not rows_match or label_only or (bool(facts) and not cited_fact_ids('\n'.join(narrative)))
 
 
-def analyze(db, request, backend='claude', segment=None, companies=None, writer=None, output_dir=None):
+def analyze(db, request, backend='claude', segment=None, companies=None, writer=None, output_dir=None, lang='es'):
     jid = start(db, 'analysis', request, backend)
     try:
         scope = resolve_scope(db, request, segment, companies)
@@ -416,6 +417,7 @@ def analyze(db, request, backend='claude', segment=None, companies=None, writer=
         prompt = (RULES + '\nDevuelve JSON según el esquema. El alcance exacto son estas empresas: ' +
                   ', '.join(e['name'] for e in scope) + '. Una fila por empresa. 3 a 6 partes, 2 párrafos de apertura.\n\n' + pack)
         def generate(text):
+            text = model_language(text, lang)
             if writer:
                 return writer(text, ANALYSIS_SCHEMA)
             if backend == 'ollama':
@@ -447,6 +449,7 @@ def analyze(db, request, backend='claude', segment=None, companies=None, writer=
             repair_prompt = (REPAIR_RULES + '\nTipo de texto: ' + kind + '. Reescribe solo este texto y responde JSON {"text":"..."}. '
                              'Quita o cita cada cifra marcada; no agregues cifras nuevas sin [fID]. '
                              'Errores: ' + json.dumps(errors, ensure_ascii=False) + '\nTexto: ' + text + '\nEvidencia:\n' + pack)
+            repair_prompt = model_language(repair_prompt, lang)
             if writer:
                 return writer(repair_prompt, {'type': 'object', 'properties': {'text': {'type': 'string'}}, 'required': ['text'], 'additionalProperties': False})['text']
             if backend == 'ollama':
