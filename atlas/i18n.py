@@ -553,6 +553,7 @@ TRANSLATIONS = {
     'Rentar': 'Rent',
     'Comprar': 'Buy',
     'Efectivo acumulado por robot, USD': 'Cumulative cash per robot, USD',
+    'Demasiados intentos con códigos no válidos. La entrada de códigos está bloqueada por ahora; la base se puede consultar libremente.': 'Too many invalid code attempts. Code entry is locked for now; the database can still be browsed freely.',
     'Las consultas con modelo requieren un código de acceso. La base se puede consultar libremente.': 'Model queries require an access code. You can browse the database freely.',
     'Este código ha agotado sus consultas.': 'This code has used all its queries.',
     'Se alcanzó el límite diario de consultas. Intenta mañana.': 'The daily query limit was reached. Try again tomorrow.',

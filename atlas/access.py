@@ -102,3 +102,44 @@ class AccessBudget:
                 raise RuntimeError(reason)
             db.execute('INSERT INTO model_usage VALUES (?,?,1) ON CONFLICT(code_hash,utc_day) DO UPDATE SET calls=calls+1',
                        (self.identity, day))
+
+
+MAX_SESSION_FAILURES = 5
+MAX_DAILY_FAILURES = 30
+LOCKED = ('Demasiados intentos con códigos no válidos. '
+          'La entrada de códigos está bloqueada por ahora; la base se puede consultar libremente.')
+
+
+class FailedAttempts:
+    """Count failed code entries per UTC day across all sessions, storing no code text."""
+
+    def __init__(self, path=None, daily_limit=MAX_DAILY_FAILURES):
+        self.path = path if path is not None else ROOT / 'data/model_usage.db'
+        self.daily_limit = daily_limit
+
+    @contextmanager
+    def _connect(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        db = sqlite3.connect(self.path, timeout=10)
+        db.execute('CREATE TABLE IF NOT EXISTS failed_codes (utc_day TEXT PRIMARY KEY, failures INTEGER NOT NULL)')
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    def _day(self):
+        return datetime.now(timezone.utc).date().isoformat()
+
+    def count(self):
+        with self._connect() as db:
+            row = db.execute('SELECT failures FROM failed_codes WHERE utc_day=?', (self._day(),)).fetchone()
+        return row[0] if row else 0
+
+    def record(self):
+        with self._connect() as db:
+            db.execute('INSERT INTO failed_codes VALUES (?,1) ON CONFLICT(utc_day) DO UPDATE SET failures=failures+1',
+                       (self._day(),))
+
+    def locked(self):
+        return self.count() >= self.daily_limit

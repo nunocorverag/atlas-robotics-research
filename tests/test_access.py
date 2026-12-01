@@ -138,3 +138,23 @@ def test_local_mode_bypasses_access_and_cloud_requires_it():
             assert ui.sidebar.text_input.call_args.kwargs['type'] == 'password'
         finally:
             RUNTIME.set(None)
+
+
+def test_failed_attempts_lock_after_daily_limit():
+    from atlas.access import FailedAttempts
+    with TemporaryDirectory() as tmp:
+        attempts = FailedAttempts(path=Path(tmp) / 'usage.db', daily_limit=3)
+        assert not attempts.locked()
+        for _ in range(3):
+            attempts.record()
+        assert attempts.count() == 3
+        assert attempts.locked()
+
+
+def test_failed_attempts_store_no_code_text():
+    from atlas.access import FailedAttempts
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp) / 'usage.db'
+        FailedAttempts(path=path).record()
+        rows = sqlite3.connect(path).execute('SELECT * FROM failed_codes').fetchall()
+        assert len(rows) == 1 and len(rows[0]) == 2

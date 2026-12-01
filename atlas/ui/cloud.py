@@ -1,5 +1,7 @@
 """Runtime availability and private cloud model configuration for the UI."""
+import hashlib
 import os
+import time
 import shutil
 from urllib.request import urlopen
 
@@ -7,7 +9,7 @@ import streamlit as st
 from atlas.i18n import localized_format, t
 
 from atlas.models import MODEL_UNAVAILABLE, RUNTIME
-from atlas.access import AccessBudget, access_codes, daily_cap
+from atlas.access import LOCKED, MAX_SESSION_FAILURES, AccessBudget, FailedAttempts, access_codes, daily_cap
 
 
 @st.cache_data(ttl=60, show_spinner=False)
@@ -31,8 +33,24 @@ def configure():
     local = local_backends()
     budget = None
     if not local:
-        code = st.sidebar.text_input(t('Código de acceso'), type='password')
+        failures = FailedAttempts()
+        session_failures = st.session_state.get('code_failures', 0)
+        session_failures = session_failures if isinstance(session_failures, int) else 0
+        locked = session_failures >= MAX_SESSION_FAILURES or failures.locked()
+        code = st.sidebar.text_input(t('Código de acceso'), type='password', disabled=locked)
+        if locked:
+            code = st.session_state.get('valid_code', '')
         budget = AccessBudget(code, access_codes(secrets), daily_cap(secrets))
+        if code and budget.name is None and not locked and st.session_state.get('last_failed_code') != hashlib.sha256(code.encode()).hexdigest():
+            # Count each distinct wrong code once and slow down repeated guessing.
+            st.session_state['last_failed_code'] = hashlib.sha256(code.encode()).hexdigest()
+            st.session_state['code_failures'] = session_failures + 1
+            failures.record()
+            time.sleep(2)
+        if budget.name is not None:
+            st.session_state['valid_code'] = code
+        if locked and budget.name is None:
+            st.sidebar.warning(t(LOCKED))
         if budget.name is not None:
             st.sidebar.write(t(f'{t('Hola, ')}{t(budget.name)}{t(': te quedan ')}{t(budget.remaining)}{t(' consultas')}'))
         reason = budget.reason()
