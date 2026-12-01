@@ -4,6 +4,8 @@ Atlas is a Streamlit and SQLite research platform for comparing robotics busines
 
 The research question is: **who pays for a robotics business, and who finances the wait before repeat customer revenue can sustain it?** Atlas connects company cases, sourced figures, public industry participants, and a four-question screening grid. The interface and research records are in Spanish. This documentation is in English.
 
+**Live app:** https://atlas-robotics.streamlit.app (read-only for visitors; model features need an access code). **Paper release:** tag [`v1.0-paper`](https://github.com/nunocorverag/atlas-robotics-research/tree/v1.0-paper).
+
 ![Spanish overview of Atlas](docs/screenshots/inicio_1500.png)
 
 ![Company profile and evidence](docs/screenshots/empresa_boston_dynamics_1500.png)
