@@ -1,7 +1,8 @@
 {
  "_meta": {
   "date": "2026-12-01",
-  "rules": "pass only if all four questions pass; does not pass requires contradicting evidence; partial when a plausible repeated transaction has support but conditions remain; insufficient evidence otherwise. Outcome recorded separately."
+  "rules": "pass only if all four questions pass; does not pass requires contradicting evidence; partial when a plausible repeated transaction has support but conditions remain; insufficient evidence otherwise. Outcome recorded separately.",
+  "consistency_pass": "Second pass on 2026-12-01: Unitree repeated sale set to partial (volume without documented repeat buyers) and Universal Robots substitute set to partial (substitute named, no contradicting comparison)."
  },
  "records": [
   {
@@ -1838,8 +1839,8 @@
      "reason": "Universities and research centers bought while the product matured (notes), and the company moved from a 2023 net loss of 11.15 MCNY [f131] to a 2025 net profit of 278 MCNY [f59]."
     },
     "q2": {
-     "class": "pass",
-     "reason": "Cumulative quadruped sales passed 33,000 units [f136] and 5,500 humanoids shipped in 2025 [f135]; revenue rose from 159.1 to 392.8 to 1,699.3 million yuan between 2023 and 2025 (primary filing). Research and education buyers account for 73.6% of humanoid revenue [f137]."
+     "class": "partial",
+     "reason": "Cumulative quadruped sales passed 33,000 units [f136] and 5,500 humanoids shipped in 2025 [f135], and revenue rose from 159.1 to 392.8 to 1,699.3 million yuan between 2023 and 2025 (primary filing); this shows volume, but no fact documents the same buyers purchasing again."
     },
     "q3": {
      "class": "partial",
@@ -2172,8 +2173,8 @@
      "reason": "No evidence in the file on repeat purchases, fleet growth or recurring service."
     },
     "q3": {
-     "class": "does not pass",
-     "reason": "The stored answer says a cheaper Chinese arm that does enough is the substitute, and nothing in the file shows UR beating it (notes)."
+     "class": "partial",
+     "reason": "The substitute is identified as cheaper Chinese collaborative arms that do enough for the task (notes), but no stored same-task comparison shows whether UR is better or worse."
     },
     "q4": {
      "class": "does not pass",

@@ -81,7 +81,7 @@ Run the following from a clean checkout. It restores into a temporary SQLite dat
 python scripts/reproduce.py
 ```
 
-Exact output on `main` (tag `v1.2-reviewed`, after the full manual review of December 1, 2026):
+Exact output on `main` (tag `v1.3-reviewed`, after the full manual review and consistency pass of December 1, 2026):
 
 ```text
 Snapshot date: 2026-11-30
@@ -103,7 +103,7 @@ Counting rules are implemented in `atlas/reproduce.py`:
 
 - Company records have `entities.kind = 'company'`. Of 107 records, 89 have a nonempty research segment; the other 18 are related companies without a segment. People, institutions classified as actors, and events are excluded.
 - Segments are distinct nonempty segment values among company records. The snapshot contains 15, including construction. The older static segment list in the importer is not the denominator.
-- Grid totals count company rows whose review is not rejected. Spanish classes map to pass (`pasa`), partial (`parcial`), fail (`no pasa`), and insufficient (`sin base`). There are 90 stored grid rows, but one belongs to an actor; the company total is 89. Since tag `v1.2-reviewed` every profile is manually reviewed; the totals still describe research judgments, not independently validated outcomes.
+- Grid totals count company rows whose review is not rejected. Spanish classes map to pass (`pasa`), partial (`parcial`), fail (`no pasa`), and insufficient (`sin base`). There are 90 stored grid rows, but one belongs to an actor; the company total is 89. Since tag `v1.3-reviewed` every profile is manually reviewed; the totals still describe research judgments, not independently validated outcomes.
 - Gross-margin coverage counts distinct companies with a `gross_margin_pct` fact. The evidence-visible version additionally requires verification to be `verified` or `internal_source`, and review not to be `rejected`. Coverage is not an average margin, and a product price does not establish gross margin.
 
 Older working counts of 81 companies at week 9 and 73 later cannot be reconciled to a dated archived dataset in this release. The code normalizes company names and aliases, and separates entity kinds and segmented companies, so scope and deduplication can affect counts. There is no retained change log proving which changes caused those two historical counts. They must not be substituted for the release results above. `data/cases.json` is a separate 37-case legacy input retained for tests and the original economic views; importing it alone does not reproduce the current research base.

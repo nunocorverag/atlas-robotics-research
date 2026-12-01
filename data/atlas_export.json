@@ -10143,7 +10143,7 @@
     {
       "entity_id": 5,
       "q1_plazo": "Pass. Universities and research centers bought while the product matured (notes), and the company moved from a 2023 net loss of 11.15 MCNY [f131] to a 2025 net profit of 278 MCNY [f59].",
-      "q2_venta_repetida": "Pass. Cumulative quadruped sales passed 33,000 units [f136] and 5,500 humanoids shipped in 2025 [f135]; revenue rose from 159.1 to 392.8 to 1,699.3 million yuan between 2023 and 2025 (primary filing). Research and education buyers account for 73.6% of humanoid revenue [f137].",
+      "q2_venta_repetida": "Partial. Cumulative quadruped sales passed 33,000 units [f136] and 5,500 humanoids shipped in 2025 [f135], and revenue rose from 159.1 to 392.8 to 1,699.3 million yuan between 2023 and 2025 (primary filing); this shows volume, but no fact documents the same buyers purchasing again.",
       "q3_sustituto": "Partial. Entry prices of 1,600 USD [f55] against higher street prices up to 4,500 USD [f192] and a reported 70% quadruped share [f197] suggest it beats alternatives on price, but the file names no substitute or same-task comparison; security flaws were acknowledged [v17].",
       "verdict": "Repeated sales and margin are supported, but the substitute question is not resolved by direct comparison, so it cannot be a full pass. Outcome: independent.",
       "origin": "manual_review_2026-12-01",
@@ -10375,7 +10375,7 @@
       "entity_id": 26,
       "q1_plazo": "Pass. Gross result turned positive in 2010 and the first full profitable year was 2011, after about USD 2M of capital over two years (notes).",
       "q2_venta_repetida": "Insufficient evidence. No evidence in the file on repeat purchases, fleet growth or recurring service.",
-      "q3_sustituto": "Does not pass. The stored answer says a cheaper Chinese arm that does enough is the substitute, and nothing in the file shows UR beating it (notes).",
+      "q3_sustituto": "Partial. The substitute is identified as cheaper Chinese collaborative arms that do enough for the task (notes), but no stored same-task comparison shows whether UR is better or worse.",
       "verdict": "Early self-support was real [f42], but a cheaper substitute and falling margin with segment losses contradict durable coverage. Outcome: division of a larger company.",
       "origin": "manual_review_2026-12-01",
       "review": "approved",
