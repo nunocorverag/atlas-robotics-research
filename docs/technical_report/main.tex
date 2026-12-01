@@ -191,14 +191,14 @@ Not every apparent link has a declared SQLite foreign key. For example, the sche
 
 \chapter{Evidence pipeline}
 \section{Ingestion and preservation}
-\src{atlas/store.py}{import_legacy()} reads \code{data/cases.json} and \code{data/methods.json}. It maps historical numerical fields into facts, records weekly-report provenance, and marks those records \code{internal_source} and \code{approved}. This is an inheritance rule, not a fresh independent source verification. Historical grid rows are inserted without overwriting an existing row.
+\src{atlas/store.py}{import_legacy()} reads \code{data/cases.json} and \code{data/methods.json}. It maps historical numerical fields into facts, records internal-document provenance, and marks those records \code{internal_source} and \code{approved}. This is an inheritance rule, not a fresh independent source verification. Historical grid rows are inserted without overwriting an existing row.
 
 \code{import_inbox()} reads JSON batches from the inbox root and its jobs directory. \code{import_batch()} resolves entities, inserts facts, links products and relations, and retains summaries, voices, and gaps. New web facts start unverified and pending. The import approval flag changes review status; it does not manufacture successful verification. For an existing job, imported or reused fact IDs are added to \code{job_facts}. Raw inputs are preserved while an older broad software classification can be mapped to the narrower vision segment.
 
 \src{atlas/pipeline.py}{research()} creates a persistent job, obtains a plan, collects one structured batch per selected entity, and records individual failures. It saves a new raw JSON file using exclusive creation, imports successful batches, and verifies evidence belonging to that job. An empty plan or failure of every entity produces a failed job. Partial success retains named gaps. This behavior avoids equating the existence of a log with a successful investigation.
 
 \section{Source layers}
-The archive separates \code{registro} for filings and registry material, \code{empresa} for company claims, \code{prensa} for reporting, \code{analista} for analysis, \code{operador} for operational perspectives, and \code{entregable} for weekly deliverables. A deployment story can support a reported use case without supporting profitability. A funding announcement establishes neither margin nor customer renewal. A source layer describes provenance, not a universal credibility score.
+The archive separates \code{registro} for filings and registry material, \code{empresa} for company claims, \code{prensa} for reporting, \code{analista} for analysis, \code{operador} for operational perspectives, and \code{entregable} for internal research documents. A deployment story can support a reported use case without supporting profitability. A funding announcement establishes neither margin nor customer renewal. A source layer describes provenance, not a universal credibility score.
 
 \section{Literal quotation and number checks}
 \src{atlas/verify.py}{normalize()} removes markup, unescapes entities, folds case and accents, normalizes certain thousands separators, and collapses punctuation and whitespace. \code{page_text()} removes scripts, styles, and other non-content elements. \code{quote_matches()} requires the complete normalized quotation with word boundaries. It does not use approximate sentence similarity.
@@ -213,7 +213,7 @@ The archive separates \code{registro} for filings and registry material, \code{e
 \toprule State & Interpretation in \code{verify_item()} & Visible\\\midrule\endfirsthead
 \toprule State & Interpretation & Visible\\\midrule\endhead
 \code{verified} & Normalized quote found; numeric value supported within the quotation when numeric. & Yes\\
-\code{internal_source} & Non-web legacy source retained from a weekly deliverable. & Yes\\
+\code{internal_source} & Non-web legacy source retained from an internal research document. & Yes\\
 \code{number_on_page} & Number found on a retrieved page but literal quotation absent. & No\\
 \code{derived} & A derivation is declared and its input quote is found; arithmetic has not been validated. & No\\
 \code{number_not_in_quote} & Quote found but the required numeric value is absent. & No\\
