@@ -34,14 +34,14 @@ def main():
     radar_classify=sub.add_parser('radar-classify');radar_classify.add_argument('--cohort');radar_classify.add_argument('--backend',choices=['ollama','claude','gemini'],default='ollama')
     radar=sub.add_parser('radar');radar.add_argument('--cohort')
     rerend=sub.add_parser('evaluate-render');rerend.add_argument('id',type=int)
-    evaluation=sub.add_parser('evaluate');evaluation.add_argument('idea');evaluation.add_argument('--backend',choices=['claude','codex','ollama','gemini'],default='claude')
+    evaluation=sub.add_parser('evaluate');evaluation.add_argument('idea');evaluation.add_argument('--backend',choices=['claude','codex','ollama','gemini'],default='claude');evaluation.add_argument('--lang',choices=['en','es'],default='en')
     args=p.parse_args()
     with connect() as db:
         if args.command=='radar-import': print(import_cohort(db,args.path))
         elif args.command=='radar-classify': print(classify_entries(db,args.cohort,args.backend))
         elif args.command=='radar': print(json.dumps(counts(db,args.cohort),ensure_ascii=False,indent=2))
         elif args.command=='evaluate-render': print(rerender(db,args.id))
-        elif args.command=='evaluate': print(json.dumps(evaluate(db,args.idea,args.backend),ensure_ascii=False,indent=2))
+        elif args.command=='evaluate': print(json.dumps(evaluate(db,args.idea,args.backend,lang=args.lang),ensure_ascii=False,indent=2))
         elif args.command=='ingest-chat': print(json.dumps(ingest_chat(db,args.path,args.media,args.ocr),ensure_ascii=False))
         elif args.command=='requests':
             print('ID\tFecha\tEstado\tTítulo\tLeads')
