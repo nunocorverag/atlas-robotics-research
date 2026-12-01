@@ -5,6 +5,7 @@ import math
 from urllib.request import Request, urlopen
 
 from .config import load
+from .models import RUNTIME, before_call
 from .context import FACT_SELECT
 from .store import norm, rows
 
@@ -17,6 +18,7 @@ def documents(db):
 
 
 def embed_texts(texts, model=None):
+    before_call()
     model = model or load()['models']['embedding']
     payload = json.dumps({'model': model, 'input': texts}).encode()
     req = Request('http://127.0.0.1:11434/api/embed', data=payload, headers={'Content-Type': 'application/json'})
@@ -56,7 +58,7 @@ def rank(db, query, items, kind, text_fn, limit=40, embedder=embed_texts):
     model = load()['models']['embedding']
     vectors = {r['ref_id']: json.loads(r['vector']) for r in rows(db, 'SELECT ref_id,vector FROM embeddings WHERE kind=? AND model=?', (kind, model))}
     try:
-        query_vector = embedder([query], model)[0] if vectors else None
+        query_vector = embedder([query], model)[0] if vectors and (RUNTIME.get() or {}).get('default') != 'gemini' else None
     except (OSError, TimeoutError, ValueError, KeyError):
         query_vector = None
     cfg = load().get('retrieval', {})

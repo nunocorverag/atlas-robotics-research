@@ -7,6 +7,8 @@ from pathlib import Path
 import plotly.graph_objects as go
 import streamlit as st
 
+from atlas.ui.cloud import ready
+
 from atlas.export import LABELS
 from atlas.interface import coverage, eyebrow, field_label, heading, unit_label
 from atlas.store import ROOT, VISIBLE, rows
@@ -151,8 +153,8 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
     eyebrow('Pregunta al archivo')
     with st.form('home_ask'):
         prompt = st.text_input('Una pregunta, con respuesta y citas', placeholder='¿Qué empresa tiene ingresos verificables?')
-        submitted = st.form_submit_button('Preguntar al Atlas', type='primary')
-    if submitted and prompt.strip():
+        submitted = st.form_submit_button('Preguntar al Atlas', disabled=not ready(show_message=False), type='primary')
+    if submitted and prompt.strip() and ready():
         try:
             with st.spinner('Buscando en la evidencia'):
                 st.session_state['home_result'] = ask(db, prompt)

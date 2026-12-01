@@ -12,7 +12,7 @@ import uuid
 
 from .config import load
 from .context import FACT_SELECT, cited_fact_ids, conversation_context, job_chain, scoped_facts, segment_for_job
-from .models import ResearchBackend, answer
+from .models import ResearchBackend, answer, gemini, RUNTIME
 from .store import ROOT, VISIBLE, import_batch, norm, now, rows
 from .verify import unsupported_numbers, verify
 
@@ -115,14 +115,17 @@ def grounded(db, question, model=answer, parent_job_id=None):
 
 
 def ask(db, question, deep=False, backend=None, model=answer, parent_job_id=None):
-    jid = start(db, 'ask', question, 'ollama', parent_job_id)
+    if backend == 'gemini':
+        model = gemini
+    selected = 'gemini' if backend == 'gemini' else (RUNTIME.get() or {}).get('default', 'ollama')
+    jid = start(db, 'ask', question, selected, parent_job_id)
     try:
         result = grounded(db, question, model, parent_job_id)
         result['job'] = jid
         for f in result['facts']:
             db.execute('INSERT OR IGNORE INTO job_facts VALUES(?,?)', (jid, f['id']))
         if deep and (not result['facts'] or 'no hay dato en la base' in result['answer'].casefold()):
-            result['research_job'] = research(db, question, backend, max_entities=1, model=model)
+            result['research_job'] = research(db, question, None if backend == 'gemini' else backend, max_entities=1, model=model)
         finish(db, jid, {k: v for k, v in result.items() if k != 'facts'})
         return result
     except Exception as exc:

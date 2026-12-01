@@ -50,3 +50,26 @@ def test_restore_failure_leaves_no_partial_database():
         else:
             raise AssertionError('Broken reference was accepted')
         assert not destination.exists()
+
+
+def test_startup_bootstrap_restores_snapshot_and_preserves_existing_database():
+    from atlas.reproduce import bootstrap
+
+    with TemporaryDirectory() as temporary:
+        destination = Path(temporary) / 'data/atlas.db'
+        assert bootstrap(destination) is True
+        with sqlite3.connect(destination) as db:
+            assert db.execute('SELECT COUNT(*) FROM entities WHERE kind="company"').fetchone()[0] == 107
+            assert db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0] == 0
+        before = destination.read_bytes()
+        assert bootstrap(destination) is False
+        assert destination.read_bytes() == before
+
+
+def test_startup_bootstrap_without_snapshot_leaves_legacy_fallback_available():
+    from atlas.reproduce import bootstrap
+
+    with TemporaryDirectory() as temporary:
+        destination = Path(temporary) / 'data/atlas.db'
+        assert bootstrap(destination, Path(temporary) / 'missing.json') is False
+        assert not destination.exists()

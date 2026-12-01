@@ -2,6 +2,7 @@
 __pycache__/
 .pytest_cache/
 data/atlas.db
+data/.bootstrap.lock
 data/atlas.db-*
 data/cache/
 data/backups/

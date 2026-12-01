@@ -5,6 +5,8 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
+from atlas.ui.cloud import backend_select, ready
+
 from atlas.interface import heading
 from atlas.radar import entries, refresh_links, correct_layer, robot_share, LAYERS, LABELS, COLORS
 from atlas.store import rows
@@ -56,8 +58,8 @@ def show_radar(db, launch):
     labels = {e['id']: e['name'] + ' · ' + e['cohort_key'] for e in filtered}
     available = [e['id'] for e in filtered if e['status'] != 'investigando']
     selected = st.multiselect('Entradas para investigar', available, format_func=labels.get)
-    backend = st.selectbox('Investigador del radar', ['claude', 'codex', 'agy'])
-    if st.button('Investigar entradas seleccionadas', disabled=not selected):
+    backend = backend_select('Investigador del radar', ['claude', 'codex', 'agy'], web=True)
+    if st.button('Investigar entradas seleccionadas', disabled=not selected or not ready(backend, web=True, show_message=False)):
         launch(selected, backend)
     chosen = st.selectbox('Corregir capa de', ids, format_func=labels.get)
     current = next(e for e in filtered if e['id'] == chosen)

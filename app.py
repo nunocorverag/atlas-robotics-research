@@ -7,6 +7,7 @@ import json
 import ast
 import re
 import threading
+from contextvars import copy_context
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,6 +16,8 @@ import plotly.express as px
 import streamlit as st
 import streamlit.components.v1 as components
 
+from atlas.reproduce import bootstrap
+from atlas.ui.cloud import configure, backend_select, ready
 from atlas.export import LABELS, export_map
 from atlas.pipeline import ask, report, research, synthesize, refresh_job_summary
 from atlas.analysis import analyze, fill_verdict_classes, CLASSES
@@ -88,6 +91,9 @@ def archive_counts(_db, mtime):
         'running': _db.execute("SELECT COUNT(*) FROM jobs WHERE status='running'").fetchone()[0],
     }
 
+bootstrap()
+runtime = configure()
+
 with connect() as db:
     if db.execute('SELECT COUNT(*) FROM entities').fetchone()[0] == 0:
         import_legacy(db)
@@ -160,13 +166,16 @@ def open_job(job_id):
 
 
 def launch_research(prompt, backend, parent_job_id=None):
+    if not ready(backend, web=True):
+        return
     def run_job():
         with connect() as job_db:
             try:
                 research(job_db, prompt, backend, parent_job_id=parent_job_id)
             except Exception:
                 pass  # The persistent job records the error.
-    threading.Thread(target=run_job, daemon=True).start()
+    context = copy_context()
+    threading.Thread(target=lambda: context.run(run_job), daemon=True).start()
     st.success('Investigación lanzada. El avance y el resultado quedan en Trabajos.')
 
 
@@ -177,30 +186,40 @@ def launch_selected_research(action, *args, message='Investigación lanzada. Con
                 action(job_db, *args, **kwargs)
             except Exception:
                 pass  # The persistent research job records the error.
-    threading.Thread(target=run_job, daemon=True).start()
+    context = copy_context()
+    threading.Thread(target=lambda: context.run(run_job), daemon=True).start()
     st.success(message)
 
 
 def launch_request_research(request_id, lead_ids, backend):
+    if not ready(backend, web=True):
+        return
     launch_selected_research(research_leads, request_id, backend, lead_ids=lead_ids)
 
 
 def launch_radar_research(entry_ids, backend):
+    if not ready(backend, web=True):
+        return
     launch_selected_research(research_entries, entry_ids, backend)
 
 
 def launch_evaluation(idea, backend):
+    if not ready(backend):
+        return
     launch_selected_research(evaluate, idea, backend, message='Evaluación en curso. Actualiza Evaluar idea para ver el avance y el documento.')
 
 
 def launch_analysis(prompt, backend, segment=None, companies=None):
+    if not ready(backend):
+        return
     def run_job():
         with connect() as job_db:
             try:
                 analyze(job_db, prompt, backend, segment, companies)
             except Exception:
                 pass
-    threading.Thread(target=run_job, daemon=True).start()
+    context = copy_context()
+    threading.Thread(target=lambda: context.run(run_job), daemon=True).start()
     st.success('Análisis en curso. El avance y el documento quedan en Informe y Trabajos.')
 
 
@@ -301,13 +320,13 @@ def continue_job(db, job):
     with st.form('continue_' + job['id']):
         question = st.text_area('Siguiente pregunta o ampliación',
                                 placeholder='¿Cuál tiene evidencia de clientes industriales? ¿Qué falta para comparar costos?')
-        backend = st.selectbox('Investigador para ampliar', ['codex', 'claude', 'agy'])
+        backend = backend_select('Investigador para ampliar', ['codex', 'claude', 'agy'], web=True)
         a, b = st.columns(2)
-        local = a.form_submit_button('Preguntar sobre este trabajo', type='primary')
-        web = b.form_submit_button('Ampliar investigación en la web')
+        local = a.form_submit_button('Preguntar sobre este trabajo', disabled=not ready(show_message=False), type='primary')
+        web = b.form_submit_button('Ampliar investigación en la web', disabled=not ready(backend, web=True, show_message=False))
     if (local or web) and not question.strip():
         st.info('Escribe qué quieres preguntar o ampliar.')
-    elif local:
+    elif local and ready():
         try:
             with st.spinner('Consultando la evidencia de este trabajo'):
                 result = ask(db, question, parent_job_id=job['id'])
@@ -345,8 +364,8 @@ with connect() as db:
         request = st.text_area('Pedido de análisis', placeholder='Dame un análisis sobre cuadrúpedos')
         a, b = st.columns(2)
         segment = a.selectbox('Segmento opcional', ['Automático'] + segments, format_func=lambda s: s if s == 'Automático' else seg_label(s))
-        backend = b.selectbox('Redactor', ['claude', 'codex', 'ollama'])
-        if st.button('Escribir análisis', type='primary') and request.strip():
+        backend = backend_select('Redactor', ['claude', 'codex', 'ollama'], container=b)
+        if st.button('Escribir análisis', disabled=not ready(show_message=False), type='primary') and request.strip():
             launch_analysis(request.strip(), backend, None if segment == 'Automático' else segment)
         history = rows(db, "SELECT * FROM jobs WHERE kind='analysis' ORDER BY started DESC LIMIT 30")
         if history:
@@ -366,17 +385,17 @@ with connect() as db:
         prompt = st.text_area('Pregunta o pedido', key='question',
                               placeholder='Escribe tu pregunta o el tema que quieres investigar')
         with st.expander('Opciones de investigación'):
-            backend = st.selectbox('Investigador web', ['codex', 'claude', 'agy'])
-            st.caption('Las consultas a la base usan Ollama. El investigador web busca evidencia nueva y guarda el resultado en Trabajos.')
+            backend = backend_select('Investigador web', ['codex', 'claude', 'agy'], web=True)
+            st.caption('Las consultas a la base usan el modelo disponible. El investigador web busca evidencia nueva y guarda el resultado en Trabajos.')
         b1, b2, b3 = st.columns(3)
-        if b1.button('Responder con la base', type='primary') and prompt.strip():
+        if b1.button('Responder con la base', disabled=not ready(show_message=False), type='primary') and prompt.strip() and ready():
             with st.spinner('Consultando la base'):
                 try:
                     result = ask(db, prompt)
                     st.session_state.setdefault('history', []).insert(0, (prompt, result['answer'], result['unsupported_numbers']))
                 except Exception as exc:
-                    st.error(f'El modelo local no respondió: {exc}')
-        if b2.button('Investigar en la web') and prompt.strip():
+                    st.error(f'No se pudo responder: {exc}')
+        if b2.button('Investigar en la web', disabled=not ready(backend, web=True, show_message=False)) and prompt.strip():
             launch_research(prompt, backend)
         if b3.button('Actualizar'):
             st.rerun()
@@ -450,7 +469,7 @@ with connect() as db:
             st.divider()
             with st.expander('Actualizar esta lectura'):
                 st.caption('Genera una nueva síntesis a partir de la evidencia guardada en este segmento.')
-                if st.button('Generar o actualizar síntesis con la base', key='summarize_segment'):
+                if st.button('Generar o actualizar síntesis con la base', disabled=not ready(show_message=False), key='summarize_segment') and ready():
                     try:
                         with st.spinner('Resumiendo la evidencia del segmento'):
                             result = synthesize(db, segment)
@@ -702,8 +721,8 @@ with connect() as db:
                     st.write('**Personas.** ' + (', '.join(people) if people else 'sin dato'))
                     for fact in rows(db, f'SELECT * FROM facts WHERE entity_id=? AND {VISIBLE} ORDER BY field,as_of', (company['id'],)):
                         show_fact(fact)
-            if st.button('Escribir comparación'):
-                launch_analysis('Comparar ' + ' y '.join(selected), 'claude', companies=selected)
+            if st.button('Escribir comparación', disabled=not ready(show_message=False)):
+                launch_analysis('Comparar ' + ' y '.join(selected), 'gemini' if runtime['budget'] is not None else 'claude', companies=selected)
         st.divider()
         fields = [r['field'] for r in rows(db, f"SELECT field,COUNT(DISTINCT entity_id) n FROM facts WHERE entity_id IS NOT NULL AND {VISIBLE} GROUP BY field HAVING n>=3 ORDER BY n DESC")]
         if len(fields) > 1:
@@ -736,8 +755,11 @@ with connect() as db:
     elif page == 'Revisión':
         heading('Volver a la fuente.', 'Revisa qué sostiene cada cifra y decide qué entra al archivo.', 'Revisión de evidencia')
         st.caption('Aprobar registra tu revisión y conserva el resultado del verificador. Una cifra aislada en la página o un cálculo pendiente no entran al mapa ni a las respuestas.')
-        if st.button('Clasificar veredictos pendientes'):
-            st.success(f'{fill_verdict_classes(db)} veredictos clasificados')
+        if st.button('Clasificar veredictos pendientes', disabled=not ready(show_message=False)) and ready():
+            try:
+                st.success(f'{fill_verdict_classes(db)} veredictos clasificados')
+            except Exception as exc:
+                st.error(f'No se pudo clasificar: {exc}')
         for row in rows(db, "SELECT e.name,g.* FROM grid g JOIN entities e ON e.id=g.entity_id WHERE g.review!='rejected' ORDER BY e.name"):
             with st.expander('Veredicto: ' + row['name']):
                 st.write(row['verdict'] or 'sin dato')
@@ -823,7 +845,7 @@ with connect() as db:
                 if job['kind'] == 'research' and job['status'] == 'done':
                     with st.expander('Actualizar el resumen'):
                         st.caption('Vuelve a redactar usando la evidencia de este trabajo.')
-                        if st.button('Regenerar resumen con su evidencia'):
+                        if st.button('Regenerar resumen con su evidencia', disabled=not ready(show_message=False)) and ready():
                             try:
                                 with st.spinner('Preparando resumen'):
                                     refreshed = refresh_job_summary(db, selected)

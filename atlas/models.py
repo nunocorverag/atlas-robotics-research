@@ -1,18 +1,148 @@
-"""Model adapters. No API keys: local Ollama plus the subscription CLIs already logged in on this machine."""
+"""Standard-library adapters for hosted Gemini, local Ollama and subscription CLIs."""
 import json
 import os
 import subprocess
+from contextvars import ContextVar
+from urllib.error import HTTPError
+from urllib.parse import quote
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 
 from .config import load
 
+RUNTIME = ContextVar('atlas_model_runtime', default=None)
+
 OLLAMA = 'http://127.0.0.1:11434/api/chat'
 
 
+MODEL_UNAVAILABLE = 'Esta función necesita un modelo; en la versión en línea no está configurado'
+
+
+def before_call():
+    runtime = RUNTIME.get()
+    if runtime and runtime.get('budget') is not None:
+        runtime['budget'].consume()
+
+
+def gemini_key():
+    runtime = RUNTIME.get() or {}
+    return os.environ.get('GEMINI_API_KEY') or runtime.get('key')
+
+
+def _validate_json(value, schema):
+    """Validate the JSON Schema subset used by Atlas without extra dependencies."""
+    if 'anyOf' in schema:
+        for option in schema['anyOf']:
+            try:
+                _validate_json(value, option)
+                return
+            except ValueError:
+                pass
+        raise ValueError('Gemini JSON union mismatch')
+    types = {'object': dict, 'array': list, 'string': str, 'number': (int, float),
+             'integer': int, 'boolean': bool, 'null': type(None)}
+    expected = schema.get('type')
+    if expected:
+        choices = expected if isinstance(expected, list) else [expected]
+        if not any(isinstance(value, types[t]) and
+                   (t not in ('number', 'integer') or not isinstance(value, bool)) for t in choices):
+            raise ValueError('Gemini JSON type mismatch')
+    if 'enum' in schema and value not in schema['enum']:
+        raise ValueError('Gemini JSON enum mismatch')
+    if isinstance(value, dict):
+        properties = schema.get('properties', {})
+        if set(schema.get('required', [])) - value.keys():
+            raise ValueError('Gemini JSON missing required fields')
+        if schema.get('additionalProperties') is False and value.keys() - properties.keys():
+            raise ValueError('Gemini JSON unexpected fields')
+        for key in value.keys() & properties.keys():
+            _validate_json(value[key], properties[key])
+    if isinstance(value, list) and 'items' in schema:
+        if not schema.get('minItems', 0) <= len(value) <= schema.get('maxItems', float('inf')):
+            raise ValueError('Gemini JSON array length mismatch')
+        for item in value:
+            _validate_json(item, schema['items'])
+
+
+def _gemini_schema(schema):
+    """Convert simple schemas; unsupported unions use prompt plus local validation."""
+    result = {}
+    for key, value in schema.items():
+        if key == 'additionalProperties':
+            continue
+        if key == 'type' and isinstance(value, list):
+            concrete = [t for t in value if t != 'null']
+            if len(concrete) != 1:
+                raise ValueError('Unsupported union')
+            result['type'] = concrete[0]
+            result['nullable'] = 'null' in value
+        elif key == 'properties':
+            result[key] = {k: _gemini_schema(v) for k, v in value.items()}
+        elif key == 'items':
+            result[key] = _gemini_schema(value)
+        elif key in ('type', 'required', 'enum', 'description', 'minItems', 'maxItems'):
+            result[key] = value
+        else:
+            raise ValueError('Unsupported schema keyword')
+    return result
+
+
+def gemini(prompt, schema=None, timeout=180):
+    key = gemini_key()
+    if not key:
+        raise RuntimeError(MODEL_UNAVAILABLE)
+    config = {'temperature': 0.2}
+    if schema is not None:
+        config['responseMimeType'] = 'application/json'
+        try:
+            config['responseSchema'] = _gemini_schema(schema)
+        except ValueError:
+            prompt += '\nReturn JSON matching this schema:\n' + json.dumps(schema)
+    model = quote(os.environ.get('GEMINI_MODEL', 'gemini-flash-latest'), safe='-._')
+    url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+    def send():
+        before_call()
+        payload = {'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                   'generationConfig': config}
+        request = Request(url, data=json.dumps(payload).encode(),
+                          headers={'Content-Type': 'application/json', 'x-goog-api-key': key})
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return json.load(response)
+        except HTTPError as exc:
+            # Never expose server response bodies or credentials in UI or job logs.
+            raise RuntimeError(f'Gemini API HTTP {exc.code}') from None
+    try:
+        data = send()
+    except RuntimeError as exc:
+        if str(exc) != 'Gemini API HTTP 400' or 'responseSchema' not in config:
+            raise
+        config.pop('responseSchema')
+        prompt += '\nReturn JSON matching this schema:\n' + json.dumps(schema)
+        data = send()
+    candidates = data.get('candidates') or []
+    if not candidates or candidates[0].get('finishReason') not in (None, 'STOP'):
+        raise ValueError('Gemini returned no complete answer')
+    text = ''.join(p.get('text', '') for p in candidates[0].get('content', {}).get('parts', [])
+                   if not p.get('thought')).strip()
+    if not text:
+        raise ValueError('Gemini returned no text')
+    if schema is None:
+        return text
+    value = json.loads(text)
+    _validate_json(value, schema)
+    return value
+
+
 def answer(prompt, timeout=180):
-    """Basic model: local Ollama, thinking off. Used for answers and summaries from facts already in the base."""
+    """Answer from stored evidence using the UI default or local Ollama."""
+    if (RUNTIME.get() or {}).get('default') == 'gemini':
+        return gemini(prompt, timeout=timeout)
+    default = (RUNTIME.get() or {}).get('default')
+    if default and default != 'ollama':
+        return ResearchBackend(default).run(prompt, {'type': 'object', 'properties': {'text': {'type': 'string'}}, 'required': ['text']}, writing=True)['text']
+    before_call()
     model = load()['models']['basic']
     payload = {'model': model, 'messages': [{'role': 'user', 'content': prompt}], 'stream': False, 'think': False,
                'options': {'temperature': 0.2, 'num_ctx': 16384}}
@@ -23,7 +153,10 @@ def answer(prompt, timeout=180):
 
 
 def classify(prompt):
-    """Deterministic local classification without external services."""
+    """Classify with the configured UI model or local Ollama."""
+    if (RUNTIME.get() or {}).get('default') not in (None, 'ollama'):
+        return answer(prompt)
+    before_call()
     payload = {'model': load()['models']['basic'], 'messages': [{'role': 'user', 'content': prompt}],
                'stream': False, 'think': False, 'options': {'temperature': 0, 'num_ctx': 2048}}
     request = Request(OLLAMA, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
@@ -33,6 +166,7 @@ def classify(prompt):
 
 def structured_local(prompt, schema, timeout=600):
     """Ask Ollama to constrain output to the report schema."""
+    before_call()
     payload = {'model': load()['models']['basic'], 'messages': [{'role': 'user', 'content': prompt}],
                'stream': False, 'think': False, 'format': schema,
                'options': {'temperature': 0.2, 'num_ctx': 16384, 'num_predict': 6144}}
@@ -75,6 +209,11 @@ class ResearchBackend:
         raise ValueError(f'Unknown backend: {self.name}')
 
     def run(self, prompt, schema, writing=False, read_path=None):
+        if self.name == 'gemini':
+            if not writing or read_path:
+                raise ValueError('Web research and file reading require local CLI tools')
+            return gemini(prompt, schema, self.timeout)
+        before_call()
         with TemporaryDirectory() as tmp:
             out, schema_path = Path(tmp) / 'output.json', Path(tmp) / 'schema.json'
             schema_path.write_text(json.dumps(schema))

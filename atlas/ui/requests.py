@@ -4,6 +4,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from atlas.ui.cloud import backend_select, ready
+
 from atlas.interface import heading
 from atlas.requests import STATUSES, draft_reply, list_requests, request_messages, set_status
 from atlas.store import now, rows
@@ -66,8 +68,8 @@ def show_requests(db, launch):
             selected = [l['id'] for l, checked in zip(leads, edited['Seleccionar']) if checked and l['status'] == 'nueva']
         else:
             st.caption('No hay leads nuevas extraídas de imágenes.')
-        backend = st.selectbox('Investigador de leads', ['claude', 'codex', 'agy'], key='lead_backend')
-        if st.button('Investigar seleccionadas', disabled=not selected):
+        backend = backend_select('Investigador de leads', ['claude', 'codex', 'agy'], web=True, key='lead_backend')
+        if st.button('Investigar seleccionadas', disabled=not selected or not ready(backend, web=True, show_message=False)):
             launch(rid, selected, backend)
         if st.button('Actualizar encargo'):
             st.rerun()
@@ -80,9 +82,9 @@ def show_requests(db, launch):
                     st.session_state['_open_company'] = entity['name']
                     st.rerun()
         st.markdown('#### Respuesta para el profe')
-        writer = st.selectbox('Redactor de respuesta', ['claude', 'ollama'])
+        writer = backend_select('Redactor de respuesta', ['claude', 'ollama'])
         draft_key = 'reply_draft_' + str(rid)
-        if st.button('Redactar respuesta'):
+        if st.button('Redactar respuesta', disabled=not ready(writer, show_message=False)) and ready(writer):
             try:
                 with st.spinner('Redactando con la evidencia del encargo'):
                     st.session_state[draft_key] = draft_reply(db, rid, writer)

@@ -44,7 +44,7 @@ Restoration refuses to overwrite an existing database. To create a separate copy
 python scripts/reproduce.py --rebuild --database data/reproduction.db
 ```
 
-The app uses `data/atlas.db`. All relative command paths in this README assume the repository root. The database, caches, and generated reports are excluded from version control. Starting the app with an empty database does not automatically load the snapshot; run the rebuild command first.
+The app uses `data/atlas.db`. All relative command paths in this README assume the repository root. The database, caches, and generated reports are excluded from version control. On first startup, the app automatically restores the bundled snapshot if `data/atlas.db` is missing. An existing database is preserved.
 
 These CLI operations work offline after rebuilding:
 
@@ -167,6 +167,31 @@ python -m atlas evaluate "inspección industrial recurrente" --backend ollama
 
 Evidence IDs and numeric guards constrain generated writing, but cannot establish semantic correctness. Review outputs before treating them as research findings. Keep private future imports and generated outputs out of a public release.
 
+## Versión en línea
+
+Deploy on Streamlit Community Cloud by selecting `nunocorverag/atlas-robotics-research`, your deployment branch, `app.py`, and Python 3.12. Dependencies come from the pinned `requirements.txt`. The first app session restores `data/atlas.db` from the bundled public snapshot; the `data/` directory must be writable. Cloud storage is temporary, so local edits and generated reports may disappear on restart.
+
+In the app's Advanced settings, configure owner-managed secrets with fake values replaced:
+
+```toml
+GEMINI_API_KEY = "fake-owner-api-key"
+ATLAS_DAILY_CAP = 100
+
+[access_codes.fake-munoz-7f3k]
+name = "Dr. Muñoz"
+max_calls = 50
+
+[access_codes.fake-rhett-a91x]
+name = "Rhett"
+max_calls = 10
+```
+
+Never commit `.streamlit/secrets.toml`. Environment variables also work: `GEMINI_API_KEY`, `ATLAS_ACCESS_CODES` as JSON such as `{"fake-guest": {"name": "Guest", "max_calls": 10}}`, and `ATLAS_DAILY_CAP` (default 100 across all codes per UTC day). Add or revoke a code by editing secrets and rebooting the app. Share codes privately. Cloud users enter only an access code, with no option to supply an API key. Without a valid code, the database remains freely browsable and model features are disabled. Local backends require no code.
+
+Each actual model request, including retries and background jobs, consumes the code's total allowance and the global daily allowance atomically. Counts live in `data/model_usage.db` and survive normal process restarts, but Streamlit Cloud may wipe this storage on restart and reset the counts. Google's API quotas also apply. Set `GEMINI_MODEL` to override `gemini-flash-latest`. Web research requires local authenticated `claude`, `codex` or `agy`; cloud Gemini retrieval uses keyword ranking.
+
+The [Gemini free tier may use prompts and responses to improve Google products](https://ai.google.dev/gemini-api/docs/pricing). Send only public research data and public questions. Do not import private requests or messages into the public deployment.
+
 ## Tests
 
 The standard-library runner discovers `test_*` functions in `tests/test_*.py`. Tests isolate databases in temporary directories and mock model or page-fetching calls.
@@ -176,7 +201,7 @@ python scripts/run_tests.py
 python scripts/smoke_test.py
 ```
 
-Release validation: **61 tests passed, offline**. Coverage includes import idempotency, evidence checks, numeric and citation guards, report generation, request parsing with synthetic data, cohort review preservation, evaluation fallbacks, snapshot round trips, empty private tables, broken-reference rejection, and overwrite protection.
+Release validation: **82 tests passed, offline** (the paper release tag `v1.0-paper` passes 61). Coverage includes import idempotency, evidence checks, numeric and citation guards, report generation, request parsing with synthetic data, cohort review preservation, evaluation fallbacks, snapshot round trips, empty private tables, broken-reference rejection, overwrite protection, startup restoration, mocked Gemini requests, schema fallbacks, access codes, per-code quotas and the daily cap.
 
 With the UI dependencies installed and the working database rebuilt, an additional Streamlit interaction check is available:
 

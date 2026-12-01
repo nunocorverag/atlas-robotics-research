@@ -512,7 +512,7 @@ def test_inicio_and_personas_render_with_fixture():
         with real_connect(path) as db:
             import_legacy(db)
             _ui_people_fixture(db)
-        with patch.object(store, 'connect', lambda: real_connect(path)):
+        with patch('atlas.reproduce.bootstrap'), patch.object(store, 'connect', lambda: real_connect(path)):
             at = AppTest.from_file(str(root / 'app.py'), default_timeout=30).run()
             assert not at.exception, at.exception
             assert at.sidebar.radio[0].value == 'Inicio'

@@ -5,6 +5,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from atlas.ui.cloud import backend_select, ready
+
 from atlas.interface import heading
 from atlas.schemas import QUESTION_KEYS
 from atlas.store import rows
@@ -25,8 +27,8 @@ def show_evaluate(db, launch, show_fact, progress):
         if st.button(example):
             st.session_state['evaluation_idea'] = example
     idea = st.text_area('Idea en una frase', key='evaluation_idea')
-    backend = st.selectbox('Redactor de evaluación', ['claude', 'codex', 'ollama'])
-    if st.button('Evaluar idea', type='primary', disabled=not idea.strip()):
+    backend = backend_select('Redactor de evaluación', ['claude', 'codex', 'ollama'])
+    if st.button('Evaluar idea', type='primary', disabled=not idea.strip() or not ready(show_message=False)):
         launch(idea.strip(), backend)
     jobs = rows(db, "SELECT * FROM jobs WHERE kind='evaluation' ORDER BY started DESC LIMIT 10")
     for job in jobs:

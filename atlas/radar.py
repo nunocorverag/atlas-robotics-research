@@ -79,10 +79,10 @@ def correct_layer(db, entry_id, layer, reason):
 
 
 def classify_entries(db, cohort=None, backend='ollama', writer=None):
-    if backend not in ('ollama', 'claude'):
+    if backend not in ('ollama', 'claude', 'gemini'):
         raise ValueError('Invalid classifier')
     generate = writer or (structured_local if backend == 'ollama' else
-                          lambda p, s: ResearchBackend('claude').run(p, s, writing=True))
+                          lambda p, s: ResearchBackend(backend).run(p, s, writing=True))
     count = 0
     for entry in entries(db, cohort):
         if entry['layer'] != 'sin_clasificar' or entry['layer_origin'] == 'revision' or not (entry['tagline'] or '').strip():

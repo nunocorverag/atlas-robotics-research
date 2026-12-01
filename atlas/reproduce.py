@@ -52,6 +52,20 @@ def restore(snapshot, destination):
     return data['_meta']
 
 
+def bootstrap(destination=DB, snapshot=SNAPSHOT):
+    """Restore once at startup, serializing concurrent Streamlit sessions."""
+    import fcntl
+
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with (destination.parent / '.bootstrap.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if not destination.exists() and Path(snapshot).exists():
+            restore(snapshot, destination)
+            return True
+    return False
+
+
 def headline(db, metadata):
     """Count stored research labels, without reclassifying or refetching evidence."""
     count = lambda sql: db.execute(sql).fetchone()[0]

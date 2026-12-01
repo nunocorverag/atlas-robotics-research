@@ -248,8 +248,8 @@ def draft_reply(db, request_id, backend='claude', model=None):
     if model is None:
         if backend == 'ollama':
             model = answer
-        elif backend == 'claude':
-            model = lambda p: ResearchBackend('claude').run(p, TEXT_SCHEMA, writing=True)['text']
+        elif backend in ('claude', 'gemini'):
+            model = lambda p: ResearchBackend(backend).run(p, TEXT_SCHEMA, writing=True)['text']
         else:
             raise ValueError('Redactor inválido')
     text = ''

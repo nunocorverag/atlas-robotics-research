@@ -219,7 +219,7 @@ def render(data, facts, flagged, methods=()):
 
 
 def evaluate(db, idea, backend='claude', writer=None, output_dir=None):
-    if not idea.strip() or backend not in ('claude', 'codex', 'ollama'):
+    if not idea.strip() or backend not in ('claude', 'codex', 'ollama', 'gemini'):
         raise ValueError('Idea or backend invalid')
     jid = start(db, 'evaluation', idea, backend)
     try:

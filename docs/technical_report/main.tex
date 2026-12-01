@@ -40,9 +40,9 @@
 \vspace*{1.0in}
 {\Huge\bfseries Technical Report\par}
 \vspace{0.5in}
-{\Large Who Pays and Who Waits in Robotics Businesses?\par}
+{\Large Who Pays and Who Waits?\par}
 \vspace{0.15in}
-{\Large Comparative Cases and Evidence-Based Opportunity Screening with Atlas\par}
+{\Large Screening Robotics Business Opportunities with Atlas\par}
 \vspace{0.8in}
 {\Large Gustavo Alexander Nu\~no Corvera\par}
 \vspace{0.35in}
@@ -59,7 +59,7 @@ Repository: \url{https://github.com/nunocorverag/atlas-robotics-research}
 \addcontentsline{toc}{chapter}{Abstract}
 Atlas is a research database and local application for comparing robotics businesses through the questions of financing time, repeated sales, substitutes, and margin. This report expands the companion paper with the technical design actually present in the source: SQLite storage, evidence ingestion, literal quotation verification, scoped retrieval, report generation, review decisions, interface behavior, and reproduction boundaries. It distinguishes the older architectural specification from the current implementation and separates an executable evidence rule from a judgment about business sustainability.
 
-The documented week 9 screening comprises 81 companies, with 6 passing, 12 partial, 31 not passing, and 32 lacking sufficient evidence. These are historical assessment labels, not predictions. A later handoff reports 73 companies; no documented reconciliation establishes that the inventories share an observation boundary. The report therefore preserves the historical totals and treats later exports and screenshot counts as separate artifacts. The implementation prevents several unsupported outputs from entering normal views, but matching a quotation and number cannot establish entity attribution, relevance, currency, accounting meaning, or causation. Human review and buyer-specific economic observations remain necessary.
+The documented week 9 screening comprises 81 companies, with 6 passing, 12 partial, 31 not passing, and 32 lacking sufficient evidence. These are historical assessment labels, not predictions. The public release snapshot of November 30, 2026 contains 89 segmented companies because the database kept growing after week 9; the same 6 companies pass in both. The release rebuilds offline from that snapshot and passes its 61 tests, verified from a fresh clone on December 1, 2026. The implementation prevents several unsupported outputs from entering normal views, but matching a quotation and number cannot establish entity attribution, relevance, currency, accounting meaning, or causation. Human review and buyer-specific economic observations remain necessary.
 
 The technical account is based on offline inspection of the supplied paper, number ledger, platform source, tests, documentation, and screenshots. Existing test and audit results are attributed to their dated records. Application services and research backends were not exercised to prepare this document. The deliverable includes editable LaTeX, original-dimension screenshot assets, a vector data-flow diagram, and a compiled PDF.
 \tableofcontents
@@ -130,7 +130,7 @@ Figure~\ref{fig:flow} shows the data path. The raw batch is retained before synt
 \end{figure}
 
 \section{Technology stack and execution model}
-The dependency file specifies Streamlit \code{>=1.38,<2}, Plotly \code{>=5.24,<7}, and pandas \code{>=2.2,<3}. These ranges are constraints, not an exact environment lock. Python supplies \code{sqlite3}, JSON handling, HTTP retrieval, concurrency, and TOML parsing. The use of \code{tomllib} in \src{atlas/config.py}{load()} requires an interpreter providing that standard-library module. The offline map embeds the local D3 asset from \code{vendor/}; browsing the already exported map needs neither a database connection nor new research.
+The dependency file pins Streamlit \code{1.64.0}, Plotly \code{6.9.0}, and pandas \code{2.3.3}; the release was verified with Python 3.12. Python supplies \code{sqlite3}, JSON handling, HTTP retrieval, concurrency, and TOML parsing. The use of \code{tomllib} in \src{atlas/config.py}{load()} requires an interpreter providing that standard-library module. The offline map embeds the local D3 asset from \code{vendor/}; browsing the already exported map needs neither a database connection nor new research.
 
 Ollama provides optional local text generation and embeddings. External research is abstracted by \src{atlas/models.py}{ResearchBackend.run()}; no provider-specific identity is needed to understand the evidence contract. Pandoc is optional for Word export. The idea evaluator preserves Markdown and records a warning when Word generation fails. An external research configuration and web access are prerequisites for collecting new evidence, not prerequisites for reading a saved report.
 
@@ -423,7 +423,36 @@ Total & 81\\\bottomrule
 \end{table}
 The ledger associates week 9 with October 5 to 9, 2026; this is a calendar association, not a proven database-export timestamp. Its review coverage is 37 manually reviewed profiles and 44 pending. It also records 44 missing fourth-question answers and only two companies with stored gross-margin figures, both reported through secondary sources. These are coverage observations, not a financial census.
 
-The later handoff reports 73 companies. No retained reconciliation in the allowed inputs establishes the additions, removals, exclusions, or deduplication that would connect that count with 81. Therefore the report does not describe either as the current database size. Screenshot headers can show still other inventories. Their visible counts document interface states only.
+The database kept growing after week 9 as new segments were researched. The public release snapshot of November 30, 2026 therefore contains 89 segmented companies rather than 81 (Section~\ref{sec:release}). The 6 passing companies are identical in both: Unitree, Deep Robotics, Ghost Robotics, CubeMars, Harmonic Drive, and Robovision. An intermediate handoff count of 73 was not retained with its export and is not used. Screenshot headers can show still other inventories; their visible counts document interface states only.
+
+\section{Rebuild the public release snapshot}\label{sec:release}
+The public repository ships \code{data/atlas_export.json}, a dated snapshot with a \code{_meta} provenance block, and \code{scripts/reproduce.py}, which restores it into a new SQLite database and refuses to overwrite an existing one. On December 1, 2026 the following was run from a fresh clone of the repository, with Python 3.12.3 and the pinned requirements:
+\begin{lstlisting}
+git clone https://github.com/nunocorverag/atlas-robotics-research
+cd atlas-robotics-research
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python scripts/reproduce.py --rebuild
+python scripts/run_tests.py
+python scripts/smoke_test.py
+\end{lstlisting}
+The observed output was:
+\begin{lstlisting}
+Snapshot date: 2026-11-30
+Latest entity update (UTC): 2026-11-06T01:54:33+00:00
+Companies (all company records): 107
+Companies with a research segment: 89
+Segments: 15
+Grid pass: 6
+Grid partial: 15
+Grid fail: 31
+Grid insufficient: 37
+Companies with gross margin (all stored facts): 2
+Companies with gross margin (visible evidence): 1
+PASS 61 tests, offline
+Atlas smoke test passed
+\end{lstlisting}
+The two gross-margin lines differ because one of the two stored margin facts has not passed the visibility gate described in Chapter 4. This snapshot is the frozen set recommended for any independent second review.
 
 \section{Historical aggregate reproduction without services}
 The arithmetic of Table~\ref{tab:results} can be checked without a database or network:
@@ -438,7 +467,7 @@ print(counts, "total", sum(counts.values()))
 \end{lstlisting}
 Expected output contains the four counts and total 81. This reproduces the written aggregate, not the company-level derivation. Full row-level reproduction requires a frozen export preserving company IDs, segment membership, grid answers and classes, review states, and the cited evidence used at that time. The present number ledger explicitly identifies that dated public export as unfinished owner work. A later local export cannot retroactively provide it.
 
-\section{Rebuild an evidence-only base}
+\section{Rebuild from raw research batches}
 In a disposable copy of the platform with an existing compatible environment:
 \begin{lstlisting}
 .venv/bin/python -m atlas import-legacy
@@ -450,7 +479,7 @@ In a disposable copy of the platform with an existing compatible environment:
 \end{lstlisting}
 The import commands print counts of processed case or company entries. A count is not necessarily a number of new unique entities because import is idempotent and batches can overlap. The export commands print their destination and create \code{map.html} and \code{data/atlas_export.json}; report writes segment Markdown to standard output. The app opens the stored knowledge base. Do not delete the working database merely to refresh a view: it can hold reviews and conversation history absent from the raw inbox.
 
-Imports of web batches begin unverified, so an offline rebuild need not reproduce a prior visible-fact set unless a dated status-preserving snapshot or database backup is retained. \code{verify --pending} opens sources and is a separate network operation, excluded from the offline path. There is no general snapshot-import command in the inspected CLI; \code{export-json} must not be described as a tested round-trip restore mechanism.
+Imports of web batches begin unverified, so a rebuild from raw batches need not reproduce the visible-fact set of the release. Use \code{scripts/reproduce.py --rebuild} (Section~\ref{sec:release}) for a status-preserving restore; \code{verify --pending} opens sources and is a separate network operation, excluded from the offline path.
 
 \section{Read-only snapshot inspection}
 For a copied database, the following Python query inspects the current stored grid. It deliberately prints the observed total without asserting that it is 81:
@@ -489,9 +518,9 @@ These commands require an available local generation model; they are not a servi
 A comparable result checks the same evidence scope, citations, classes, and unresolved conditions. It does not require a newly generated narrative to reproduce exact sentences. To reproduce the three historical candidate outcomes, retain their saved evaluations and question-level evidence; do not imply that a fresh run independently validates their demand or costs.
 
 \section{Reproduction package and expected boundaries}
-A usable research release needs source, environment constraints, approved public inputs, a dated grid export, the exported map, saved evaluations, and a manifest recording provenance and checksums. Full operational recovery additionally needs SQLite history and referenced output files, with personal request content kept outside a public release. The current JSON export omits several feature tables, as documented in Chapter 3.
+The public release contains the source code, pinned requirements (Streamlit 1.64.0, Plotly 6.9.0, pandas 2.3.3), the dated snapshot with its provenance block, the offline map assets, the test suite, and the restoration script. Personal request content, chat history, and private tables are excluded from the snapshot by an allowlist in the restoration tool.
 
-Expected outputs should therefore be stated at the appropriate level: 81 for the frozen written week 9 table; observed totals for a later database; a saved offline map for browsing; explicit warnings for unresolved report issues; and passing assertions only for checks actually run. This prevents a software inventory or successful build from becoming an unsupported research result.
+Expected outputs are stated at the appropriate level: 81 for the frozen written week 9 table; the values in Section~\ref{sec:release} for the release snapshot; observed totals for any later database; and passing assertions only for checks actually run. This prevents a software inventory or successful build from becoming an unsupported research result.
 
 \chapter{Limitations and future work}
 \section{Evidence and inference}
@@ -500,14 +529,14 @@ The corpus is purposively assembled and retrospective. Historical outcome labels
 Source verification checks lexical and numeric support, not correctness of the source or transferability of the business mechanism. Profiles and unlinked context can contain inherited interpretations. Comparisons still aggregate across dates and may choose a maximum rather than a contemporaneous value. A new service requires its own buyer, price, delivery cost, and repeated-sale observations.
 
 \section{Engineering limitations}
-The SQLite migrations add fields but do not provide a fully versioned migration history. Several relationships rely on application logic rather than foreign keys. Entity normalization can merge names too aggressively. The selected-table JSON export is not a complete backup, and no CLI round-trip restore is implemented. Dependency ranges do not freeze a reproducible environment.
+The SQLite migrations add fields but do not provide a fully versioned migration history. Several relationships rely on application logic rather than foreign keys. Entity normalization can merge names too aggressively. The public snapshot restores research tables only; it is not a complete backup of local job history or private tables.
 
 Local workers are interruptible; job persistence is not durable execution. Cached source availability can differ from the original verification time. The audit identifies an HTML-embedding deprecation warning that should be addressed before a Streamlit upgrade. Optional generation and browser tools may be unavailable even when an offline map or saved report remains readable.
 
 \section{Prioritized next work}
-First, freeze and curate the historical company-level data, reconcile the 81 and 73 populations, and record review decisions with explicit outcome definitions and dates. Second, audit financial claims against their original documents and review each calculation and accounting boundary. Independent coding would permit measurement of agreement; it has not yet been done.
+First, use the public release snapshot as the frozen company-level set, and record review decisions with explicit outcome definitions and dates. Second, audit financial claims against their original documents and review each calculation and accounting boundary. Independent coding would permit measurement of agreement; it has not yet been done.
 
-For the platform, add a versioned data-release manifest, tested restoration path, complete backup coverage, durable job recovery, and clearer separation of inherited context from literal source-supported records. Financial comparison should support matched periods and explicit accounting definitions rather than relying on maximum-value aggregation. Tests should continue to target false acceptance, not only successful rendering.
+For the platform, add checksums to the release manifest, complete backup coverage of local history, durable job recovery, and clearer separation of inherited context from literal source-supported records. Financial comparison should support matched periods and explicit accounting definitions rather than relying on maximum-value aggregation. Tests should continue to target false acceptance, not only successful rendering.
 
 For the research, perform the cheapest buyer tests proposed in the saved evaluations, retain commitments and observed delivery costs, and then test renewal or repeated purchase. A positive outcome would supply evidence currently missing from the fourth question. It would not by itself validate the framework across the robotics sector.
 
