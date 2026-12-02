@@ -73,3 +73,40 @@ def test_startup_bootstrap_without_snapshot_leaves_legacy_fallback_available():
         destination = Path(temporary) / 'data/atlas.db'
         assert bootstrap(destination, Path(temporary) / 'missing.json') is False
         assert not destination.exists()
+
+
+def test_startup_bootstrap_rebuilds_its_own_database_when_the_snapshot_changes():
+    import json as _json
+    from atlas.reproduce import SNAPSHOT, bootstrap
+
+    with TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        snapshot = root / 'snapshot.json'
+        snapshot.write_bytes(SNAPSHOT.read_bytes())
+        destination = root / 'data/atlas.db'
+        assert bootstrap(destination, snapshot) is True
+        with sqlite3.connect(destination) as db:
+            db.execute("INSERT INTO jobs(id, kind) VALUES ('stale', 'research')")
+        assert bootstrap(destination, snapshot) is False
+        data = _json.loads(snapshot.read_text(encoding='utf-8'))
+        data['_meta']['snapshot_date'] = 'changed'
+        snapshot.write_text(_json.dumps(data), encoding='utf-8')
+        assert bootstrap(destination, snapshot) is True
+        with sqlite3.connect(destination) as db:
+            assert db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0] == 0
+            assert db.execute('SELECT COUNT(*) FROM entities WHERE kind="company"').fetchone()[0] == 107
+        assert not (root / 'data/atlas.db-new').exists()
+
+
+def test_startup_bootstrap_never_replaces_a_database_built_by_hand():
+    from atlas.reproduce import bootstrap
+
+    with TemporaryDirectory() as temporary:
+        destination = Path(temporary) / 'data/atlas.db'
+        destination.parent.mkdir(parents=True)
+        with sqlite3.connect(destination) as db:
+            db.execute('CREATE TABLE local_only(x)')
+        before = destination.read_bytes()
+        assert bootstrap(destination) is False
+        assert destination.read_bytes() == before
+        assert not (destination.parent / 'atlas.db-snapshot').exists()

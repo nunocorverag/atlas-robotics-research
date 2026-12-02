@@ -1,6 +1,8 @@
 """Restore and count the public snapshot without models or network access."""
 import argparse
+import hashlib
 import json
+import os
 import sqlite3
 import tempfile
 from pathlib import Path
@@ -52,18 +54,38 @@ def restore(snapshot, destination):
     return data['_meta']
 
 
+def _digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
 def bootstrap(destination=DB, snapshot=SNAPSHOT):
-    """Restore once at startup, serializing concurrent Streamlit sessions."""
+    """Restore at startup, serializing concurrent Streamlit sessions.
+
+    A database built here gets a marker with the snapshot digest. When the snapshot
+    changes (a new deploy), such a database is rebuilt; a database without the
+    marker was built by hand and is never replaced.
+    """
     import fcntl
 
     destination = Path(destination)
+    marker = destination.with_name(destination.name + '-snapshot')
     destination.parent.mkdir(parents=True, exist_ok=True)
     with (destination.parent / '.bootstrap.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if not destination.exists() and Path(snapshot).exists():
+        if not Path(snapshot).exists():
+            return False
+        digest = _digest(snapshot)
+        if destination.exists():
+            if not marker.exists() or marker.read_text().strip() == digest:
+                return False
+            fresh = destination.with_name(destination.name + '-new')
+            fresh.unlink(missing_ok=True)
+            restore(snapshot, fresh)
+            os.replace(fresh, destination)
+        else:
             restore(snapshot, destination)
-            return True
-    return False
+        marker.write_text(digest)
+        return True
 
 
 def headline(db, metadata):
