@@ -59,7 +59,7 @@ Repository: \url{https://github.com/nunocorverag/atlas-robotics-research}
 \addcontentsline{toc}{chapter}{Abstract}
 Atlas is a research database and local application for comparing robotics businesses through the questions of financing time, repeated sales, substitutes, and margin. This report expands the companion paper with the technical design actually present in the source: SQLite storage, evidence ingestion, literal quotation verification, scoped retrieval, report generation, review decisions, interface behavior, and reproduction boundaries. It distinguishes the older architectural specification from the current implementation and separates an executable evidence rule from a judgment about business sustainability.
 
-The documented week 9 screening comprises 81 companies, with 6 passing, 12 partial, 31 not passing, and 32 lacking sufficient evidence. These are historical assessment labels, not predictions. The public release snapshot of November 30, 2026 contains 89 segmented companies because the database kept growing after week 9; the same 6 companies pass in both. The release rebuilds offline from that snapshot and passes its 61 tests, verified from a fresh clone on December 1, 2026. The implementation prevents several unsupported outputs from entering normal views, but matching a quotation and number cannot establish entity attribution, relevance, currency, accounting meaning, or causation. Human review and buyer-specific economic observations remain necessary.
+The documented week 9 screening comprises 81 companies, with 6 passing, 12 partial, 31 not passing, and 32 lacking sufficient evidence. These are historical assessment labels, not predictions. The public release snapshot of November 30, 2026 contains 89 segmented companies because the database kept growing after week 9; the same 6 companies pass in both. The release rebuilds offline from that snapshot and passes its 61 tests, verified from a fresh clone on December 1, 2026. At the end of the study all 89 segmented profiles were reviewed manually under the four questions (tag \code{v1.3-reviewed}): no company passes, 29 are partial, 16 do not pass and 44 lack sufficient evidence (Section~\ref{sec:tr-review}). The implementation prevents several unsupported outputs from entering normal views, but matching a quotation and number cannot establish entity attribution, relevance, currency, accounting meaning, or causation. Human review and buyer-specific economic observations remain necessary.
 
 The technical account is based on offline inspection of the supplied paper, number ledger, platform source, tests, documentation, and screenshots. Existing test and audit results are attributed to their dated records. Application services and research backends were not exercised to prepare this document. The deliverable includes editable LaTeX, original-dimension screenshot assets, a vector data-flow diagram, and a compiled PDF.
 \tableofcontents
@@ -540,7 +540,8 @@ Sep. & ANYbotics was in financial crisis & More than EUR 127 million raised and 
 Oct. & A repeated sale is enough & Diligent Robotics served more than 25 hospitals and was sold for USD 29 million after raising more than USD 100 million & Insufficient: the fourth question, margin, was added\\
 Oct. & Margin can be read from the grid & 2 of 81 profiles recorded a gross margin, both from press reports & Gap identified; closed in part on December 1 (Section~\ref{sec:tr-margins})\\
 Nov. & The three candidate services can pass the screen & Comparables exist; no buyer price or delivery cost & All three partial\\
-Dec. & The two press margins are correct & Unitree and Deep Robotics prospectuses & Confirmed, with the metric clarified\\\bottomrule
+Dec. & The two press margins are correct & Unitree and Deep Robotics prospectuses & Confirmed, with the metric clarified\\
+Dec. & The six historical passes hold under a full review & All 89 profiles reviewed under the four questions & Not supported: none passes; the six become partial (Section~\ref{sec:tr-review})\\\bottomrule
 \end{longtable}
 
 The pattern matters for how the tool is built. Every correction came from going one level closer to the original document: from a slide to audited accounts, from a press report to a prospectus, from an anecdote to a funding announcement. Atlas stores the quotation and the source for each figure so that the next correction is cheap.
@@ -573,14 +574,51 @@ AEye & 2024 / 2025 & $-$285.15 / $-$137.77\% & D & Form 10-K\\\bottomrule
 \subsection{What the filings show}
 \textbf{The press figures were right, and imprecise.} Unitree's 60.13\% is its main-business margin; the overall margin is 60.44\%. Deep Robotics' three press figures are its overall margins. Both companies gained more than 15 points in two years while revenue multiplied: Unitree's revenue went from 159.1 to 1,699.3 million yuan between 2023 and 2025, Deep Robotics' from 50.1 to 337.5 million.
 
-\textbf{The ends of the grid agree with the filings.} The three passing companies with filings keep at least 30\% of revenue after the cost of goods. All four negative latest-year margins belong to lidar makers, and the six lidar makers with filings ended in closure, merger, acquisition or a unit that sells below cost. A sale that loses money per unit cannot be repeated into self-support.
+\textbf{The ends of the grid line up with the filings, descriptively.} The three historically passing companies with filings (Unitree, Deep Robotics and Harmonic Drive) keep more than 30\% of revenue after the cost of goods, although all three are partial after the full review (Section~\ref{sec:tr-review}); the 30\% value is descriptive, not a screening threshold. All four negative latest-year margins belong to lidar makers, and the six lidar makers with filings ended in closure, merger, acquisition or a unit that sells below cost. A sale that loses money per unit cannot be repeated into self-support.
 
-\textbf{A margin is necessary, not sufficient.} Mobileye and Synaptics keep 45\% or more and did not receive a pass, because other questions failed or lacked evidence. Rainbow Robotics was classed as insufficient only because its margin had not been collected; with 34.9\% from its own filing, its fourth answer can now be completed.
+\textbf{A margin is necessary, not sufficient.} Mobileye (48\%) and Synaptics (44.7\%) did not receive a pass, because other questions failed or lacked evidence. Rainbow Robotics was classed as insufficient only because its margin had not been collected; with 34.9\% from its own filing, its fourth answer can now be completed.
 
 \textbf{A margin is not permanent.} Universal Robots' group margin fell from 48.5\% in 2023 to 34.3\% in 2024, and the parent's from 32.8\% to 27.5\% in 2025, the years in which it returned to losses while, by public accounts, lower-priced Chinese collaborative arms gained share. The Teradyne segment figure stays above 50\% because it uses a narrower cost of revenues than the Danish accounts; the two are not comparable and the Danish figures are used for the trend.
 
 \subsection{Limits of the comparison}
-Filings follow different accounting standards (Chinese, IFRS, Korean, Japanese, Danish and U.S. GAAP), fiscal calendars and cost boundaries, so the table compares orders of magnitude and trends within one company, not exact values across companies. The 75 private companies in the snapshot publish no margin, so the fourth question remains open for most of the population. The follow-up records are stored separately from the release snapshot in \code{data/followup/gross_margins_primary_2026-12-01.json}; the snapshot counts in Chapter~\ref{ch:reproduce} are unchanged.
+Filings follow different accounting standards (Chinese, IFRS, Korean, Japanese, Danish and U.S. GAAP), fiscal calendars and cost boundaries, so the table compares orders of magnitude and trends within one company, not exact values across companies. No verified primary-filing margin was retained for the other 75 companies: 39 are recorded as private, 10 as divisions or acquired companies, and 26 have no recorded status, so missing records can reflect unavailable disclosure or incomplete search. The fourth question remains open for most of the population. The follow-up records are stored separately from the release snapshot in \code{data/followup/gross_margins_primary_2026-12-01.json}; the snapshot counts in Chapter~\ref{ch:reproduce} are unchanged.
+
+\section{Full manual review of the 89 profiles}\label{sec:tr-review}
+At the first screen, 44 profiles were still pending manual review, so a historical pass could not be read as confirmation of every economic condition. At the end of the study every one of the 89 segmented profiles in the release was reviewed. Each of the four questions was assessed from stored facts, primary filings and the earlier research notes, citing fact identifiers where available, and the company verdict passes only when all four questions pass. A consistency pass then compared all pass and does-not-pass judgments across companies; two were downgraded to partial (Unitree's repeated sale, which rested on aggregate volume, and Universal Robots' substitute, which lacked a contradicting comparison). Every number cited in the review notes was checked automatically against the stored facts and filings, and two unsupported figures were removed. Some judgments still rest on research notes rather than on a verified quotation, and a second reviewer has not re-coded them. Outcome was coded separately as independent, division of a larger company, acquired, closed or unknown. The reviewed grid and a before and after log are published as tag \code{v1.3-reviewed} (\path{data/followup/grid_review_2026-12-01.json}).
+
+\begin{table}[ht]
+\caption{Reviewed verdicts of the 89 companies by outcome (tag v1.3-reviewed).}
+\label{tab:tr-review}
+\centering
+\begin{tabular}{lrrrrr}\toprule
+Outcome & Pass & Partial & Does not pass & Insufficient & Total\\\midrule
+Independent & 0 & 26 & 3 & 33 & 62\\
+Division & 0 & 1 & 3 & 3 & 7\\
+Acquired & 0 & 2 & 2 & 4 & 8\\
+Closed & 0 & 0 & 8 & 3 & 11\\
+Unknown & 0 & 0 & 0 & 1 & 1\\\midrule
+Total & 0 & 29 & 16 & 44 & 89\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Release counts printed by the reproduction script for the original snapshot (tag v1.0-paper) and the reviewed grid (tag v1.3-reviewed).}
+\label{tab:tr-release-reviewed}
+\centering
+\begin{tabular}{lrr}\toprule
+Measure & v1.0 & v1.3\\\midrule
+Company records & 107 & 107\\
+Companies with a research segment & 89 & 89\\
+Segments & 15 & 15\\
+Pass / Partial & 6 / 15 & 0 / 29\\
+Does not pass / Insufficient & 31 / 37 & 16 / 44\\
+Profiles manually reviewed & 37 & 89\\\bottomrule
+\end{tabular}
+\end{table}
+
+No company passes all four questions. The binding question is the substitute: no profile receives a pass for a documented comparison with the buyer's substitute (66 insufficient evidence, 19 partial, 4 does not pass). Margin follows (73 insufficient evidence; 2 pass, Unitree and Deep Robotics, from their prospectuses). The six historical passes all become partial: Unitree passes time to self-support and margin and is partial on repeated sale and substitute; Deep Robotics passes time to self-support and margin; Ghost Robotics, now coded as acquired, lacks evidence on substitute and margin; CubeMars, Harmonic Drive and Robovision rest on prices and descriptions rather than repeat purchases.
+
+Table~\ref{tab:tr-review} relates verdicts to outcomes. Of the 11 closed companies, 8 do not pass and none is partial; of the 62 independent companies, 3 do not pass and 26 are partial. This pattern is descriptive and partly circular: the reviewer knew each outcome, and closure itself is often the evidence that contradicts self-support. It shows that the screen separates the cases it was built from; it does not predict outcomes for new companies.
 
 \chapter{Limitations and future work}
 \section{Evidence and inference}
@@ -594,7 +632,7 @@ The SQLite migrations add fields but do not provide a fully versioned migration 
 Local workers are interruptible; job persistence is not durable execution. Cached source availability can differ from the original verification time. The audit identifies an HTML-embedding deprecation warning that should be addressed before a Streamlit upgrade. Optional generation and browser tools may be unavailable even when an offline map or saved report remains readable.
 
 \section{Prioritized next work}
-First, use the public release snapshot as the frozen company-level set, and record review decisions with explicit outcome definitions and dates. Second, audit financial claims against their original documents and review each calculation and accounting boundary. Independent coding would permit measurement of agreement; it has not yet been done.
+First, use the public release snapshot as the frozen company-level set, and record review decisions with explicit outcome definitions and dates. Second, audit financial claims against their original documents and review each calculation and accounting boundary. The 89 profiles have been reviewed once (Section~\ref{sec:tr-review}); a second reviewer re-coding a sample would permit measurement of agreement, and it has not yet been done.
 
 For the platform, add checksums to the release manifest, complete backup coverage of local history, durable job recovery, and clearer separation of inherited context from literal source-supported records. Financial comparison should support matched periods and explicit accounting definitions rather than relying on maximum-value aggregation. Tests should continue to target false acceptance, not only successful rendering.
 
