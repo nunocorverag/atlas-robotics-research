@@ -4,17 +4,19 @@ The interface defaults to English, with a Spanish toggle in the sidebar.
 
 Atlas is a Streamlit and SQLite research platform for comparing robotics businesses through their buyers, repeat sales, substitutes, and margins. It supports Gustavo Alexander Nuño Corvera's research internship at Tec de Monterrey with Dr. Alberto Muñoz, August to December 2026.
 
-The research question is: **who pays for a robotics business, and who finances the wait before repeat customer revenue can sustain it?** Atlas connects company cases, sourced figures, public industry participants, and a four-question screening grid. The interface and research records are in Spanish. This documentation is in English.
+The research question is: **who pays for a robotics business, and who finances the wait before repeat customer revenue can sustain it?** Atlas connects company cases, sourced figures, public industry participants, and a four-question screening grid. Some research records, such as biographies, remain in Spanish.
 
 **Live app:** https://atlas-robotics.streamlit.app (read-only for visitors; model features need an access code). **Paper release:** tag [`v1.0-paper`](https://github.com/nunocorverag/atlas-robotics-research/tree/v1.0-paper).
 
-![Spanish overview of Atlas](docs/screenshots/inicio_1500.png)
+![Atlas home page](docs/screenshots/home_en.png)
 
-![Company profile and evidence](docs/screenshots/empresa_boston_dynamics_1500.png)
+![Company profile with the four answers and sourced figures](docs/screenshots/company_en.png)
 
-![Interactive company and industry network](docs/screenshots/mapa_1500.png)
+![Screening grid after the full review](docs/screenshots/grid_en.png)
 
-These screenshots show the historical interface. Their displayed counts predate the public snapshot; use the reproducible output below for release numbers.
+![Map of segments, companies and people](docs/screenshots/map_en.png)
+
+Screenshots from the public app after the full review (tag `v1.3-reviewed`). Use the reproducible output below for release numbers.
 
 ## Installation
 
@@ -36,7 +38,7 @@ Installation requires access to the packages or a prepopulated local package cac
 # Restore the shipped public snapshot into data/atlas.db.
 python scripts/reproduce.py --rebuild
 
-# Launch the Spanish interface.
+# Launch the interface (English by default, Spanish toggle in the sidebar).
 python -m streamlit run app.py
 ```
 
@@ -153,7 +155,7 @@ SQLite is the working store. JSON is the portable release artifact. The main tab
 | `gaps` | Unanswered research questions and evidence limitations |
 | `cohorts`, `radar_entries` | Public startup lists and stored layer classifications |
 
-Stable IDs preserve evidence citations such as `[f132]`. The schema also supports embeddings, jobs, summaries, evaluations, and a local request inbox. Those working tables start empty after public restoration. `Encargos` remains in the Spanish UI, but no real messages, media, reply drafts, or request-derived cohort lists ship with this release. Inbox tests use invented participants and synthetic messages.
+Stable IDs preserve evidence citations such as `[f132]`. The schema also supports embeddings, jobs, summaries, evaluations, and a local request inbox. Those working tables start empty after public restoration. The Requests page (`Encargos`) remains in the UI, but no real messages, media, reply drafts, or request-derived cohort lists ship with this release. Inbox tests use invented participants and synthetic messages.
 
 ## Optional model and online features
 
@@ -238,7 +240,7 @@ data/atlas_export.json    Dated public snapshot
 data/*.json               Legacy cases and economic scenario inputs
 research_inbox/            Public research batches and cohort source records
 mockup/                   Cash-flow chart and economics modules still used by app.py
-docs/screenshots/         Historical UI screenshots
+docs/screenshots/         UI screenshots (English, after the full review)
 vendor/                   Bundled D3 for offline maps
 PUBLIC_RELEASE_NOTES.md   Removal and redaction inventory
 LICENSE                   MIT license for project code

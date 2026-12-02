@@ -25,7 +25,7 @@
 \newcommand{\screen}[3]{%
 \begin{figure}[htbp]\centering
 \includegraphics[width=\textwidth]{figs/#1}
-\caption{#2. Source: \code{docs/screenshots/#1}. #3}\end{figure}}
+\caption{#2. #3}\end{figure}}
 \newcommand{\masked}[4]{%
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}
@@ -59,7 +59,7 @@ Repository: \url{https://github.com/nunocorverag/atlas-robotics-research}
 \addcontentsline{toc}{chapter}{Abstract}
 Atlas is a research database and local application for comparing robotics businesses through the questions of financing time, repeated sales, substitutes, and margin. This report expands the companion paper with the technical design actually present in the source: SQLite storage, evidence ingestion, literal quotation verification, scoped retrieval, report generation, review decisions, interface behavior, and reproduction boundaries. It distinguishes the older architectural specification from the current implementation and separates an executable evidence rule from a judgment about business sustainability.
 
-The documented week 9 screening comprises 81 companies, with 6 passing, 12 partial, 31 not passing, and 32 lacking sufficient evidence. These are historical assessment labels, not predictions. The public release snapshot of November 30, 2026 contains 89 segmented companies because the database kept growing after week 9; the same 6 companies pass in both. The release rebuilds offline from that snapshot and passes its 61 tests, verified from a fresh clone on December 1, 2026. At the end of the study all 89 segmented profiles were reviewed manually under the four questions (tag \code{v1.3-reviewed}): no company passes, 29 are partial, 16 do not pass and 44 lack sufficient evidence (Section~\ref{sec:tr-review}). The implementation prevents several unsupported outputs from entering normal views, but matching a quotation and number cannot establish entity attribution, relevance, currency, accounting meaning, or causation. Human review and buyer-specific economic observations remain necessary.
+The documented first screen comprises 81 companies, with 6 passing, 12 partial, 31 not passing, and 32 lacking sufficient evidence. These are historical assessment labels, not predictions. The public release snapshot (tag \code{v1.0-paper}) contains 89 segmented companies because the database kept growing after the first screen; the same 6 companies pass in both. The release rebuilds offline from that snapshot and passes its 61 tests, verified from a fresh clone. At the end of the study all 89 segmented profiles were reviewed manually under the four questions (tag \code{v1.3-reviewed}): no company passes, 29 are partial, 16 do not pass and 44 lack sufficient evidence (Section~\ref{sec:tr-review}). The implementation prevents several unsupported outputs from entering normal views, but matching a quotation and number cannot establish entity attribution, relevance, currency, accounting meaning, or causation. Human review and buyer-specific economic observations remain necessary.
 
 The technical account is based on offline inspection of the supplied paper, number ledger, platform source, tests, documentation, and screenshots. Existing test and audit results are attributed to their dated records. Application services and research backends were not exercised to prepare this document. The deliverable includes editable LaTeX, original-dimension screenshot assets, a vector data-flow diagram, and a compiled PDF.
 \tableofcontents
@@ -74,7 +74,7 @@ The companion paper asks who finances the interval between technical capability 
 
 The research question for the artifact is: how can a source-traceable workflow make missing evidence visible when comparing robotics businesses and screening a proposed opportunity? The technical objective is to preserve the chain from a source quotation to a stored fact, an answer, a verdict, and a generated report. The system supports inspection of this chain; it does not estimate a probability of survival or validate a startup.
 
-The original synthesis contains 25 cases with historical working labels of 15 progressed and 10 closed. Those labels have inconsistent historical boundaries, as explained in the paper and \code{NOTES.md}. They are distinct from the broader week 9 grid. Neither population is a random sample, and this report does not recode their outcomes.
+The original synthesis contains 25 cases with historical working labels of 15 progressed and 10 closed. Those labels have inconsistent historical boundaries, as explained in the paper and \code{NOTES.md}. They are distinct from the broader first-screen grid. Neither population is a random sample, and this report does not recode their outcomes.
 
 \section{Sources and scope}
 The implementation references in this report use repository-relative file names and function names. The primary entry points are \code{app.py} and \src{atlas/__main__.py}{main()}. Storage and migrations are defined in \src{atlas/store.py}{connect()}; evidence checks in \src{atlas/verify.py}{verify_item()}; screening and reports in \code{atlas/analysis.py} and \code{atlas/evaluate.py}. The public repository is \url{https://github.com/nunocorverag/atlas-robotics-research}.
@@ -262,7 +262,7 @@ where \(P_u\) is payment and \(D_u\) is the cost attributable to delivery. This 
 \section{Grid generation and clarified research rules}
 In \code{app.py}, the Rejilla branch left-joins entities with non-rejected grid rows and keeps companies that have a nonempty segment. Missing or unrecognized classes display as \code{sin base}; absent answers display as \code{sin dato}. Segment and verdict filters change the displayed population. A stacked chart counts the displayed classes; it is a descriptive view of stored assessments.
 
-The paper's clarified protocol for a new screen is stricter than text classification: pass requires support for all four questions; a negative verdict requires contrary evidence about a necessary condition; partial retains plausible but unresolved conditions; insufficient evidence applies when the transaction cannot meaningfully be assessed. These rules guide future reviews. They were not a deterministic algorithm used to produce the historical week 9 counts. Missing margin disclosure must not be silently recoded as a failed business.
+The paper's clarified protocol for a new screen is stricter than text classification: pass requires support for all four questions; a negative verdict requires contrary evidence about a necessary condition; partial retains plausible but unresolved conditions; insufficient evidence applies when the transaction cannot meaningfully be assessed. These rules guide future reviews. They were not a deterministic algorithm used to produce the historical first-screen counts. Missing margin disclosure must not be silently recoded as a failed business.
 
 \section{Idea evaluation and enforced bounds}
 \src{atlas/evaluate.py}{retrieve()} resolves relevant companies, also searches after removing explicitly named company names, and caps the scope at twelve companies. This avoids allowing a named supplier to hide other comparables. \src{atlas/analysis.py}{evidence_pack()} supplies visible facts, selected profiles and grid text, verified voices, gaps, and contextual relations and methods. Original quotations are identified as source-supported text; researcher-written summaries are distinguished from them.
@@ -285,87 +285,80 @@ The three candidate services in the paper remain partial: time, repeated sale, a
 \chapter{User interface}
 \section*{Figure policy and reading guide}
 \addcontentsline{toc}{section}{Figure policy and reading guide}
-The following sections cover every page in \code{app.py}, \code{PAGES}. Spanish labels are preserved because they belong to the implemented interface. English prose explains each view's role and evidentiary limits. Supplied PNGs retain their original pixel dimensions without cropping or downsampling. Two assets have flattened privacy masks over deployment selectors and a student identifier. Figures occupy the full text width and preserve aspect ratio. This is an original-dimension asset policy, not a claim that a screen pixel has a fixed physical size on paper.
+The following sections cover every page in \code{app.py}, \code{PAGES}. Each heading gives the page name shown in the English interface, followed in parentheses by the Spanish label that the code uses for routing; the interface switches between both languages with the selector at the top of the sidebar. English prose explains each view's role and evidentiary limits. All screenshots were taken from the public instance at \url{https://atlas-robotics.streamlit.app} in English, after the full review (tag \code{v1.3-reviewed}), at 1500 by 1000 pixels, without access codes.
 
-The supplied views span different application states. Header totals, chart values, and generated prose in screenshots are interface illustrations and are not additional research measurements. They must not replace the frozen week 9 table. The masks are flattened into the affected PNGs, so the concealed labels are absent from the delivered figure assets as well as the PDF. Other supplied assets are unchanged. Pages without a supplied screenshot are explicitly identified rather than reconstructed or filled with invented screen content.
+Header totals, chart values, and generated prose in screenshots are interface illustrations and are not additional research measurements. They must not replace the frozen first-screen table in Chapter~\ref{ch:reproduce}. Pages without a screenshot are explicitly identified rather than reconstructed.
 
-\section{Inicio: research entry point}
-\src{atlas/ui/views.py}{show_home()} presents findings, indicators, questions, segment tiles, and people links. \code{finding_supported()} checks whether a finding has supporting visible facts before it is presented. Opening a segment or profile changes the reading context; headline indicators belong to the saved interface state.
-\screen{inicio_1500.png}{Inicio, the research landing view}{This saved header reflects a different inventory from the historical result table.}
+\section{Home (Inicio): research entry point}
+\src{atlas/ui/views.py}{show_home()} presents findings, indicators, questions, segment tiles, and people links. \code{finding_supported()} checks whether a finding has supporting visible facts before it is presented. Opening a segment or profile changes the reading context; headline indicators belong to the current interface state.
+\screen{home_en.png}{Home, the research landing view}{The header counts the 89 segmented companies of the public release.}
 \clearpage
 
-\section{Encargos: request tracking}
-\src{atlas/ui/requests.py}{show_requests()} displays grouped requests, selected extraction leads, linked companies, status, and editable reply drafts. Manual status choices survive later imports. Research links are stored before work begins so failed attempts remain traceable. A draft is a local artifact requiring review, not evidence that a message was sent. No supplied \code{*_1500.png} depicts this page. No correspondence is included here.
+\section{Requests (Encargos): request tracking}
+\src{atlas/ui/requests.py}{show_requests()} displays grouped requests, selected extraction leads, linked companies, status, and editable reply drafts. Manual status choices survive later imports. Research links are stored before work begins so failed attempts remain traceable. A draft is a local artifact requiring review, not evidence that a message was sent. The public instance holds no requests, so no screenshot is included. No correspondence is included here.
 
 \section{Radar: published cohorts and value-chain layers}
 \src{atlas/ui/radar.py}{show_radar()} supports cohort and layer filtering, corrections, and selected background research. \src{atlas/radar.py}{classify_entries()} requires a nonempty tagline; a name alone is insufficient. Layer origins distinguish published lists, automated interpretation, and human revision. \code{robot_share()} excludes non-robotics and unclassified entries from its denominator. Crowding is a count within stored cohorts, not a census of all competitors or a market-size estimate.
-\screen{radar_1500.png}{Radar cohort overview}{Bars describe stored published-list entries and their assigned layers, with explicit denominator limits.}
+\screen{radar_en.png}{Radar cohort overview}{Bars describe stored published-list entries and their assigned layers, with explicit denominator limits.}
 \clearpage
 
-\section{Panorama: segment synthesis}
-The Panorama branch in \code{app.py} initially selects vision and separates overview, companies, evidence, and open questions. It exposes linked jobs and distinguishes original research drafts from the current synthesis. Refresh calls \src{atlas/pipeline.py}{synthesize()} for an exact segment. The absence of an accepted synthesis is displayed rather than filled with an unrelated segment's prose. No supplied screenshot depicts Panorama; its behavior is documented from the routing code and UI-check assertions.
+\section{Overview (Panorama): segment synthesis}
+The Panorama branch in \code{app.py} initially selects vision and separates overview, companies, evidence, and open questions. It exposes linked jobs and distinguishes original research drafts from the current synthesis. Refresh calls \src{atlas/pipeline.py}{synthesize()} for an exact segment. The absence of an accepted synthesis is displayed rather than filled with an unrelated segment's prose. No screenshot is included; its behavior is documented from the routing code and UI-check assertions.
 
-\section{Informe: sourced analysis}
-The Informe branch calls \src{atlas/analysis.py}{analyze()} through \code{launch_analysis()}; \code{show_analysis()} in \code{app.py} displays progress, prior analyses, output, citations, and editorial flags. A comparison may inherit stored verdict classes. The saved prose in Figure~\ref{fig:informe} illustrates rendering, not newly verified financial conclusions. A report's existence does not establish semantic correctness.
-\masked{informe_1500.png}{Informe, analysis request and saved reading}{The provider value and student identifier are masked in this rendering. Historical financial prose is shown only as interface context.\label{fig:informe}}{
-\fill[screenbg] (0.607,0.551) rectangle (0.660,0.582);
-\fill[screenbg] (0.235,0.278) rectangle (0.480,0.307);
-}
+\section{Report (Informe): sourced analysis}
+The Informe branch calls \src{atlas/analysis.py}{analyze()} through \code{launch_analysis()}; \code{show_analysis()} in \code{app.py} displays progress, prior analyses, output, citations, and editorial flags. A comparison may inherit stored verdict classes. Writing an analysis requires a language model, so on the public instance it needs an access code. A report's existence does not establish semantic correctness.
+\screen{report_en.png}{Report, analysis request view}{The request form is shown; generated analyses are produced only with an access code.}
 \clearpage
 
-\section{Evaluar idea: evidence-bound opportunity screening}
-\src{atlas/ui/evaluate.py}{show_evaluate()} supplies example inputs, an editable idea, execution controls, saved evaluations, downloads, evidence expanders, and a question-level verdict board. The screenshot is the input view. It does not show the completed report or prove the four questions were resolved. The result payload and exported guard information are the relevant artifacts for a reviewer.
-\masked{evaluar_idea_1500.png}{Evaluar idea, saved input view}{The provider value is masked in the rendering. Original pixel dimensions are retained, with the mask flattened into the delivered asset.}{
-\fill[screenbg] (0.239,0.259) rectangle (0.278,0.296);
-}
+\section{Evaluate idea (Evaluar idea): evidence-bound opportunity screening}
+\src{atlas/ui/evaluate.py}{show_evaluate()} supplies example inputs, an editable idea, execution controls, saved evaluations, downloads, evidence expanders, and a question-level verdict board. The screenshot is the input view. It does not show a completed report or prove the four questions were resolved. The result payload and exported guard information are the relevant artifacts for a reviewer; the three candidate evaluations reported in the paper are reproduced in Chapter~\ref{ch:followup}.
+\screen{evaluate_idea_en.png}{Evaluate idea, input view}{Example ideas prefill the input; running an evaluation requires an access code on the public instance.}
 \clearpage
 
-\section{Personas: directory and profile}
-\src{atlas/ui/views.py}{show_people()} presents directory cards, event filters, and a selected profile with linked organizations and sourced facts. \code{visible_relations()} supplies relationships with the applicable visibility boundary, while \code{ego_figure()} draws the local network. Directory and profile are two states of the same page. Public biography and relationship context support navigation; they are not evidence that a company satisfies the screen.
-\screen{personas_1500.png}{Personas directory}{Public professional cards link to profile states.}
-\clearpage
-\screen{perfil_1500.png}{Personas profile state}{The profile is a drill-down of the directory, not an additional navigation page. Displayed profile quantities are illustrative archive content.}
+\section{People (Personas): directory and profile}
+\src{atlas/ui/views.py}{show_people()} presents directory cards, event filters, and a selected profile with linked organizations and sourced facts. \code{visible_relations()} supplies relationships with the applicable visibility boundary, while \code{ego_figure()} draws the local network. Directory and profile are two states of the same page. Biographies are stored as researched and are partly in Spanish. Public biography and relationship context support navigation; they are not evidence that a company satisfies the screen.
+\screen{people_en.png}{People directory}{Public professional cards link to profile states.}
 \clearpage
 
-\section{Mapa: standalone relationship network}
-The Mapa branch embeds the output of \src{atlas/export.py}{export_map()}. The exported HTML uses local assets and includes company, person, actor, and event relationships, including the panel view. Filters, selection, zoom, and reset support exploration. Source-supported facts and inherited qualitative context coexist in the card, so a visible edge must be inspected for a linked fact rather than assumed to be newly verified. Simulador and Rentabilidad are separate app pages, not hidden map tabs in the current export.
-\screen{mapa_1500.png}{Mapa with event-panel relationships}{Network layout is an exploration aid and has no causal or economic-distance interpretation.}
+\section{Map (Mapa): standalone relationship network}
+The Mapa branch embeds the output of \src{atlas/export.py}{export_map()}. The exported HTML uses local assets and includes company, person, actor, and event relationships, including the panel view. Filters, selection, zoom, and reset support exploration. Source-supported facts and inherited qualitative context coexist in the card, so a visible edge must be inspected for a linked fact rather than assumed to be newly verified. Simulator and Profitability are separate app pages, not hidden map tabs in the current export.
+\screen{map_en.png}{Map of segments, companies and people}{Network layout is an exploration aid and has no causal or economic-distance interpretation.}
 \clearpage
 
-\section{Empresa: company evidence card}
+\section{Company (Empresa): company evidence card}
 The Empresa branch in \code{app.py} displays a selected company's profile, facts, products, relations, and perspectives by source layer. \code{show_fact()} exposes provenance and verification detail. A product price must have visible supporting evidence to be treated as supported. A headline capital figure, operating loss, and product price describe different measures and must not be combined into a margin estimate.
-\screen{empresa_boston_dynamics_1500.png}{Empresa, company profile and evidence}{The screenshot is a retained interface state; its headline figures are not additional experimental results.}
+\screen{company_en.png}{Company, profile and evidence for Unitree}{The four answers and the verdict shown are those of the full review; headline figures open their source and verbatim quotation.}
 \clearpage
 
-\section{Comparar: aligned measures and scatter exploration}
+\section{Compare (Comparar): aligned measures and scatter exploration}
 The Comparar branch offers preloaded pairs, side-by-side evidence and grid answers for two to four selected companies, and generated comparison reports. Its scatter view selects numeric fields and explicitly filters units per axis. It chooses the maximum recorded value per company for the chosen field and does not align financial periods. Missing-axis cases are reported as excluded. The selected-company measure table and scatter aggregation are different operations; neither establishes comparability of accounting scope.
-\screen{comparar_1500.png}{Comparar numeric-axis exploration}{This saved view illustrates axis and unit controls. Period alignment still requires a manual check.}
+\screen{compare_en.png}{Compare, numeric-axis exploration}{The view illustrates axis and unit controls. Period alignment still requires a manual check.}
 \clearpage
 
-\section{Rejilla: four-question matrix}
-The Rejilla branch displays stored answers and classes, a segment-level stacked chart, filters, and a full-answer selector. It retains blanks. Its displayed total is the number of rows after current filters, not a fixed research denominator. The screenshot contains only the visible portion of the live table; the PNG itself is included without additional cropping.
-\screen{rejilla_1500.png}{Rejilla, company screening matrix}{Historical totals in Chapter~\ref{ch:reproduce} come from the written week 9 snapshot, not from screenshot pixels.}
+\section{Grid (Rejilla): four-question matrix}
+The Rejilla branch displays stored answers and classes, a segment-level stacked chart, filters, and a full-answer selector. It retains blanks. Its displayed total is the number of rows after current filters, not a fixed research denominator. The screenshot shows the visible portion of the page.
+\screen{grid_en.png}{Grid, company screening matrix after the full review}{No company passes, so no green appears. The first-screen totals in Chapter~\ref{ch:reproduce} come from the written record, not from screenshot pixels.}
 \clearpage
 
-\section{Preguntar: local question and research launch}
-The Preguntar branch invokes \src{atlas/pipeline.py}{ask()} for base-grounded answers or launches \code{research()} for new evidence. Retrieved facts and profiles have distinct citation roles. If evidence is absent, a conservative answer should retain that absence. Optional deep research changes the operation from reading saved material to collecting new sources. No supplied screenshot depicts this page.
+\section{Ask (Preguntar): local question and research launch}
+The Preguntar branch invokes \src{atlas/pipeline.py}{ask()} for base-grounded answers or launches \code{research()} for new evidence. Retrieved facts and profiles have distinct citation roles. If evidence is absent, a conservative answer should retain that absence. Optional deep research changes the operation from reading saved material to collecting new sources. No screenshot is included.
 
-\section{Trabajos: persistent readings and followups}
-The Trabajos branch displays result summaries, logs and JSON in separate areas, parent and child navigation, and actions for local followups or expanded research. \code{continue_job()} in \code{app.py} passes persistent lineage into the pipeline. Historical readings can carry warnings when cited evidence is no longer visible. Raw text remains stored rather than silently rewritten. No supplied screenshot depicts this page.
+\section{Jobs (Trabajos): persistent readings and followups}
+The Trabajos branch displays result summaries, logs and JSON in separate areas, parent and child navigation, and actions for local followups or expanded research. \code{continue_job()} in \code{app.py} passes persistent lineage into the pipeline. Historical readings can carry warnings when cited evidence is no longer visible. Raw text remains stored rather than silently rewritten. No screenshot is included.
 
-\section{Revisión: review and source availability}
-The Revisión branch shows source state, review state, quotation, and URL. It filters older or failed sources, allows approval or rejection, and bypasses the cache when retrying failed evidence. Bulk approval is limited to successfully verified or internal-source pending records. Grid classes have a separate manual editor. Approval does not promote a weak verification state. No supplied screenshot depicts this page.
+\section{Review (Revisión): review and source availability}
+The Revisión branch shows source state, review state, quotation, and URL. It filters older or failed sources, allows approval or rejection, and bypasses the cache when retrying failed evidence. Bulk approval is limited to successfully verified or internal-source pending records. Grid classes have a separate manual editor. Approval does not promote a weak verification state. No screenshot is included.
 
-\section{Métodos: ways of financing time}
-The Métodos branch joins \code{methods} and \code{entity_methods} to display requirements, capital flags, and related cases. The paper's eight methods and student-specific feasibility assessment are a historical analytical synthesis, not a universally optimal financing policy. A method's presence in the archive does not prove that a new buyer will finance the proposed service. No supplied screenshot depicts this page.
+\section{Methods (Métodos): ways of financing time}
+The Métodos branch joins \code{methods} and \code{entity_methods} to display requirements, capital flags, and related cases. The paper's eight methods and student-specific feasibility assessment are a historical analytical synthesis, not a universally optimal financing policy. A method's presence in the archive does not prove that a new buyer will finance the proposed service. No screenshot is included.
 
-\section{Simulador: illustrative unit cash flow}
+\section{Simulator (Simulador): illustrative unit cash flow}
 The Simulador branch uses \src{mockup/economics.py}{first_year_cash()}, \code{cumulative_series()}, and \code{payback_month()}, with charts from \code{mockup/charts.py}. Controls vary materials, rental revenue, sale price, deployment, operation, and contract duration. The first-year calculation subtracts materials, deployment, and annual operation from either rental revenue or sale proceeds.
 
-The monthly series is a simplified scenario: it separates a fixed upfront rental amount from recurring receipts, applies monthly operation for rental, and annual operation to the sale series. The implementation's upfront rental amount is fixed in the calculation rather than controlled separately in the UI. These assumptions should be inspected before transferring the curve to a buyer's contract. The model omits many possible cash-flow components, including financing terms, taxes, utilization uncertainty, and repair distributions. No supplied screenshot depicts this page.
+The monthly series is a simplified scenario: it separates a fixed upfront rental amount from recurring receipts, applies monthly operation for rental, and annual operation to the sale series. The implementation's upfront rental amount is fixed in the calculation rather than controlled separately in the UI. These assumptions should be inspected before transferring the curve to a buyer's contract. The model omits many possible cash-flow components, including financing terms, taxes, utilization uncertainty, and repair distributions. No screenshot is included.
 
-\section{Rentabilidad: annual-account comparison}
-The Rentabilidad branch reads \code{data/universal_robots.json}, displays annual revenue and net-result series, and presents the underlying rows. The interface labels the accounting currency and scale. It is a separate annual-account view, not an estimate inferred from product prices. Company-wide net result cannot be substituted for the contribution of a new integration service. No supplied screenshot depicts this page.
+\section{Profitability (Rentabilidad): annual-account comparison}
+The Rentabilidad branch reads \code{data/universal_robots.json}, displays annual revenue and net-result series, and presents the underlying rows. The interface labels the accounting currency and scale. It is a separate annual-account view, not an estimate inferred from product prices. Company-wide net result cannot be substituted for the contribution of a new integration service. No screenshot is included.
 
 \chapter{Testing and quality}
 \section{What the offline tests establish}
@@ -403,7 +396,7 @@ The smoke check imports legacy cases into a temporary database, exports a tempor
 The optional \code{--screenshots} route launches a local browser, uses desktop and mobile viewports, checks for page exceptions, and saves full-page captures. It requires the existing browser tooling. It can write into the screenshot directory and should be run in a disposable copy. A screenshot is a visual artifact, not by itself an assertion that an economic statement is true.
 
 \section{Dated audit evidence and failure analysis}
-The September 27 to 28 audit reported that 17 baseline tests passed despite reproducible verification defects. After targeted fixes, its report records 22 offline tests and 11 UI pages passing. These counts describe that historical revision, not the current larger test inventory. The audit also reports SQLite integrity \code{ok} and no foreign-key violations.
+An earlier audit reported that 17 baseline tests passed despite reproducible verification defects. After targeted fixes, its report records 22 offline tests and 11 UI pages passing. These counts describe that historical revision, not the current larger test inventory. The audit also reports SQLite integrity \code{ok} and no foreign-key violations.
 
 The audit rechecked 232 web-backed fact and voice records against cached page snapshots. It did not freshly crawl 232 distinct URLs. It retained all 248 stored facts while reducing default visibility from 217 to 184, including 50 legacy internal-source facts. The reduction reflects stricter acceptance rules, not proof that every excluded statement was false.
 
@@ -415,18 +408,18 @@ Preparation was limited to offline source and document inspection, image inspect
 \chapter{Results reproduction}\label{ch:reproduce}
 \section{Freeze the observation boundary first}
 \begin{table}[htbp]\centering
-\caption{Week 9 screening preserved from the paper and number ledger.}
+\caption{First screen preserved from the paper and number ledger.}
 \begin{tabular}{lr}\toprule Class & Companies\\\midrule
 Pass & 6\\Partial & 12\\Does not pass & 31\\Insufficient evidence & 32\\\midrule
 Total & 81\\\bottomrule
 \end{tabular}\label{tab:results}
 \end{table}
-The ledger associates week 9 with October 5 to 9, 2026; this is a calendar association, not a proven database-export timestamp. Its review coverage is 37 manually reviewed profiles and 44 pending. It also records 44 missing fourth-question answers and only two companies with stored gross-margin figures, both reported through secondary sources. These are coverage observations, not a financial census.
+The ledger's date for the first screen is a calendar association, not a proven database-export timestamp. Its review coverage is 37 manually reviewed profiles and 44 pending. It also records 44 missing fourth-question answers and only two companies with stored gross-margin figures, both reported through secondary sources. These are coverage observations, not a financial census.
 
-The database kept growing after week 9 as new segments were researched. The public release snapshot of November 30, 2026 therefore contains 89 segmented companies rather than 81 (Section~\ref{sec:release}). The 6 passing companies are identical in both: Unitree, Deep Robotics, Ghost Robotics, CubeMars, Harmonic Drive, and Robovision. Screenshot headers can show still other inventories; their visible counts document interface states only.
+The database kept growing after the first screen as new segments were researched. The public release snapshot therefore contains 89 segmented companies rather than 81 (Section~\ref{sec:release}). The 6 passing companies are identical in both: Unitree, Deep Robotics, Ghost Robotics, CubeMars, Harmonic Drive, and Robovision. Screenshot headers can show still other inventories; their visible counts document interface states only.
 
 \section{Rebuild the public release snapshot}\label{sec:release}
-The public repository ships \code{data/atlas_export.json}, a dated snapshot with a \code{_meta} provenance block, and \code{scripts/reproduce.py}, which restores it into a new SQLite database and refuses to overwrite an existing one. On December 1, 2026 the following was run from a fresh clone of the repository, with Python 3.12.3 and the pinned requirements:
+The public repository ships \code{data/atlas_export.json}, a dated snapshot with a \code{_meta} provenance block, and \code{scripts/reproduce.py}, which restores it into a new SQLite database and refuses to overwrite an existing one. The following was run from a fresh clone of the repository, with Python 3.12.3 and the pinned requirements:
 \begin{lstlisting}
 git clone https://github.com/nunocorverag/atlas-robotics-research
 cd atlas-robotics-research
@@ -520,7 +513,7 @@ A comparable result checks the same evidence scope, citations, classes, and unre
 \section{Reproduction package and expected boundaries}
 The public release contains the source code, pinned requirements (Streamlit 1.64.0, Plotly 6.9.0, pandas 2.3.3), the dated snapshot with its provenance block, the offline map assets, the test suite, and the restoration script. Personal request content, chat history, and private tables are excluded from the snapshot by an allowlist in the restoration tool.
 
-Expected outputs are stated at the appropriate level: 81 for the frozen written week 9 table; the values in Section~\ref{sec:release} for the release snapshot; observed totals for any later database; and passing assertions only for checks actually run. This prevents a software inventory or successful build from becoming an unsupported research result.
+Expected outputs are stated at the appropriate level: 81 for the frozen written first-screen table; the values in Section~\ref{sec:release} for the release snapshot; observed totals for any later database; and passing assertions only for checks actually run. This prevents a software inventory or successful build from becoming an unsupported research result.
 
 \chapter{How the explanation changed and what primary filings add}\label{ch:followup}
 
@@ -538,7 +531,7 @@ Sep. & ``Universal Robots was profitable from 2010'' & Danish audited accounts: 
 Sep. & A new quadruped maker must build a cheaper body & Unitree Go2 from USD 1,600 against USD 74,500 for Spot at launch & Rejected: the body is already cheap; the repeated sale is the inspection service\\
 Sep. & ANYbotics was in financial crisis & More than EUR 127 million raised and more than 200 units shipped by September 2025 & Not supported by public evidence\\
 Oct. & A repeated sale is enough & Diligent Robotics served more than 25 hospitals and was sold for USD 29 million after raising more than USD 100 million & Insufficient: the fourth question, margin, was added\\
-Oct. & Margin can be read from the grid & 2 of 81 profiles recorded a gross margin, both from press reports & Gap identified; closed in part on December 1 (Section~\ref{sec:tr-margins})\\
+Oct. & Margin can be read from the grid & 2 of 81 profiles recorded a gross margin, both from press reports & Gap identified; closed in part at the end of the study (Section~\ref{sec:tr-margins})\\
 Nov. & The three candidate services can pass the screen & Comparables exist; no buyer price or delivery cost & All three partial\\
 Dec. & The two press margins are correct & Unitree and Deep Robotics prospectuses & Confirmed, with the metric clarified\\
 Dec. & The six historical passes hold under a full review & All 89 profiles reviewed under the four questions & Not supported: none passes; the six become partial (Section~\ref{sec:tr-review})\\\bottomrule
@@ -547,7 +540,7 @@ Dec. & The six historical passes hold under a full review & All 89 profiles revi
 The pattern matters for how the tool is built. Every correction came from going one level closer to the original document: from a slide to audited accounts, from a press report to a prospectus, from an anecdote to a funding announcement. Atlas stores the quotation and the source for each figure so that the next correction is cheap.
 
 \section{Gross margins from primary filings}\label{sec:tr-margins}
-The week 9 screen recorded a gross margin for 2 of 81 companies. On December 1, 2026 every company in the release snapshot that is listed, has filed a prospectus, or publishes audited accounts was searched in its own filings: STAR Market prospectuses on the Shanghai Stock Exchange and CNINFO, HKEX annual reports, DART business reports, Japanese consolidated results, SEC Forms 10-K, 20-F and 424B4, and the Danish Business Authority registry. Each record keeps the document title, URL, page or section and a verbatim excerpt. The script \code{scripts/verify_followup_margins.py} opens each URL and checks that the excerpt or its numbers appear; the Danish files are served compressed and were checked by hand. One company, Aeva Technologies, was excluded because its filing URL could not be opened for verification.
+The first screen recorded a gross margin for 2 of 81 companies. At the end of the study every company in the release snapshot that is listed, has filed a prospectus, or publishes audited accounts was searched in its own filings: STAR Market prospectuses on the Shanghai Stock Exchange and CNINFO, HKEX annual reports, DART business reports, Japanese consolidated results, SEC Forms 10-K, 20-F and 424B4, and the Danish Business Authority registry. Each record keeps the document title, URL, page or section and a verbatim excerpt. The script \code{scripts/verify_followup_margins.py} opens each URL and checks that the excerpt or its numbers appear; the Danish files are served compressed and were checked by hand. One company, Aeva Technologies, was excluded because its filing URL could not be opened for verification.
 
 \begin{longtable}{p{0.24\textwidth}p{0.17\textwidth}rp{0.1\textwidth}p{0.3\textwidth}}
 \caption{Gross margin by company and fiscal year from primary filings. R = reported by the company; D = derived from reported revenue and gross profit.}\label{tab:tr-margins}\\
@@ -619,6 +612,22 @@ Profiles manually reviewed & 37 & 89\\\bottomrule
 No company passes all four questions. The binding question is the substitute: no profile receives a pass for a documented comparison with the buyer's substitute (66 insufficient evidence, 19 partial, 4 does not pass). Margin follows (73 insufficient evidence; 2 pass, Unitree and Deep Robotics, from their prospectuses). The six historical passes all become partial: Unitree passes time to self-support and margin and is partial on repeated sale and substitute; Deep Robotics passes time to self-support and margin; Ghost Robotics, now coded as acquired, lacks evidence on substitute and margin; CubeMars, Harmonic Drive and Robovision rest on prices and descriptions rather than repeat purchases.
 
 Table~\ref{tab:tr-review} relates verdicts to outcomes. Of the 11 closed companies, 8 do not pass and none is partial; of the 62 independent companies, 3 do not pass and 26 are partial. This pattern is descriptive and partly circular: the reviewer knew each outcome, and closure itself is often the evidence that contradicts self-support. It shows that the screen separates the cases it was built from; it does not predict outcomes for new companies.
+
+\begin{table}[ht]
+\caption{Verdict changes for the same 89 companies, from the release snapshot (tag v1.0-paper, 37 profiles reviewed) to the full review (tag v1.3-reviewed). Rows: earlier verdict; columns: reviewed verdict.}
+\label{tab:tr-transition}
+\centering
+\begin{tabular}{lrrrr}\toprule
+Earlier $\downarrow$ / Reviewed $\rightarrow$ & Partial & Does not pass & Insufficient & Total\\\midrule
+Pass & 6 & 0 & 0 & 6\\
+Partial & 12 & 1 & 2 & 15\\
+Does not pass & 7 & 13 & 11 & 31\\
+Insufficient evidence & 4 & 2 & 31 & 37\\\midrule
+Total & 29 & 16 & 44 & 89\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tr-transition} compares the two results on the same 89 companies: 56 verdicts stayed and 33 changed. Three features of the review explain the changes. First, pass requires documented support for all four questions, and none of the six earlier passes had a documented substitute comparison, so all six became partial. Second, does not pass requires evidence that contradicts a necessary condition; 18 of the 31 earlier does-not-pass verdicts rested on missing evidence instead, so 11 became insufficient evidence and 7, which had support for a plausible repeated transaction, became partial. Third, the 52 profiles still pending in the release snapshot were reviewed for the first time; most earlier insufficient-evidence profiles (31 of 37) stayed there because the stored facts did not address the questions. The first screen of 81 companies cannot be compared in the same way, because no company-level export of it was kept.
 
 \chapter{Limitations and future work}
 \section{Evidence and inference}
