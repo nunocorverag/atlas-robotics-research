@@ -4,6 +4,8 @@
 \usepackage{lmodern}
 \usepackage[letterpaper,margin=0.85in]{geometry}
 \usepackage{graphicx}
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.85}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{booktabs,longtable,array}
@@ -292,7 +294,7 @@ Header totals, chart values, and generated prose in screenshots are interface il
 \section{Home (Inicio): research entry point}
 \src{atlas/ui/views.py}{show_home()} presents findings, indicators, questions, segment tiles, and people links. \code{finding_supported()} checks whether a finding has supporting visible facts before it is presented. Opening a segment or profile changes the reading context; headline indicators belong to the current interface state.
 \screen{home_en.png}{Home, the research landing view}{The header counts the 89 segmented companies of the public release.}
-\clearpage
+\FloatBarrier
 
 \section{Requests (Encargos): request tracking}
 \src{atlas/ui/requests.py}{show_requests()} displays grouped requests, selected extraction leads, linked companies, status, and editable reply drafts. Manual status choices survive later imports. Research links are stored before work begins so failed attempts remain traceable. A draft is a local artifact requiring review, not evidence that a message was sent. The public instance holds no requests, so no screenshot is included. No correspondence is included here.
@@ -300,7 +302,7 @@ Header totals, chart values, and generated prose in screenshots are interface il
 \section{Radar: published cohorts and value-chain layers}
 \src{atlas/ui/radar.py}{show_radar()} supports cohort and layer filtering, corrections, and selected background research. \src{atlas/radar.py}{classify_entries()} requires a nonempty tagline; a name alone is insufficient. Layer origins distinguish published lists, automated interpretation, and human revision. \code{robot_share()} excludes non-robotics and unclassified entries from its denominator. Crowding is a count within stored cohorts, not a census of all competitors or a market-size estimate.
 \screen{radar_en.png}{Radar cohort overview}{Bars describe stored published-list entries and their assigned layers, with explicit denominator limits.}
-\clearpage
+\FloatBarrier
 
 \section{Overview (Panorama): segment synthesis}
 The Panorama branch in \code{app.py} initially selects vision and separates overview, companies, evidence, and open questions. It exposes linked jobs and distinguishes original research drafts from the current synthesis. Refresh calls \src{atlas/pipeline.py}{synthesize()} for an exact segment. The absence of an accepted synthesis is displayed rather than filled with an unrelated segment's prose. No screenshot is included; its behavior is documented from the routing code and UI-check assertions.
@@ -308,37 +310,37 @@ The Panorama branch in \code{app.py} initially selects vision and separates over
 \section{Report (Informe): sourced analysis}
 The Informe branch calls \src{atlas/analysis.py}{analyze()} through \code{launch_analysis()}; \code{show_analysis()} in \code{app.py} displays progress, prior analyses, output, citations, and editorial flags. A comparison may inherit stored verdict classes. Writing an analysis requires a language model, so on the public instance it needs an access code. A report's existence does not establish semantic correctness.
 \screen{report_en.png}{Report, analysis request view}{The request form is shown; generated analyses are produced only with an access code.}
-\clearpage
+\FloatBarrier
 
 \section{Evaluate idea (Evaluar idea): evidence-bound opportunity screening}
 \src{atlas/ui/evaluate.py}{show_evaluate()} supplies example inputs, an editable idea, execution controls, saved evaluations, downloads, evidence expanders, and a question-level verdict board. The screenshot is the input view. It does not show a completed report or prove the four questions were resolved. The result payload and exported guard information are the relevant artifacts for a reviewer; the three candidate evaluations reported in the paper are reproduced in Chapter~\ref{ch:followup}.
 \screen{evaluate_idea_en.png}{Evaluate idea, input view}{Example ideas prefill the input; running an evaluation requires an access code on the public instance.}
-\clearpage
+\FloatBarrier
 
 \section{People (Personas): directory and profile}
 \src{atlas/ui/views.py}{show_people()} presents directory cards, event filters, and a selected profile with linked organizations and sourced facts. \code{visible_relations()} supplies relationships with the applicable visibility boundary, while \code{ego_figure()} draws the local network. Directory and profile are two states of the same page. Biographies are stored as researched and are partly in Spanish. Public biography and relationship context support navigation; they are not evidence that a company satisfies the screen.
 \screen{people_en.png}{People directory}{Public professional cards link to profile states.}
-\clearpage
+\FloatBarrier
 
 \section{Map (Mapa): standalone relationship network}
 The Mapa branch embeds the output of \src{atlas/export.py}{export_map()}. The exported HTML uses local assets and includes company, person, actor, and event relationships, including the panel view. Filters, selection, zoom, and reset support exploration. Source-supported facts and inherited qualitative context coexist in the card, so a visible edge must be inspected for a linked fact rather than assumed to be newly verified. Simulator and Profitability are separate app pages, not hidden map tabs in the current export.
 \screen{map_en.png}{Map of segments, companies and people}{Network layout is an exploration aid and has no causal or economic-distance interpretation.}
-\clearpage
+\FloatBarrier
 
 \section{Company (Empresa): company evidence card}
 The Empresa branch in \code{app.py} displays a selected company's profile, facts, products, relations, and perspectives by source layer. \code{show_fact()} exposes provenance and verification detail. A product price must have visible supporting evidence to be treated as supported. A headline capital figure, operating loss, and product price describe different measures and must not be combined into a margin estimate.
 \screen{company_en.png}{Company, profile and evidence for Unitree}{The four answers and the verdict shown are those of the full review; headline figures open their source and verbatim quotation.}
-\clearpage
+\FloatBarrier
 
 \section{Compare (Comparar): aligned measures and scatter exploration}
 The Comparar branch offers preloaded pairs, side-by-side evidence and grid answers for two to four selected companies, and generated comparison reports. Its scatter view selects numeric fields and explicitly filters units per axis. It chooses the maximum recorded value per company for the chosen field and does not align financial periods. Missing-axis cases are reported as excluded. The selected-company measure table and scatter aggregation are different operations; neither establishes comparability of accounting scope.
 \screen{compare_en.png}{Compare, numeric-axis exploration}{The view illustrates axis and unit controls. Period alignment still requires a manual check.}
-\clearpage
+\FloatBarrier
 
 \section{Grid (Rejilla): four-question matrix}
 The Rejilla branch displays stored answers and classes, a segment-level stacked chart, filters, and a full-answer selector. It retains blanks. Its displayed total is the number of rows after current filters, not a fixed research denominator. The screenshot shows the visible portion of the page.
 \screen{grid_en.png}{Grid, company screening matrix after the full review}{No company passes, so no green appears. The first-screen totals in Chapter~\ref{ch:reproduce} come from the written record, not from screenshot pixels.}
-\clearpage
+\FloatBarrier
 
 \section{Ask (Preguntar): local question and research launch}
 The Preguntar branch invokes \src{atlas/pipeline.py}{ask()} for base-grounded answers or launches \code{research()} for new evidence. Retrieved facts and profiles have distinct citation roles. If evidence is absent, a conservative answer should retain that absence. Optional deep research changes the operation from reading saved material to collecting new sources. No screenshot is included.
