@@ -110,3 +110,35 @@ def test_startup_bootstrap_never_replaces_a_database_built_by_hand():
         assert bootstrap(destination) is False
         assert destination.read_bytes() == before
         assert not (destination.parent / 'atlas.db-snapshot').exists()
+
+
+def test_startup_bootstrap_refreshes_a_managed_database_without_marker(monkeypatch):
+    from atlas.reproduce import bootstrap
+
+    with TemporaryDirectory() as temporary:
+        destination = Path(temporary) / 'data/atlas.db'
+        assert bootstrap(destination) is True
+        (destination.parent / 'atlas.db-snapshot').unlink()
+        with sqlite3.connect(destination) as db:
+            db.execute("INSERT INTO jobs(id, kind) VALUES ('stale', 'research')")
+        assert bootstrap(destination) is False
+        monkeypatch.setenv('ATLAS_MANAGED_DB', '1')
+        assert bootstrap(destination) is True
+        with sqlite3.connect(destination) as db:
+            assert db.execute('SELECT COUNT(*) FROM jobs').fetchone()[0] == 0
+        assert bootstrap(destination) is False
+
+
+def test_startup_bootstrap_keeps_the_old_database_when_a_rebuild_fails(monkeypatch):
+    import atlas.reproduce as reproduce
+
+    with TemporaryDirectory() as temporary:
+        destination = Path(temporary) / 'data/atlas.db'
+        snapshot = Path(temporary) / 'snapshot.json'
+        snapshot.write_bytes(reproduce.SNAPSHOT.read_bytes())
+        assert reproduce.bootstrap(destination, snapshot) is True
+        before = destination.read_bytes()
+        snapshot.write_text(snapshot.read_text(encoding='utf-8').replace('"_meta"', '"_broken"', 1), encoding='utf-8')
+        assert reproduce.bootstrap(destination, snapshot) is False
+        assert destination.read_bytes() == before
+        assert not (destination.parent / 'atlas.db-new').exists()

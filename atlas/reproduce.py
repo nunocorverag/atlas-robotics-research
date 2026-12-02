@@ -58,6 +58,13 @@ def _digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def _managed(destination):
+    """True where the database only ever comes from the snapshot: Streamlit Community Cloud
+    (the app is mounted under /mount/src) or ATLAS_MANAGED_DB=1. Databases created there
+    before the marker existed are refreshed once; a local database is never touched."""
+    return os.environ.get('ATLAS_MANAGED_DB') == '1' or str(Path(destination).resolve()).startswith('/mount/src/')
+
+
 def bootstrap(destination=DB, snapshot=SNAPSHOT):
     """Restore at startup, serializing concurrent Streamlit sessions.
 
@@ -76,11 +83,18 @@ def bootstrap(destination=DB, snapshot=SNAPSHOT):
             return False
         digest = _digest(snapshot)
         if destination.exists():
-            if not marker.exists() or marker.read_text().strip() == digest:
+            if not (marker.exists() or _managed(destination)):
+                return False
+            if marker.exists() and marker.read_text().strip() == digest:
                 return False
             fresh = destination.with_name(destination.name + '-new')
             fresh.unlink(missing_ok=True)
-            restore(snapshot, fresh)
+            try:
+                restore(snapshot, fresh)
+            except Exception as error:  # keep serving the old database rather than failing startup
+                fresh.unlink(missing_ok=True)
+                print(f'atlas: snapshot rebuild failed, keeping the current database: {error}')
+                return False
             os.replace(fresh, destination)
         else:
             restore(snapshot, destination)
