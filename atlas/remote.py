@@ -22,8 +22,14 @@ MAIN_TABLES = {
     'jobs': ('id',),
     'job_facts': ('job_id', 'fact_id'),
     'summary_versions': ('id',),
-    'segment_summaries': ('segment', 'origin'),
     'idea_evaluations': ('id',),
+}
+# only results someone chose to keep leave the machine
+SHARED_ONLY = {
+    'jobs': 'SELECT * FROM jobs WHERE shared=1',
+    'job_facts': 'SELECT * FROM job_facts WHERE job_id IN (SELECT id FROM jobs WHERE shared=1)',
+    'summary_versions': 'SELECT * FROM summary_versions WHERE job_id IN (SELECT id FROM jobs WHERE shared=1)',
+    'idea_evaluations': 'SELECT * FROM idea_evaluations WHERE shared=1',
 }
 USAGE_TABLES = {
     'model_usage': ('code_hash', 'utc_day'),
@@ -90,13 +96,26 @@ def _execute(statements):
 def _rows(db, table, keys):
     db.row_factory = sqlite3.Row
     try:
-        rows = db.execute(f'SELECT * FROM {table}').fetchall()
+        rows = db.execute(SHARED_ONLY.get(table, f'SELECT * FROM {table}')).fetchall()
     except sqlite3.OperationalError:
         return []
     out = []
     for row in rows:
         data = dict(row)
+        data.pop('owner', None)  # the session token stays on the machine
         pk = json.dumps([data[k] for k in keys], ensure_ascii=False)
+        if table == 'jobs' and data.get('result_json'):
+            try:
+                result = json.loads(data['result_json'])
+            except ValueError:
+                result = {}
+            files = {}
+            for key in ('markdown', 'cited_markdown', 'json'):
+                name = result.get(key) if isinstance(result, dict) else None
+                if isinstance(name, str) and Path(name).is_file():
+                    files[name] = Path(name).read_text(encoding='utf-8')
+            if files:
+                data['_files'] = files
         if table == 'idea_evaluations' and data.get('md_path'):
             md = Path(data['md_path'])
             if md.exists():
@@ -139,6 +158,22 @@ def save(main_db=None, usage_db=None, wait=False):
         threading.Thread(target=run, daemon=True).start()
 
 
+def forget(job_id, evaluation=None):
+    """Remove a discarded result from the durable store, if it was ever copied."""
+    if not enabled():
+        return
+    statements = [(REMOTE_SCHEMA, []),
+                  ("DELETE FROM atlas_rows WHERE tbl='jobs' AND pk=?", [json.dumps([job_id])]),
+                  ("DELETE FROM atlas_rows WHERE tbl IN ('job_facts','summary_versions') AND json_extract(data,'$.job_id')=?", [job_id])]
+    if evaluation is not None:
+        statements.append(("DELETE FROM atlas_rows WHERE tbl='idea_evaluations' AND pk=?", [json.dumps([evaluation])]))
+    try:
+        with _lock:
+            _execute(statements)
+    except Exception as exc:
+        print(f'atlas.remote: forget failed: {exc}', file=sys.stderr)
+
+
 def _insert(db, table, data):
     columns = [r[1] for r in db.execute(f'PRAGMA table_info({table})')]
     values = {k: v for k, v in data.items() if k in columns}
@@ -175,6 +210,11 @@ def restore(main_db=None, usage_db=None, force=False):
             if table in MAIN_TABLES:
                 if table == 'jobs' and data.get('status') == 'running':
                     data['status'] = 'failed'  # its worker died with the previous process
+                for name, text in (data.pop('_files', None) or {}).items():
+                    target = Path(name)
+                    if not target.exists():
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_text(text, encoding='utf-8')
                 markdown = data.pop('_markdown', None)
                 if markdown and data.get('md_path'):
                     md = Path(data['md_path'])

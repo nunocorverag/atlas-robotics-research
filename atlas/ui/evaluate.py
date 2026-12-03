@@ -52,6 +52,13 @@ def show_evaluate(db, launch, show_fact, progress):
     payload = json.loads(record['json'])
     data = payload['output']
     st.caption(t('Lectura automática: interpretaciones del redactor. Las citas verificadas se abren por separado.'))
+    from atlas.sharing import job_for_evaluation
+    from atlas.ui.share import decision
+    job = job_for_evaluation(db, record['id'])
+    if job:
+        decision(db, job, 'evaluate')
+    elif record.get('shared'):
+        st.caption(t('Guardado en el archivo compartido: cualquiera que abra Atlas lo puede ver.'))
     with st.container(border=True):
         st.subheader(t(data['verdict_class']).upper())
         st.write(t(data['idea_restated']))

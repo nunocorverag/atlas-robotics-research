@@ -27,12 +27,13 @@ def test_remote_copy_survives_a_wiped_container(monkeypatch):
         main, usage, cloud = root / 'a.db', root / 'usage.db', root / 'turso.db'
         monkeypatch.setattr(remote, '_send', fake_turso(cloud))
         monkeypatch.setattr(remote, '_restored', False)
+        monkeypatch.setattr(remote, 'USAGE_DB', usage)
         report = root / 'eval.md'
         report.write_text('# Evaluation', encoding='utf-8')
         with connect(main) as db:
-            db.execute("INSERT INTO jobs(id, kind, prompt, status) VALUES ('j1', 'analysis', 'q', 'done')")
-            db.execute("INSERT INTO jobs(id, kind, prompt, status) VALUES ('j2', 'analysis', 'q', 'running')")
-            db.execute("INSERT INTO idea_evaluations(idea, created_at, json, md_path) VALUES ('idea', 'now', '{}', ?)",
+            db.execute("INSERT INTO jobs(id, kind, prompt, status, shared) VALUES ('j1', 'analysis', 'q', 'done', 1)")
+            db.execute("INSERT INTO jobs(id, kind, prompt, status, shared) VALUES ('j2', 'analysis', 'q', 'running', 1)")
+            db.execute("INSERT INTO idea_evaluations(idea, created_at, json, md_path, shared) VALUES ('idea', 'now', '{}', ?, 1)",
                        (str(report),))
         with sqlite3.connect(usage) as db:
             db.execute('CREATE TABLE model_usage (code_hash TEXT, utc_day TEXT, calls INTEGER NOT NULL, PRIMARY KEY(code_hash, utc_day))')

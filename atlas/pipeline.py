@@ -35,8 +35,9 @@ def start(db, kind, prompt, backend, parent_job_id=None):
         if parent['status'] != 'done':
             raise ValueError('Only completed jobs can be continued')
     jid = uuid.uuid4().hex[:12]
-    db.execute('INSERT INTO jobs(id,kind,prompt,backend,status,started,log,parent_job_id) VALUES(?,?,?,?,?,?,?,?)',
-               (jid, kind, prompt, backend, 'running', now(), '', parent_job_id))
+    from .sharing import OWNER
+    db.execute('INSERT INTO jobs(id,kind,prompt,backend,status,started,log,parent_job_id,owner) VALUES(?,?,?,?,?,?,?,?,?)',
+               (jid, kind, prompt, backend, 'running', now(), '', parent_job_id, OWNER.get()))
     db.commit()
     return jid
 

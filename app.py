@@ -8,6 +8,7 @@ import os
 import ast
 import re
 import threading
+import uuid
 from contextvars import copy_context
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -20,6 +21,8 @@ import streamlit.components.v1 as components
 
 from atlas.reproduce import bootstrap
 from atlas import remote
+from atlas.sharing import OWNER
+from atlas.ui.share import decision
 from atlas.ui.cloud import configure, backend_select, ready
 from atlas.export import LABELS, export_map
 from atlas.pipeline import ask as pipeline_ask, report, research, synthesize, refresh_job_summary
@@ -108,6 +111,8 @@ except Exception:  # no secrets file: local use without durable storage
 bootstrap()
 remote.restore()
 runtime = configure()
+st.session_state.setdefault('atlas_owner', uuid.uuid4().hex)
+OWNER.set(st.session_state['atlas_owner'])  # launched jobs inherit it through copy_context()
 
 with connect() as db:
     if db.execute('SELECT COUNT(*) FROM entities').fetchone()[0] == 0:
@@ -301,6 +306,7 @@ def show_analysis(db, job):
         file = result.get(key)
         if file and Path(file).is_file():
             col.download_button(t(label), Path(file).read_bytes(), file_name=Path(file).name, key=job['id'] + key)
+    decision(db, job, 'report')
 
 
 def show_result(db, result):
@@ -837,6 +843,7 @@ with connect() as db:
             result = json.loads(job['result_json'] or '{}')
             heading(t(job['prompt']))
             job_stamp(job)
+            decision(db, job, 'jobs')
             article, rail = st.columns([2.4, 1], gap='large')
             with rail, st.container(key='job_rail'):
                 eyebrow(t('Ficha del trabajo'))

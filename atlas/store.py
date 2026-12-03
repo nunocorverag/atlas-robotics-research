@@ -84,6 +84,12 @@ def connect(path=DB):
     if 'parent_job_id' not in {r['name'] for r in db.execute('PRAGMA table_info(jobs)')}:
         db.execute('ALTER TABLE jobs ADD COLUMN parent_job_id TEXT REFERENCES jobs(id)')
         db.commit()
+    # shared: 1 once someone chose to keep the result in the shared archive; owner: random per-browser-session token
+    for table, column, ddl in (('jobs', 'shared', 'INTEGER NOT NULL DEFAULT 0'), ('jobs', 'owner', 'TEXT'),
+                               ('idea_evaluations', 'shared', 'INTEGER NOT NULL DEFAULT 0')):
+        if column not in {r['name'] for r in db.execute(f'PRAGMA table_info({table})')}:
+            db.execute(f'ALTER TABLE {table} ADD COLUMN {column} {ddl}')
+            db.commit()
     return db
 
 def rows(db, sql, args=()):
