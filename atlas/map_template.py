@@ -70,10 +70,10 @@ TEMPLATE = r"""<!doctype html>
   <input id="search" placeholder="Buscar nodo" aria-label="Buscar nodo">
   <select class="chip" id="segmentFilter" aria-label="Filtrar segmento"><option value="all">Todos los segmentos</option></select>
   <button class="chip" id="resetView" type="button">Centrar mapa</button>
-  <span class="chip sw" data-outcome="sostenida" style="--c:#ffffff">sostenida</span>
-  <span class="chip sw" data-outcome="abierta" style="--c:#c9ceb8">abierta</span>
-  <span class="chip sw" data-outcome="adquirida" style="--c:#8f9a82">adquirida</span>
-  <span class="chip sw" data-outcome="cerrada" style="--c:#4b5849">cerrada</span>
+  <span class="chip sw" data-outcome="sustained" style="--c:#ffffff">sostenida</span>
+  <span class="chip sw" data-outcome="open" style="--c:#c9ceb8">abierta</span>
+  <span class="chip sw" data-outcome="acquired" style="--c:#8f9a82">adquirida</span>
+  <span class="chip sw" data-outcome="closed" style="--c:#4b5849">cerrada</span>
   <span class="chip" id="tMethods">métodos</span>
   <span class="chip" id="tPairs">pares comparados</span>
   <span class="chip" id="tRelations">dueños y compras</span>
@@ -82,12 +82,12 @@ TEMPLATE = r"""<!doctype html>
   <button class="chip" id="focusPanel" type="button">Panel IROS</button>
   <select class="chip" id="layerFilter" aria-label="Filtrar origen de la evidencia">
     <option value="all">todas las fuentes</option>
-    <option value="registro">solo registro auditado</option>
-    <option value="empresa">lo que dice la empresa</option>
-    <option value="prensa">prensa</option>
-    <option value="analista">analistas</option>
-    <option value="operador">quien lo opera</option>
-    <option value="entregable">notas de investigación</option>
+    <option value="filing">solo registro auditado</option>
+    <option value="company">lo que dice la empresa</option>
+    <option value="press">prensa</option>
+    <option value="analyst">analistas</option>
+    <option value="operator">quien lo opera</option>
+    <option value="research_notes">notas de investigación</option>
   </select>
 </div>
 <div id="stats"></div>
@@ -97,9 +97,11 @@ TEMPLATE = r"""<!doctype html>
 </div>
 <script>/*__D3__*/</script>
 <script>
+const CODE_LABELS = /*__CODE_LABELS__*/;
+const codeLabel = value => CODE_LABELS[value] ?? value;
 const DATA = /*__DATA__*/;
-const OUTCOME_FILL = { sostenida:"#ffffff", abierta:"#c9ceb8", adquirida:"#8f9a82", cerrada:"#4b5849" };
-const VERDICT_STROKE = { pasa:"#60c893", parcial:"#e9bc5b", "no pasa":"#eb766b", "sin base":"#a4ae9c" };
+const OUTCOME_FILL = { sustained:"#ffffff", open:"#c9ceb8", acquired:"#8f9a82", closed:"#4b5849" };
+const VERDICT_STROKE = { pass:"#60c893", partial:"#e9bc5b", "fail":"#eb766b", "insufficient":"#a4ae9c" };
 const W = window.innerWidth, H = window.innerHeight;
 const svg = d3.select("#map").attr("width", W).attr("height", H);
 const root = svg.append("g");
@@ -170,7 +172,7 @@ const node = root.append("g").selectAll("g").data(nodes).join("g")
 node.filter(d => d.kind === "company").append("circle")
   .attr("r", radius)
   .attr("fill", d => OUTCOME_FILL[d.outcome] || "#a4ae9c")
-  .attr("stroke", d => d.outcome === "cerrada" ? "#a4ae9c" : "#202820")
+  .attr("stroke", d => d.outcome === "closed" ? "#a4ae9c" : "#202820")
   .attr("stroke-width", 1.5)
   .attr("stroke-dasharray", d => d.capital ? null : "3 3")
   .style("cursor", "pointer");
@@ -208,7 +210,7 @@ sim.on("tick", () => {
 const card = d3.select("#card"), body = d3.select("#cardBody");
 let pinned = null;
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const fmt = v => v == null || v === "" ? '<span style="color:#a4ae9c">sin dato</span>' : esc(v);
+const fmt = v => v == null || v === "" ? '<span style="color:#a4ae9c">sin dato</span>' : esc(codeLabel(v));
 const money = v => v == null ? fmt(null) : `${d3.format(",")(v)} millones USD`;
 const FIELD = {
   capital_raised_musd: "Capital levantado", last_valuation_musd: "Última valuación", acquisition_price_musd: "Precio de compra",
@@ -227,15 +229,15 @@ const FIELD = {
 };
 const UNIT = { MUSD: "millones de dólares", MCNY: "millones de yuanes", MHKD: "millones de dólares de Hong Kong", MCHF: "millones de francos suizos", MEUR: "millones de euros",
   MKRW: "millones de wones", USD: "dólares", CNY: "yuanes", MXN: "pesos mexicanos", EUR: "euros", BRL: "reales brasileños", "%": "%", pct: "%", percent: "%",
-  USD_per_12_month_deployment: "dólares por despliegue de 12 meses", anio: "año", anios: "años", year: "año", years: "años", weeks: "semanas", dias: "días", machines: "máquinas", projects: "proyectos", clients: "clientes", use_cases: "" };
+  USD_per_12_month_deployment: "dólares por despliegue de 12 meses", year: "año", years: "años", year: "año", years: "años", weeks: "semanas", days: "días", machines: "máquinas", projects: "proyectos", clients: "clientes", use_cases: "" };
 const WORD = {net:"neta",loss:"pérdida",revenue:"ingresos",share:"porcentaje",humanoid:"humanoides",ipo:"salida a bolsa",raise:"capital obtenido",unit:"unidad",price:"precio",capital:"capital",raised:"recaudado",customer:"cliente",research:"investigación",funding:"financiamiento",gov:"público",sold:"vendidas",units:"unidades",market:"mercado",size:"tamaño",growth:"crecimiento",employees:"empleados",countries:"países",citations:"citas académicas",papers:"publicaciones"};
 const fieldLabel = f => FIELD[f] || f.replace(/_(musd|mcny|mhkd|mkrw|meur|usd|cny|mxn|pct)(_|$)/g, "$2").replace(/_20\d{2}$/, "").split("_").map(w => WORD[w] || w).join(" ").replace(/^./, c => c.toUpperCase());
 const valueLabel = f => { const n = Number(f.value); const v = isNaN(n) ? esc(f.value) : d3.format(",")(n); const u = UNIT[f.unit] ?? esc(f.unit || ""); return u === "%" ? `${v}%` : `${v} ${u}`; };
 const BADGE = { verified: ["cita verificada", true], number_on_page: ["cifra en la página", true], derived: ["derivada", false], internal_source: ["nota de investigación", true] };
 const badge = f => { const b = BADGE[f.verification] || [f.verification, false]; return `<span class="badge ${b[1] ? "ok" : ""}" title="${esc(f.derivation || "")}">${b[0]}</span>`; };
-const LAYERS = [["registro", "Registro auditado o folleto"], ["empresa", "Lo que dice la empresa"], ["prensa", "Lo que reporta la prensa"],
-  ["analista", "Lo que dicen analistas"], ["operador", "Lo que ve quien lo opera"], ["entregable", "De las notas de investigación"]];
-const REL = {fundo:"Fundó",cofundo:"Cofundó",dirige:"Dirige",profesor_en:"Enseña en",investiga_en:"Investiga en",invierte_en:"Invierte en",consejo_de:"Consejo de",asesora:"Asesora",modera:"Modera",panelista_en:"Panelista en",alumno_de:"Estudió en",trabajo_en:"Trabajó en"};
+const LAYERS = [["filing", "Registro auditado o folleto"], ["company", "Lo que dice la empresa"], ["press", "Lo que reporta la prensa"],
+  ["analyst", "Lo que dicen analistas"], ["operator", "Lo que ve quien lo opera"], ["research_notes", "De las notas de investigación"]];
+const REL = {founded:"Fundó",cofounded:"Cofundó",leads:"Dirige",professor_at:"Enseña en",researches_at:"Investiga en",invests_in:"Invierte en",board_member_of:"Consejo de",advises:"Asesora",moderates:"Modera",panelist_at:"Panelista en",alumnus_of:"Estudió en",worked_at:"Trabajó en"};
 function factsTable(fs) {
   return `<table class="facts">${fs.map(f => `<tr><td>${esc(fieldLabel(f.field))}${f.as_of ? ` <span style="color:#a4ae9c">(${esc(f.as_of)})</span>` : ""}${badge(f)}
     ${f.url && f.url.startsWith("http") ? `<details><summary>fuente: ${esc(f.publisher || new URL(f.url).hostname)}</summary><p class="quote">"${esc(f.quote)}"</p><a href="${esc(f.url)}" target="_blank">abrir</a></details>` : `<div class="quote">${(/semana_\d+\.md/.test(f.url || "") && "notas de investigación internas, no públicas") || esc(f.url || "")}</div>`}</td>
@@ -276,7 +278,7 @@ function render(d) {
   const methodsTxt = (d.method_ids || []).filter(m => DATA.methods[m]).map(m => `${m}. ${esc(DATA.methods[m])}`).join("<br>");
   body.html(`
     <h2>${esc(d.id)}</h2>
-    <div class="sub">${esc(d.segment_label)} · ${esc(d.outcome || "sin resultado")}${d.country ? " · " + esc(d.country) : ""}${d.status ? " · " + esc(d.status) : ""}</div>
+    <div class="sub">${esc(d.segment_label)} · ${esc(codeLabel(d.outcome || "sin resultado"))}${d.country ? " · " + esc(d.country) : ""}${d.status ? " · " + esc(codeLabel(d.status)) : ""}</div>
     <dl>
       <dt>Quién paga</dt><dd>${fmt(d.who_pays)}</dd>
       ${d.business_model ? `<dt>Modelo</dt><dd>${esc(d.business_model)}</dd>` : ""}
@@ -286,11 +288,11 @@ function render(d) {
       <dt>Cómo compró tiempo</dt><dd>${methodsTxt || fmt(null)}</dd>
     </dl>
     <div class="grid"><h3>Rejilla</h3>
-      <p class="q"><b>Plazo que exige la unidad.</b> ${fmt(g.q1_plazo)}</p>
-      <p class="q"><b>La venta se repite.</b> ${fmt(g.q2_venta_repetida)}</p>
-      <p class="q"><b>Sustituto.</b> ${fmt(g.q3_sustituto)}</p>
+      <p class="q"><b>Plazo que exige la unidad.</b> ${fmt(g.q1_time)}</p>
+      <p class="q"><b>La venta se repite.</b> ${fmt(g.q2_repeat_sale)}</p>
+      <p class="q"><b>Sustituto.</b> ${fmt(g.q3_substitute)}</p>
       <p class="q"><b>Veredicto.</b> ${fmt(g.verdict)}</p>
-      <p class="q"><b>Margen.</b> ${fmt(g.q4_margen)}</p>
+      <p class="q"><b>Margen.</b> ${fmt(g.q4_margin)}</p>
     </div>
     ${layerBlocks(d)}
     ${(d.products || []).length ? `<div class="grid"><h3>Productos</h3>${d.products.map(p => `<p class="q"><b>${esc(p.name)}</b> ${p.price_usd ? d3.format(",")(p.price_usd) + " USD" : fmt(null)}${p.notes ? ` <span style="color:#a4ae9c">${esc(p.notes)}</span>` : ""}</p>`).join("")}</div>` : ""}
@@ -338,7 +340,7 @@ function applyFilters() {
   d3.select('#stats').text(selectedHub
     ? `${selectedHub.label} · ${nodes.filter(d => d.kind === 'company' && shown(d)).length} empresas visibles`
     : `${S.companies} empresas · ${S.people} personas · ${S.segments} segmentos · ${S.facts} evidencias visibles`);
-  node.filter(d => d.kind === "company").select("circle").attr("stroke", d => q && d.id.toLowerCase().includes(q) ? "#ffffff" : showVerdict ? (VERDICT_STROKE[d.grid?.verdict_class] || VERDICT_STROKE["sin base"]) : (d.outcome === "cerrada" ? "#a4ae9c" : "#202820")).attr("stroke-width", d => q && d.id.toLowerCase().includes(q) ? 3 : showVerdict ? 2.5 : 1.5);
+  node.filter(d => d.kind === "company").select("circle").attr("stroke", d => q && d.id.toLowerCase().includes(q) ? "#ffffff" : showVerdict ? (VERDICT_STROKE[d.grid?.verdict_class] || VERDICT_STROKE["insufficient"]) : (d.outcome === "closed" ? "#a4ae9c" : "#202820")).attr("stroke-width", d => q && d.id.toLowerCase().includes(q) ? 3 : showVerdict ? 2.5 : 1.5);
   link.style("display", l => visibleLink(l) && shown(l.source) && shown(l.target) ? null : "none");
   sim.force("link").strength(l => l.kind === "segment" ? 0.9 : l.kind === "method" ? (showMethods ? 0.25 : 0) : l.kind === "relation" ? 0.6 : 0.03);
   sim.alpha(0.5).restart();
@@ -439,14 +441,17 @@ if __name__ == "__main__":
 
 def localized_template(lang='en'):
     """Translate static map labels before inserting data or the D3 library."""
+    import json
+    from .codes import CODE_LABELS_ES, CODE_LABELS_EN
+    template = TEMPLATE.replace('/*__CODE_LABELS__*/', json.dumps(CODE_LABELS_ES if lang == 'es' else CODE_LABELS_EN, ensure_ascii=False))
     if lang == 'es':
-        return TEMPLATE
+        return template
     import re
     from .i18n import TRANSLATIONS
 
     labels = dict(TRANSLATIONS)
     labels.update(MAP_LABELS)
-    html = TEMPLATE.replace('lang="es"', 'lang="en"')
+    html = template.replace('lang="es"', 'lang="en"')
     # HTML text and accessibility labels are display-only, including HTML in JS templates.
     def text_node(match):
         text = match.group(1)

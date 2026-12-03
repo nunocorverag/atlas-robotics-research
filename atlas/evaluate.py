@@ -1,4 +1,5 @@
 """Evidence-bound idea evaluations with conservative fallbacks and exports."""
+from .codes import normalize, to_code
 import copy
 import json
 import re
@@ -22,6 +23,7 @@ TEXT_SCHEMA = obj({'text': {'type': 'string'}})
 
 
 def validate(data, schema=EVALUATION_SCHEMA):
+    data = normalize(data)
     """Validate strict output locally, including enums and nullable method objects."""
     if 'anyOf' in schema:
         for option in schema['anyOf']:
@@ -78,14 +80,14 @@ def fallback_evaluation(idea, scope, facts):
                                 'lesson': 'Revisar las citas antes de trasladar el caso a esta idea.',
                                 'fact_ids': [f['id'] for f in visible]})
     return {'idea_restated': re.sub(r'[\u2013\u2014]', ',', idea), 'questions': {key: {'answer': 'Sin evidencia suficiente para cerrar esta pregunta.',
-            'verdict_class': 'sin base', 'fact_ids': []} for key in QUESTION_KEYS}, 'comparables': comparables,
+            'verdict_class': 'insufficient', 'fact_ids': []} for key in QUESTION_KEYS}, 'comparables': comparables,
             'time_method': None, 'kill_criteria': ['El comprador rechaza pagar por resolver el problema.',
                 'El comprador resuelve el problema con su sustituto actual sin cambiar su gasto.',
                 'El precio aceptado no cubre el costo observado de entregar el servicio.'],
             'cheapest_test': ['Hablar con un comprador que tenga el problema y observar cómo lo resuelve hoy.',
                 'Ofrecer una entrega manual acotada con precio y fecha, y pedir un compromiso de pago.',
                 'Registrar la respuesta y los costos reales antes de construir.'],
-            'crowding': {'layer': 'sin_clasificar', 'count': 0, 'names': []}, 'verdict_class': 'sin base',
+            'crowding': {'layer': 'unclassified', 'count': 0, 'names': []}, 'verdict_class': 'insufficient',
             'verdict': 'Sin base suficiente para defender la idea con la evidencia disponible.',
             'cited_fact_ids': [], 'missing': ['Validar comprador, venta repetida y margen con evidencia directa.']}
 
@@ -139,14 +141,14 @@ def guard_evaluation(data, facts, scope, radar_all, methods, repair=None):
             flagged['question_' + key] = sorted(unknown)
         question['fact_ids'] = sorted(set(question['fact_ids']) & known)
         if not question['fact_ids']:
-            question['verdict_class'] = 'sin base'
+            question['verdict_class'] = 'insufficient'
     classes = [q['verdict_class'] for q in data['questions'].values()]
-    if data['verdict_class'] == 'pasa' and ('no pasa' in classes or classes.count('sin base') > 1):
-        data['verdict_class'] = 'sin base' if classes.count('sin base') > 1 else 'parcial'
+    if data['verdict_class'] == 'pass' and ('fail' in classes or classes.count('insufficient') > 1):
+        data['verdict_class'] = 'insufficient' if classes.count('insufficient') > 1 else 'partial'
         flagged['verdict_rule'] = 'El veredicto fue limitado por las respuestas de la rejilla.'
     visible_companies = sum(bool(ids) for ids in by_name.values())
     if visible_companies < 3:
-        data['verdict_class'] = 'sin base'
+        data['verdict_class'] = 'insufficient'
         warning = f'Solo hay {visible_companies} empresas recuperadas con hechos visibles; se requieren al menos 3.'
         data['missing'].append(warning)
         data['verdict'] = warning + ' ' + data['verdict']
@@ -155,7 +157,7 @@ def guard_evaluation(data, facts, scope, radar_all, methods, repair=None):
         data['time_method'] = None
         flagged['time_method'] = 'Método fuera de la base descartado.'
     layer = data['crowding']['layer']
-    matches = [e for e in radar_all if e['layer'] == layer] if layer != 'sin_clasificar' else []
+    matches = [e for e in radar_all if e['layer'] == layer] if layer != 'unclassified' else []
     data['crowding'] = {'layer': layer, 'count': len(matches), 'names': [e['name'] for e in matches]}
     if set(data['cited_fact_ids']) - known:
         flagged['cited_fact_ids'] = sorted(set(data['cited_fact_ids']) - known)
@@ -167,7 +169,7 @@ def guard_evaluation(data, facts, scope, radar_all, methods, repair=None):
     return flagged
 
 
-QUESTION_LABELS = {'plazo': 'Plazo', 'venta_repetida': 'Venta repetida', 'sustituto': 'Sustituto', 'margen': 'Margen'}
+QUESTION_LABELS = {'time': 'Plazo', 'repeat_sale': 'Venta repetida', 'substitute': 'Sustituto', 'margin': 'Margen'}
 
 
 def editorial_notes(flagged):

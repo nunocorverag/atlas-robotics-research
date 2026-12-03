@@ -19,7 +19,7 @@ def test_import_and_idempotency():
             assert import_legacy(db)==37
             import_legacy(db)
             assert db.execute('SELECT COUNT(*) FROM entities').fetchone()[0]==37
-            batch={'batch':'sample','companies':[{'name':'Anybotics','aliases':['ANYbotics AG'],'segment':'cuadrupedos','facts':[{'field':'capital_raised_musd','value':50,'url':'https://example.com','quote':'raises $50 million'}]}]}
+            batch={'batch':'sample','companies':[{'name':'Anybotics','aliases':['ANYbotics AG'],'segment':'quadrupeds','facts':[{'field':'capital_raised_musd','value':50,'url':'https://example.com','quote':'raises $50 million'}]}]}
             import_batch(db,batch);import_batch(db,batch)
             assert db.execute('SELECT COUNT(*) FROM facts WHERE url=?',('https://example.com',)).fetchone()[0]==1
 
@@ -64,22 +64,22 @@ def test_v3_migration_and_q4_import():
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / 'old.db'
         with sqlite3.connect(path) as raw:
-            raw.execute('CREATE TABLE grid(entity_id INTEGER PRIMARY KEY,q1_plazo TEXT,q2_venta_repetida TEXT,q3_sustituto TEXT,verdict TEXT,origin TEXT,review TEXT)')
+            raw.execute('CREATE TABLE grid(entity_id INTEGER PRIMARY KEY,q1_time TEXT,q2_repeat_sale TEXT,q3_substitute TEXT,verdict TEXT,origin TEXT,review TEXT)')
         with connect(path) as db:
             cols = {x['name'] for x in db.execute('PRAGMA table_info(grid)')}
-            assert {'q4_margen', 'verdict_class'} <= cols
+            assert {'q4_margin', 'verdict_class'} <= cols
             assert db.execute("SELECT name FROM sqlite_master WHERE name='embeddings'").fetchone()
-            import_batch(db, {'companies': [{'name': 'Margin Robot', 'segment': 'cuadrupedos',
-                                             'grid': {'q4_margen': 'sin dato', 'verdict': 'No pasa la rejilla'}}]})
+            import_batch(db, {'companies': [{'name': 'Margin Robot', 'segment': 'quadrupeds',
+                                             'grid': {'q4_margin': 'no_data', 'verdict': 'No pasa la rejilla'}}]})
             row = db.execute('SELECT * FROM grid').fetchone()
-            assert row['q4_margen'] == 'sin dato'
-            assert analysis.verdict_class(row['verdict']) == 'no pasa'
+            assert row['q4_margin'] == 'no_data'
+            assert analysis.verdict_class(row['verdict']) == 'fail'
 
 
 def test_analysis_guards_sources_and_scope():
     facts = [{'id': 3, 'value': '50', 'unit': None, 'quote': '50 robots', 'url': 'https://example.org/a',
-              'publisher': 'Ejemplo', 'claim': '50 robots', 'published': '2026', 'layer': 'empresa', 'name': 'A'},
-             {'id': 4, 'value': '4', 'url': 'week_02/semana_2.md', 'layer': 'entregable', 'name': 'A'}]
+              'publisher': 'Ejemplo', 'claim': '50 robots', 'published': '2026', 'layer': 'company', 'name': 'A'},
+             {'id': 4, 'value': '4', 'url': 'week_02/semana_2.md', 'layer': 'research_notes', 'name': 'A'}]
     assert analysis.guard_text('51 robots [f3]', facts)['unsupported_numbers'] == ['51']
     assert analysis.guard_text('50 robots [f999]', facts)['missing_ids'] == [999]
     assert analysis.guard_text('Texto \u2014 largo', facts)['dash']
@@ -87,20 +87,20 @@ def test_analysis_guards_sources_and_scope():
     assert len(entries) == 2 and 'Notas de investigación internas' in entries[1] and 'empresa' in caveat
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
-            import_batch(db, {'companies': [{'name': 'A', 'segment': 'cuadrupedos'},
-                                             {'name': 'B', 'segment': 'cuadrupedos'},
-                                             {'name': 'C', 'segment': 'humanoides'}]})
-            assert [e['name'] for e in analysis.resolve_scope(db, 'Comparar A y B', companies=['A', 'B'])] == ['A', 'B']
-            assert [e['name'] for e in analysis.resolve_scope(db, 'cuadrupedos')] == ['A', 'B']
+            import_batch(db, {'companies': [{'name': 'A', 'segment': 'quadrupeds'},
+                                             {'name': 'B', 'segment': 'quadrupeds'},
+                                             {'name': 'C', 'segment': 'humanoids'}]})
+            assert [e['name'] for e in analysis.resolve_scope(db, 'Compare A y B', companies=['A', 'B'])] == ['A', 'B']
+            assert [e['name'] for e in analysis.resolve_scope(db, 'quadrupeds')] == ['A', 'B']
 
 
 def test_analysis_render_structure_and_validation():
     data = {'title': 'Cuadrúpedos', 'deck': 'El servicio paga la espera.',
             'opening': ['Primera lectura.', 'Segunda lectura.'],
             'parts': [{'heading': x, 'paragraphs': ['Sin dato suficiente.']} for x in ('Mercado', 'Casos', 'México')],
-            'grid_rows': [{'company': 'A', 'plazo': 'sin dato', 'venta_repetida': 'sin dato',
-                           'sustituto': 'sin dato', 'margen': 'sin dato', 'veredicto': 'sin dato',
-                           'verdict_class': 'sin base'}],
+            'grid_rows': [{'company': 'A', 'time': 'no_data', 'repeat_sale': 'no_data',
+                           'substitute': 'no_data', 'margin': 'no_data', 'verdict': 'no_data',
+                           'verdict_class': 'insufficient'}],
             'lessons': [{'lesson': 'Falta medir el margen.', 'evidence': 'No hay dato verificado.'}],
             'missing': ['Margen por venta'], 'questions': ['¿Quién compra?'], 'cited_fact_ids': []}
     analysis.validate(data)
@@ -117,19 +117,19 @@ def test_analysis_render_structure_and_validation():
 def test_analyze_mocked_writer_exports_and_records_job():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
-            store.entity(db, 'Test Robot', segment='cuadrupedos')
+            store.entity(db, 'Test Robot', segment='quadrupeds')
             def writer(prompt, schema):
                 return {'title': 'Prueba', 'deck': 'Sin dato suficiente.',
                         'opening': ['Sin dato suficiente.', 'Falta evidencia verificable.'],
                         'parts': [{'heading': x, 'paragraphs': ['Sin dato suficiente.']}
                                   for x in ('Mercado', 'Casos', 'Lectura')],
-                        'grid_rows': [{'company': 'Test Robot', 'plazo': 'sin dato',
-                                       'venta_repetida': 'sin dato', 'sustituto': 'sin dato',
-                                       'margen': 'sin dato', 'veredicto': 'sin dato',
-                                       'verdict_class': 'sin base'}],
+                        'grid_rows': [{'company': 'Test Robot', 'time': 'no_data',
+                                       'repeat_sale': 'no_data', 'substitute': 'no_data',
+                                       'margin': 'no_data', 'verdict': 'no_data',
+                                       'verdict_class': 'insufficient'}],
                         'lessons': [{'lesson': 'Falta evidencia.', 'evidence': 'No hay dato suficiente.'}],
                         'missing': ['Margen'], 'questions': ['¿Quién compra?'], 'cited_fact_ids': []}
-            result = analysis.analyze(db, 'cuadrupedos', writer=writer, output_dir=Path(tmp) / 'reports')
+            result = analysis.analyze(db, 'quadrupeds', writer=writer, output_dir=Path(tmp) / 'reports')
             assert Path(result['markdown']).is_file() and Path(result['cited_markdown']).is_file()
             assert db.execute("SELECT status FROM jobs WHERE kind='analysis'").fetchone()[0] == 'done'
 
@@ -137,21 +137,21 @@ def test_analyze_mocked_writer_exports_and_records_job():
 def test_ollama_placeholders_use_grounded_fallback():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
-            eid = store.entity(db, 'Test Robot', segment='cuadrupedos')
+            eid = store.entity(db, 'Test Robot', segment='quadrupeds')
             store.add_fact(db, {'field': 'units_sold', 'value': 4, 'claim': 'Vendió 4 unidades',
-                                'url': 'https://example.test', 'quote': 'Vendió 4 unidades', 'layer': 'empresa'},
+                                'url': 'https://example.test', 'quote': 'Vendió 4 unidades', 'layer': 'company'},
                            eid, verification='verified')
-            placeholder = {'title': 'sin base', 'deck': 'sin base', 'opening': ['sin base', 'sin base'],
-                           'parts': [{'heading': 'sin base', 'paragraphs': ['sin base']} for _ in range(3)],
-                           'grid_rows': [{'company': 'sin base', 'plazo': 'sin base', 'venta_repetida': 'sin base',
-                                          'sustituto': 'sin base', 'margen': 'sin base', 'veredicto': 'sin base',
-                                          'verdict_class': 'sin base'}],
-                           'lessons': [{'lesson': 'sin base', 'evidence': 'sin base'}],
-                           'missing': ['sin base'], 'questions': ['sin base'], 'cited_fact_ids': []}
+            placeholder = {'title': 'insufficient', 'deck': 'insufficient', 'opening': ['insufficient', 'insufficient'],
+                           'parts': [{'heading': 'insufficient', 'paragraphs': ['insufficient']} for _ in range(3)],
+                           'grid_rows': [{'company': 'insufficient', 'time': 'insufficient', 'repeat_sale': 'insufficient',
+                                          'substitute': 'insufficient', 'margin': 'insufficient', 'verdict': 'insufficient',
+                                          'verdict_class': 'insufficient'}],
+                           'lessons': [{'lesson': 'insufficient', 'evidence': 'insufficient'}],
+                           'missing': ['insufficient'], 'questions': ['insufficient'], 'cited_fact_ids': []}
             with patch.object(analysis, 'structured_local', return_value=placeholder):
-                result = analysis.analyze(db, 'cuadrupedos', backend='ollama', output_dir=Path(tmp) / 'reports')
+                result = analysis.analyze(db, 'quadrupeds', backend='ollama', output_dir=Path(tmp) / 'reports')
             text = Path(result['cited_markdown']).read_text()
-            assert 'sin base\n\n#' not in text
+            assert 'insufficient\n\n#' not in text
             assert 'Vendió 4 unidades [f' in text
             assert result['scope'] == ['Test Robot']
 
@@ -163,8 +163,8 @@ def test_model_json_with_trailing_text():
 def test_embeddings_incremental_and_keyword_fallback():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
-            import_batch(db, {'companies': [{'name': 'Unitree', 'segment': 'cuadrupedos'},
-                                             {'name': 'Other', 'segment': 'humanoides'}]})
+            import_batch(db, {'companies': [{'name': 'Unitree', 'segment': 'quadrupeds'},
+                                             {'name': 'Other', 'segment': 'humanoids'}]})
             fake = lambda texts, model: [[1.0, 0.0] if 'Unitree' in x else [0.0, 1.0] for x in texts]
             assert embed(db, embedder=fake) == 2
             assert embed(db, embedder=fake) == 0
@@ -176,7 +176,7 @@ def test_embeddings_incremental_and_keyword_fallback():
 def test_recheck_preserves_visible_fact_on_fetch_failure():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
-            eid = store.entity(db, 'Freshness Robot', segment='cuadrupedos')
+            eid = store.entity(db, 'Freshness Robot', segment='quadrupeds')
             fid = store.add_fact(db, {'field': 'units_sold', 'value': 4, 'url': 'https://example.test', 'quote': '4 robots'},
                                  eid, verification='verified')
             db.execute("UPDATE facts SET verified_at='2020-01-01' WHERE id=?", (fid,))
@@ -215,15 +215,15 @@ def test_export_names():
 def test_backend_mock():
     class MockBackend:
         def run(self,prompt,schema):
-            if 'planear' in prompt:return {'segment':'cuadrupedos','entities':['Example Robotics'],'questions':['Quién paga']}
-            return {'companies':[{'name':'Example Robotics','segment':'cuadrupedos','facts':[]}]}
+            if 'planear' in prompt:return {'segment':'quadrupeds','entities':['Example Robotics'],'questions':['Quién paga']}
+            return {'companies':[{'name':'Example Robotics','segment':'quadrupeds','facts':[]}]}
     with TemporaryDirectory() as tmp:
         original_root=pipeline.ROOT
         pipeline.ROOT=Path(tmp)
         (Path(tmp)/'research_inbox/jobs').mkdir(parents=True)
         (Path(tmp)/'research_inbox/SCHEMA.md').write_text('JSON schema example')
         with connect(Path(tmp)/'db.sqlite') as db:
-            result=pipeline.research(db,'Example Robotics',backend_obj=MockBackend(),model=lambda prompt:'sin dato')
+            result=pipeline.research(db,'Example Robotics',backend_obj=MockBackend(),model=lambda prompt:'no_data')
             assert result['has_evidence'] is False
             assert 'No hay evidencia' in result['summary']
         pipeline.ROOT=original_root
@@ -236,13 +236,13 @@ def test_entity_keys_merge():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp)/'db.sqlite') as db:
             import_legacy(db)
-            import_batch(db,{'companies':[{'name':'Unitree Robotics','segment':'cuadrupedos','facts':[]}],
-                             'voices':[{'entity':'Unitree (respuesta oficial)','layer':'empresa','claim':'x','url':'https://a','quote':'q'},
-                                       {'entity':'Analistas de mercado','layer':'analista','claim':'y','url':'https://b','quote':'q'}]})
+            import_batch(db,{'companies':[{'name':'Unitree Robotics','segment':'quadrupeds','facts':[]}],
+                             'voices':[{'entity':'Unitree (respuesta oficial)','layer':'company','claim':'x','url':'https://a','quote':'q'},
+                                       {'entity':'Analistas de mercado','layer':'analyst','claim':'y','url':'https://b','quote':'q'}]})
             assert db.execute("SELECT COUNT(*) FROM entities WHERE name LIKE 'Unitree%'").fetchone()[0]==1
-            assert db.execute("SELECT segment FROM entities WHERE name='Unitree'").fetchone()[0]=='cuadrupedos'
+            assert db.execute("SELECT segment FROM entities WHERE name='Unitree'").fetchone()[0]=='quadrupeds'
             assert db.execute("SELECT COUNT(*) FROM entities WHERE name LIKE 'Analistas%'").fetchone()[0]==0
-            assert db.execute("SELECT COUNT(*) FROM voices WHERE entity_id IS NULL AND segment='cuadrupedos'").fetchone()[0]==1
+            assert db.execute("SELECT COUNT(*) FROM voices WHERE entity_id IS NULL AND segment='quadrupeds'").fetchone()[0]==1
 
 def test_amounts_in_many_formats():
     cases=[(2010,'annual revenue reached 2.01 billion yuan','MCNY'),(337,'3.37亿元','MCNY'),(28.684,'2868.4万元','MCNY'),
@@ -273,10 +273,10 @@ def test_summary_and_followups_keep_their_scope():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
             root = pipeline.start(db, 'research', 'Vision research', 'mock')
-            vision = {'name': 'Vision example', 'segment': 'vision computacional', 'facts': [
+            vision = {'name': 'Vision example', 'segment': 'computer vision', 'facts': [
                 {'field': 'price', 'value': 50, 'quote': '50 dollars', 'url': 'https://vision.test'}]}
             import_batch(db, {'companies': [vision]}, root)
-            import_batch(db, {'companies': [{'name': 'Unrelated dog', 'segment': 'cuadrupedos',
+            import_batch(db, {'companies': [{'name': 'Unrelated dog', 'segment': 'quadrupeds',
                                              'facts': [{'field': 'price', 'value': 75}]}]}, 'other')
             db.execute("UPDATE facts SET verification='verified'")
             db.commit()
@@ -289,18 +289,18 @@ def test_summary_and_followups_keep_their_scope():
                 assert 'Vision example' in prompt
                 return f'El precio es 50 dólares [f{fid}].'
 
-            summary = pipeline.synthesize(db, 'vision computacional', model, job_id=root)
+            summary = pipeline.synthesize(db, 'computer vision', model, job_id=root)
             assert summary['unsupported_numbers'] == []
             assert summary['fact_ids'] == [fid]
             assert db.execute("SELECT COUNT(*) FROM segment_summaries WHERE origin='sintesis'").fetchone()[0] == 0
-            pipeline.finish(db, root, {'plan': {'segment': 'vision computacional'}, **summary})
+            pipeline.finish(db, root, {'plan': {'segment': 'computer vision'}, **summary})
             result = pipeline.ask(db, '¿Y cuánto cuesta?', model=model, parent_job_id=root)
             child = result['job']
             assert [j['id'] for j in job_chain(db, child)] == [root, child]
             assert [f['id'] for f in scoped_facts(db, job_id=child)] == [fid]
             assert 'Vision research' in prompts[-1]
             assert pipeline.relevant(db, 'nonexistenttopic') == []
-            assert [f['id'] for f in pipeline.relevant(db, 'vision computacional')] == [fid]
+            assert [f['id'] for f in pipeline.relevant(db, 'computer vision')] == [fid]
             refreshed = pipeline.refresh_job_summary(db, root, model)
             assert refreshed['summary_version'] == 2
             assert db.execute('SELECT COUNT(*) FROM summary_versions WHERE job_id=?', (root,)).fetchone()[0] >= 2
@@ -310,7 +310,7 @@ def test_reused_facts_belong_to_new_job_and_failed_evidence_stays_out():
     from atlas.context import scoped_facts
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
-            batch = {'companies': [{'name': 'Vision', 'segment': 'vision computacional', 'facts': [
+            batch = {'companies': [{'name': 'Vision', 'segment': 'computer vision', 'facts': [
                 {'field': 'price', 'value': 50, 'url': 'https://example.test'},
                 {'field': 'revenue', 'value': 99, 'url': 'https://example.test'}]}]}
             import_batch(db, batch, 'older_batch')
@@ -327,11 +327,11 @@ def test_reused_facts_belong_to_new_job_and_failed_evidence_stays_out():
 def test_invalid_summary_does_not_replace_panorama():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
-            import_batch(db, {'companies': [{'name': 'Vision', 'segment': 'vision computacional',
+            import_batch(db, {'companies': [{'name': 'Vision', 'segment': 'computer vision',
                                              'facts': [{'field': 'price', 'value': 50}]}]})
             db.execute("UPDATE facts SET verification='verified'")
-            db.execute("INSERT INTO segment_summaries VALUES('vision computacional','Previous summary','sintesis')")
-            result = pipeline.synthesize(db, 'vision computacional', lambda _: '999 dollars [f9999]')
+            db.execute("INSERT INTO segment_summaries VALUES('computer vision','Previous summary','sintesis')")
+            result = pipeline.synthesize(db, 'computer vision', lambda _: '999 dollars [f9999]')
             assert result['unsupported_citations'] == [9999]
             assert db.execute("SELECT summary FROM segment_summaries WHERE origin='sintesis'").fetchone()[0] == 'Previous summary'
 
@@ -342,8 +342,8 @@ def test_web_continuation_receives_history_and_records_parent():
         def run(self, prompt, schema):
             assert 'Previous investigation' in prompt
             if schema is pipeline.PLAN_SCHEMA:
-                return {'segment': 'vision computacional', 'entities': ['Vision'], 'questions': []}
-            return {'companies': [{'name': 'Vision', 'segment': 'vision computacional', 'facts': []}]}
+                return {'segment': 'computer vision', 'entities': ['Vision'], 'questions': []}
+            return {'companies': [{'name': 'Vision', 'segment': 'computer vision', 'facts': []}]}
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / 'research_inbox').mkdir()
@@ -362,8 +362,8 @@ def test_map_contains_no_other_tools():
     from atlas.map_template import TEMPLATE
     assert 'viewSim' not in TEMPLATE
     assert 'viewUr' not in TEMPLATE
-    assert 'Simulador' not in TEMPLATE
-    assert 'Rentabilidad' not in TEMPLATE
+    assert 'Simulator' not in TEMPLATE
+    assert 'Profitability' not in TEMPLATE
     assert 'id="map"' in TEMPLATE
 
 
@@ -382,20 +382,20 @@ def test_review_cannot_publish_weak_or_rejected_sources():
     from atlas.store import VISIBLE
     from atlas.pipeline import report
     with TemporaryDirectory() as tmp, connect(Path(tmp) / 'db') as db:
-        import_batch(db, {'companies': [{'name': 'Test', 'segment': 'vision computacional', 'facts': [
+        import_batch(db, {'companies': [{'name': 'Test', 'segment': 'computer vision', 'facts': [
             {'field': 'price', 'value': n} for n in range(4)]}], 'voices': [
             {'entity': 'Test', 'claim': 'REJECTED VOICE', 'url': 'https://test', 'quote': 'bad'}]})
         for fid, status in enumerate(('verified', 'number_on_page', 'derived', 'quote_not_found'), 1):
             db.execute("UPDATE facts SET verification=?,review='approved' WHERE id=?", (status, fid))
         assert db.execute(f'SELECT count(*) FROM facts WHERE {VISIBLE}').fetchone()[0] == 1
         db.execute("UPDATE voices SET verification='verified',review='rejected'")
-        assert 'REJECTED VOICE' not in report(db, 'vision computacional')
+        assert 'REJECTED VOICE' not in report(db, 'computer vision')
 
 
 def test_bad_refresh_preserves_reading_and_records_attempt():
     with TemporaryDirectory() as tmp, connect(Path(tmp) / 'db') as db:
         jid = pipeline.start(db, 'research', 'Vision', 'mock')
-        import_batch(db, {'companies': [{'name': 'Vision', 'segment': 'vision computacional',
+        import_batch(db, {'companies': [{'name': 'Vision', 'segment': 'computer vision',
                                          'facts': [{'field': 'price', 'value': 50}]}]}, jid)
         db.execute("UPDATE facts SET verification='verified'")
         previous = {'summary': 'Reviewed reading [f1]', 'summary_version': 2}
@@ -404,7 +404,7 @@ def test_bad_refresh_preserves_reading_and_records_attempt():
         assert result['preserved_previous']
         assert json.loads(db.execute('SELECT result_json FROM jobs WHERE id=?', (jid,)).fetchone()[0]) == previous
         assert db.execute('SELECT count(*) FROM summary_versions').fetchone()[0] >= 2
-        uncited = pipeline.synthesize(db, 'vision computacional', lambda _: 'Everyone is profitable.')
+        uncited = pipeline.synthesize(db, 'computer vision', lambda _: 'Everyone is profitable.')
         assert uncited['missing_citations']
         assert not db.execute('SELECT 1 FROM segment_summaries WHERE origin=?', ('sintesis',)).fetchone()
 
@@ -414,7 +414,7 @@ def test_research_with_all_companies_failed_is_failed():
     class Backend:
         def run(self, prompt, schema):
             if schema is pipeline.PLAN_SCHEMA:
-                return {'segment': 'vision computacional', 'entities': ['Example'], 'questions': []}
+                return {'segment': 'computer vision', 'entities': ['Example'], 'questions': []}
             raise RuntimeError('quota exhausted')
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -452,9 +452,9 @@ def _ui_people_fixture(db):
     person = entity(db, 'Ana Vega', kind='person', role='Fundadora', affiliation='Robótica Norte',
                     bio='Investiga robots de inspección.', influence='Conecta investigación e industria.')
     event = entity(db, 'IROS 2026 Start-ups and Entrepreneurship', kind='event')
-    company = entity(db, 'Robótica Norte', kind='company', segment='cuadrupedos', outcome='abierta')
-    db.execute('INSERT INTO relations VALUES(?,?,?,NULL)', (person, 'panelista_en', event))
-    db.execute('INSERT INTO relations VALUES(?,?,?,NULL)', (person, 'cofundo', company))
+    company = entity(db, 'Robótica Norte', kind='company', segment='quadrupeds', outcome='open')
+    db.execute('INSERT INTO relations VALUES(?,?,?,NULL)', (person, 'panelist_at', event))
+    db.execute('INSERT INTO relations VALUES(?,?,?,NULL)', (person, 'cofounded', company))
     good = add_fact(db, {'field': 'h_index', 'value': 24, 'url': 'https://example.test/ana',
                          'quote': 'h-index 24', 'unit': None}, person, verification='verified')
     bad = add_fact(db, {'field': 'citations', 'value': 999, 'url': 'https://example.test/bad',
@@ -515,10 +515,10 @@ def test_inicio_and_personas_render_with_fixture():
         with patch('atlas.reproduce.bootstrap'), patch.object(store, 'connect', lambda: real_connect(path)):
             at = AppTest.from_file(str(root / 'app.py'), default_timeout=30).run()
             assert not at.exception, at.exception
-            assert at.sidebar.radio[0].value == 'Inicio'
+            assert at.sidebar.radio[0].value == 'Home'
             assert any('Who pays and who waits' in x.value for x in at.title)
             assert any(b.label == 'Explore people →' for b in at.button)
-            at.sidebar.radio[0].set_value('Personas').run()
+            at.sidebar.radio[0].set_value('People').run()
             assert not at.exception, at.exception
             assert any('Ana Vega' in x.value for x in at.markdown)
             assert 'IROS 2026 Start-ups and Entrepreneurship' in at.selectbox[0].options
@@ -532,7 +532,7 @@ def test_inicio_and_personas_render_with_fixture():
 def test_relation_target_can_become_person():
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp)/'db.sqlite') as db:
-            import_batch(db,{'companies':[{'name':'Robo Co','segment':'humanoides','relations':[{'type':'cofundada_por','target':'Ana Prueba'}]}],
+            import_batch(db,{'companies':[{'name':'Robo Co','segment':'humanoids','relations':[{'type':'cofounded_by','target':'Ana Prueba'}]}],
                              'people':[{'name':'Ana Prueba','role':'CEO','relations':[]}]})
             assert db.execute("SELECT kind FROM entities WHERE name='Ana Prueba'").fetchone()[0]=='person'
             assert db.execute("SELECT kind FROM entities WHERE name='Robo Co'").fetchone()[0] in (None,'company')
@@ -543,8 +543,8 @@ def test_schema_text_fields_are_free_text():
     from atlas.schemas import ANALYSIS_SCHEMA, BATCH_SCHEMA, TEXT
     assert 'enum' not in TEXT
     assert 'enum' not in ANALYSIS_SCHEMA['properties']['title']
-    assert 'enum' not in ANALYSIS_SCHEMA['properties']['grid_rows']['items']['properties']['plazo']
-    assert ANALYSIS_SCHEMA['properties']['grid_rows']['items']['properties']['verdict_class']['enum'][0] == 'pasa'
+    assert 'enum' not in ANALYSIS_SCHEMA['properties']['grid_rows']['items']['properties']['time']
+    assert ANALYSIS_SCHEMA['properties']['grid_rows']['items']['properties']['verdict_class']['enum'][0] == 'pass'
     assert 'enum' not in BATCH_SCHEMA['properties']['companies']['items']['properties']['name']
 
 
@@ -563,10 +563,64 @@ def test_review_findings_round_two():
     assert unsupported_numbers('Vendió 2,000 robots [f1].', facts)==['2,000']
     assert unsupported_numbers('Vendió 2000 unidades [f1].', facts)==['2000']
     assert unsupported_numbers('En 2025 vendió 50 robots [f1].', facts)==[]
-    assert verdict_class('No pasa: no hay base de clientes que repitan.')=='no pasa'
-    assert verdict_class('null: no hay base suficiente')=='sin base'
-    v7=[{'id':i,'url':f'https://www.v7labs.com/{p}','publisher':'V7','layer':'empresa'} for i,p in ((1,'go'),(2,'pricing'),(3,'docs'))]
+    assert verdict_class('No pasa: no hay base de clientes que repitan.')=='fail'
+    assert verdict_class('null: no hay base suficiente')=='insufficient'
+    v7=[{'id':i,'url':f'https://www.v7labs.com/{p}','publisher':'V7','layer':'company'} for i,p in ((1,'go'),(2,'pricing'),(3,'docs'))]
     entries,_=sources(v7,{1,2,3})
     assert len(entries)==3
-    entries,_=sources([{'id':9,'url':'MAPA.md','layer':'entregable'}],{9})
+    entries,_=sources([{'id':9,'url':'MAPA.md','layer':'research_notes'}],{9})
     assert entries[0] != '.' and 'MAPA' in entries[0]
+
+
+def test_legacy_code_migration_is_idempotent():
+    from atlas.codes import LEGACY_TO_CODE
+    with TemporaryDirectory() as temporary:
+        path = Path(temporary) / 'legacy.db'
+        db = connect(path)
+        for old, new in LEGACY_TO_CODE['grid_columns'].items():
+            db.execute(f'ALTER TABLE grid RENAME COLUMN {new} TO {old}')
+        db.execute("INSERT INTO entities(id,name,segment,status) VALUES(1,'Migration fixture','humanoides','privada')")
+        db.execute("INSERT INTO grid(entity_id,verdict_class,q1_plazo) VALUES(1,'sin base','Researcher prose')")
+        db.commit()
+        db.close()
+        db = connect(path)
+        assert db.execute('SELECT segment,status FROM entities').fetchone()[:] == ('humanoids', 'private')
+        assert db.execute('SELECT verdict_class,q1_time FROM grid').fetchone()[:] == ('insufficient', 'Researcher prose')
+        assert not db.execute('PRAGMA foreign_key_check').fetchall()
+        db.close()
+        before = path.read_bytes()
+        connect(path).close()
+        assert path.read_bytes() == before
+
+
+def test_legacy_radar_constraints_and_snapshot_codes():
+    from atlas.codes import LEGACY_TO_CODE
+    from atlas.reproduce import restore
+    import hashlib
+    with TemporaryDirectory() as temporary:
+        path = Path(temporary) / 'legacy.db'
+        db = connect(path)
+        schema = db.execute("SELECT sql FROM sqlite_master WHERE name='radar_entries'").fetchone()[0]
+        for old, code in LEGACY_TO_CODE['radar_layer'].items():
+            schema = schema.replace(repr(code), repr(old))
+        db.execute('DROP TABLE radar_entries')
+        db.execute(schema)
+        db.execute("INSERT INTO cohorts(id,key,name) VALUES(1,'legacy','Legacy')")
+        legacy_layer = next(k for k,v in LEGACY_TO_CODE['radar_layer'].items() if v == 'full_robot')
+        db.execute('INSERT INTO radar_entries(id,cohort_id,name,layer) VALUES(1,1,?,?)', ('Fixture',legacy_layer))
+        db.commit()
+        db.close()
+        db = connect(path)
+        assert db.execute('SELECT layer,layer_origin,status FROM radar_entries').fetchone()[:] == ('full_robot','list','new')
+        db.execute("INSERT INTO radar_entries(cohort_id,name) VALUES(1,'Default fixture')")
+        db.commit()
+        assert not db.execute('PRAGMA foreign_key_check').fetchall()
+        db.close()
+        before = hashlib.sha256(path.read_bytes()).digest()
+        connect(path).close()
+        assert hashlib.sha256(path.read_bytes()).digest() == before
+        restored = Path(temporary) / 'restored.db'
+        restore(ROOT / 'data/atlas_export.json', restored)
+        db = connect(restored)
+        assert set(r[0] for r in db.execute('SELECT DISTINCT verdict_class FROM grid')) <= {'pass','partial','fail','insufficient'}
+        db.close()

@@ -1,4 +1,5 @@
 """Standard-library adapters for hosted Gemini, local Ollama and subscription CLIs."""
+from .codes import normalize
 import json
 import os
 import subprocess
@@ -130,7 +131,7 @@ def gemini(prompt, schema=None, timeout=180):
         raise ValueError('Gemini returned no text')
     if schema is None:
         return text
-    value = json.loads(text)
+    value = normalize(json.loads(text))
     _validate_json(value, schema)
     return value
 
@@ -172,7 +173,7 @@ def structured_local(prompt, schema, timeout=600):
                'options': {'temperature': 0.2, 'num_ctx': 16384, 'num_predict': 6144}}
     request = Request(OLLAMA, data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json'})
     with urlopen(request, timeout=timeout) as response:
-        return json.loads(json.load(response)['message']['content'])
+        return normalize(json.loads(json.load(response)['message']['content']))
 
 
 def _extract_json(text):
@@ -180,7 +181,7 @@ def _extract_json(text):
     if text.startswith('```'):
         text = text.split('\n', 1)[1].rsplit('```', 1)[0]
     start = min([i for i in (text.find('{'), text.find('[')) if i >= 0], default=0)
-    return json.JSONDecoder().raw_decode(text[start:])[0]
+    return normalize(json.JSONDecoder().raw_decode(text[start:])[0])
 
 
 class ResearchBackend:

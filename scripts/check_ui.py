@@ -6,6 +6,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from streamlit.testing.v1 import AppTest
+from atlas.codes import to_code
 from atlas.requests import ingest_chat
 from atlas.radar import import_cohort
 from atlas.evaluate import evaluate, fallback_evaluation
@@ -22,9 +23,9 @@ with TemporaryDirectory() as tmp:
                               affiliation='Universidad de prueba', bio='Estudia robots de inspección.',
                               influence='Colabora con empresas de robótica.')
         event = store.entity(fixture, 'IROS 2026 Panel de prueba', kind='event')
-        company = store.entity(fixture, 'Empresa de prueba', kind='company', segment='cuadrupedos')
-        fixture.execute('INSERT OR IGNORE INTO relations VALUES(?,?,?,NULL)', (person, 'panelista_en', event))
-        fixture.execute('INSERT OR IGNORE INTO relations VALUES(?,?,?,NULL)', (person, 'cofundo', company))
+        company = store.entity(fixture, 'Empresa de prueba', kind='company', segment='quadrupeds')
+        fixture.execute('INSERT OR IGNORE INTO relations VALUES(?,?,?,NULL)', (person, 'panelist_at', event))
+        fixture.execute('INSERT OR IGNORE INTO relations VALUES(?,?,?,NULL)', (person, 'cofounded', company))
         store.add_fact(fixture, {'field': 'h_index', 'value': 20, 'url': 'https://example.test/profile',
                                  'quote': 'h-index 20'}, person, verification='verified')
         ingest_chat(fixture, ROOT / 'tests/fixtures/advisor_chat.txt', model=lambda p: 'Encargo de prueba')
@@ -36,12 +37,12 @@ with TemporaryDirectory() as tmp:
         # Navigation must use a synthetic job rather than private working history.
         job = pipeline.start(fixture, 'research', 'Synthetic vision study', 'synthetic')
         pipeline.finish(fixture, job, {
-            'plan': {'segment': 'vision computacional', 'entities': []},
+            'plan': {'segment': 'computer vision', 'entities': []},
             'summary': 'Synthetic study with no financial claims.',
         })
         radar_fixture = Path(tmp) / 'radar.json'
         radar_fixture.write_text(__import__('json').dumps({'cohort': {'key': 'ui_test', 'name': 'Cohorte de prueba'},
-            'entries': [{'name': 'Empresa de prueba', 'tagline': 'Vende robots completos', 'layer': 'robot_completo'},
+            'entries': [{'name': 'Empresa de prueba', 'tagline': 'Vende robots completos', 'layer': 'full_robot'},
                         {'name': 'Radar sin descripción', 'tagline': ''}]}))
         import_cohort(fixture, radar_fixture)
         fixture.commit()
@@ -54,7 +55,8 @@ with TemporaryDirectory() as tmp:
         at=AppTest.from_file(str(ROOT / 'app.py'),default_timeout=30)
         at.query_params['lang'] = 'es'
         at.run()
-        for page in at.sidebar.radio[0].options:
+        for label in at.sidebar.radio[0].options:
+            page = to_code('page', label)
             at.sidebar.radio[0].set_value(page).run()
             assert not at.exception, (page,[(x.message) for x in at.exception])
             print('PASS',page)
@@ -68,25 +70,25 @@ with TemporaryDirectory() as tmp:
         assert not at.exception, at.exception
         with real_connect(path) as db:
             revised = db.execute("SELECT * FROM radar_entries WHERE name='Empresa de prueba'").fetchone()
-            assert revised['layer'] == 'software' and revised['layer_origin'] == 'revision'
-        at.sidebar.radio[0].set_value('Evaluar idea').run()
+            assert revised['layer'] == 'software' and revised['layer_origin'] == 'review'
+        at.sidebar.radio[0].set_value('Evaluate idea').run()
         next(b for b in at.button if b.label == 'visión sobre cámaras ya instaladas').click().run()
         assert next(t for t in at.text_area if t.label == 'Idea en una frase').value == 'visión sobre cámaras ya instaladas'
         assert any(b.label == 'Descargar Markdown' for b in at.get('download_button'))
         assert not at.exception, at.exception
-        at.sidebar.radio[0].set_value('Trabajos').run()
+        at.sidebar.radio[0].set_value('Jobs').run()
         with real_connect(path) as db:
             evaluation_job = db.execute("SELECT id FROM jobs WHERE kind='evaluation' ORDER BY started DESC LIMIT 1").fetchone()[0]
         next(s for s in at.selectbox if s.label == 'Seleccionar trabajo').set_value(evaluation_job).run()
         next(b for b in at.button if b.label == 'Abrir evaluación y evidencia').click().run()
-        assert at.sidebar.radio[0].value == 'Evaluar idea'
+        assert at.sidebar.radio[0].value == 'Evaluate idea'
         assert not at.exception, at.exception
         print('PASS Radar layer revision, Evaluar idea examples, saved verdict, downloads and job navigation')
-        at.sidebar.radio[0].set_value('Encargos').run()
+        at.sidebar.radio[0].set_value('Requests').run()
         next(b for b in at.button if b.key == 'request_' + str(request_id)).click().run()
         assert not at.exception, at.exception
         assert at.query_params['atlas_request'] == [str(request_id)]
-        next(s for s in at.selectbox if s.label == 'Estado del encargo').set_value('respondido').run()
+        next(s for s in at.selectbox if s.label == 'Estado del encargo').set_value('answered').run()
         with patch('atlas.ui.requests.draft_reply', return_value='Profe, reviso las fuentes.'):
             next(b for b in at.button if b.label == 'Redactar respuesta').click().run()
         assert next(t for t in at.text_area if t.label == 'Borrador editable').value == 'Profe, reviso las fuentes.'
@@ -94,36 +96,36 @@ with TemporaryDirectory() as tmp:
         assert not at.exception, at.exception
         with real_connect(path) as db:
             saved = db.execute('SELECT * FROM requests WHERE id=?', (request_id,)).fetchone()
-            assert saved['status'] == 'respondido' and saved['status_manual'] == 1
+            assert saved['status'] == 'answered' and saved['status_manual'] == 1
             assert saved['reply_draft'] == 'Gracias, profe.', dict(saved)
         next(b for b in at.button if b.key == f'request_entity_{request_id}_{request_company}').click().run()
-        assert at.sidebar.radio[0].value == 'Empresa'
+        assert at.sidebar.radio[0].value == 'Company'
         assert not at.exception, at.exception
         assert at.query_params['atlas_company'] == ['Programa de prueba']
         print('PASS Encargos chat, status, draft, URL and entity navigation, isolated fixture')
-        at.sidebar.radio[0].set_value('Informe').run()
+        at.sidebar.radio[0].set_value('Report').run()
         assert any(b.label == 'Escribir análisis' for b in at.button)
-        at.sidebar.radio[0].set_value('Rejilla').run()
+        at.sidebar.radio[0].set_value('Grid').run()
         assert any(s.label == 'Clase de veredicto' for s in at.selectbox)
         assert any(s.label == 'Abrir respuestas de' for s in at.selectbox)
-        at.sidebar.radio[0].set_value('Comparar').run()
+        at.sidebar.radio[0].set_value('Compare').run()
         assert any(s.label == 'Comparaciones frecuentes' for s in at.selectbox)
         print('PASS Informe, Rejilla matrix and Comparar controls')
-        at.sidebar.radio[0].set_value('Inicio').run()
+        at.sidebar.radio[0].set_value('Home').run()
         assert any('Quién paga y quién espera' in title.value for title in at.title)
-        at.sidebar.radio[0].set_value('Personas').run()
+        at.sidebar.radio[0].set_value('People').run()
         assert any('Perfil de prueba' in item.value for item in at.markdown)
         assert 'IROS 2026 Panel de prueba' in at.selectbox[0].options
         next(b for b in at.button if b.key == 'person_' + str(person)).click().run()
         assert not at.exception, at.exception
         assert any('Estudia robots de inspección.' in item.value for item in at.markdown)
         next(b for b in at.button if b.key == 'person_company_' + str(company)).click().run()
-        assert at.sidebar.radio[0].value == 'Empresa'
+        assert at.sidebar.radio[0].value == 'Company'
         print('PASS Inicio -> Personas -> perfil -> Empresa, isolated fixture')
-        at.sidebar.radio[0].set_value('Panorama').run()
-        assert at.selectbox[0].value=='vision computacional'
+        at.sidebar.radio[0].set_value('Overview').run()
+        assert at.selectbox[0].value=='computer vision'
         next(b for b in at.button if b.label=='Abrir trabajo y continuar').click().run()
-        assert at.sidebar.radio[0].value=='Trabajos'
+        assert at.sidebar.radio[0].value=='Jobs'
         assert len(at.selectbox[0].options) == len(set(at.selectbox[0].options)), 'Job labels must be distinct'
         parent=at.selectbox[0].value
         at.text_area[0].set_value('¿Y el retorno de inversión?')
@@ -139,7 +141,7 @@ with TemporaryDirectory() as tmp:
         assert any(b.key=='child_'+child for b in at.button)
         print('PASS Panorama -> job -> followup -> parent, persisted in isolated database')
         # Landing-page navigation buttons must switch pages without touching the radio after it exists.
-        for prefix, target in (('Ver segmento', 'Panorama'), ('Explorar personas', 'Personas'), ('Abrir panorama', 'Panorama')):
+        for prefix, target in (('Ver segmento', 'Overview'), ('Explorar personas', 'People'), ('Abrir panorama', 'Overview')):
             nav = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30)
             nav.query_params['lang'] = 'es'
             nav.run()
@@ -154,7 +156,7 @@ with TemporaryDirectory() as tmp:
         comp = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=30)
         comp.query_params['lang'] = 'es'
         comp.run()
-        comp.sidebar.radio[0].set_value('Comparar').run()
+        comp.sidebar.radio[0].set_value('Compare').run()
         quick = next(s for s in comp.selectbox if s.label == 'Comparaciones frecuentes')
         for option in quick.options[1:]:
             quick.set_value(option).run()
@@ -200,13 +202,13 @@ def capture_screenshots():
         else:
             raise RuntimeError('Streamlit did not become ready.')
         cases = [
-            ('inicio', {'atlas_page': 'Inicio'}),
+            ('inicio', {'atlas_page': 'Home'}),
             ('radar', {'atlas_page': 'Radar'}),
-            ('evaluar_idea', {'atlas_page': 'Evaluar idea'}),
-            ('personas', {'atlas_page': 'Personas'}),
-            ('perfil', {'atlas_page': 'Personas', 'atlas_person': person['name']}),
-            ('empresa_boston_dynamics', {'atlas_page': 'Empresa', 'atlas_company': 'Boston Dynamics'}),
-            ('mapa', {'atlas_page': 'Mapa', 'atlas_panel': '1'}),
+            ('evaluar_idea', {'atlas_page': 'Evaluate idea'}),
+            ('people', {'atlas_page': 'People'}),
+            ('perfil', {'atlas_page': 'People', 'atlas_person': person['name']}),
+            ('empresa_boston_dynamics', {'atlas_page': 'Company', 'atlas_company': 'Boston Dynamics'}),
+            ('mapa', {'atlas_page': 'Map', 'atlas_panel': '1'}),
         ]
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(channel='chrome', headless=True)

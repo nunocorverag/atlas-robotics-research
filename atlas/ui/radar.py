@@ -44,8 +44,8 @@ def show_radar(db, launch):
                 and search.casefold() in (e['name'] + ' ' + (e['tagline'] or '')).casefold()]
     st.caption(t('Las descripciones son texto de la lista publicada. Las capas de origen modelo son interpretaciones automáticas.'))
     frame = pd.DataFrame([{'Cohorte': e['cohort'], 'Capa': LABELS[e['layer']], 'Nombre': e['name'],
-                           'Descripción': e['tagline'], 'Origen': {'lista': 'Lista', 'modelo': 'Modelo', 'revision': 'Revisión'}[e['layer_origin']], 'Razón': e['layer_reason'],
-                           'Fuente': e['source_url'], 'Empresa': '?atlas_page=Empresa&atlas_company=' +
+                           'Descripción': e['tagline'], 'Origen': {'list': 'Lista', 'model': 'Modelo', 'review': 'Revisión'}[e['layer_origin']], 'Razón': e['layer_reason'],
+                           'Fuente': e['source_url'], 'Empresa': '?atlas_page=Company&atlas_company=' +
                            quote(next(
                                (r['name'] for r in rows(db, 'SELECT name FROM entities WHERE id=?', (e['entity_id'],))), e['name']))
                            if e['entity_id'] else None} for e in filtered])
@@ -56,7 +56,7 @@ def show_radar(db, launch):
         return
     ids = [e['id'] for e in filtered]
     labels = {e['id']: e['name'] + ' · ' + e['cohort_key'] for e in filtered}
-    available = [e['id'] for e in filtered if e['status'] != 'investigando']
+    available = [e['id'] for e in filtered if e['status'] != 'researching']
     selected = st.multiselect(t('Entradas para investigar'), available, format_func=localized_format(labels.get))
     backend = backend_select(t('Investigador del radar'), ['claude', 'codex', 'agy'], web=True)
     if st.button(t('Investigar entradas seleccionadas'), disabled=not selected or not ready(backend, web=True, show_message=False)):

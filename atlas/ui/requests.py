@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from atlas.i18n import localized_format, t
+from atlas.i18n import localized_format, t, tr_data
 
 from atlas.ui.cloud import backend_select, ready
 
@@ -11,7 +11,7 @@ from atlas.interface import heading
 from atlas.requests import STATUSES, draft_reply, list_requests, request_messages, set_status
 from atlas.store import now, rows
 
-LABELS = {'pendiente': 'Pendiente', 'en_curso': 'En curso', 'respondido': 'Respondido', 'descartado': 'Descartado'}
+LABELS = {'pending': 'Pendiente', 'in_progress': 'En curso', 'answered': 'Respondido', 'discarded': 'Descartado'}
 
 
 def show_requests(db, launch):
@@ -67,7 +67,7 @@ def show_requests(db, launch):
             edited = st.data_editor(frame, hide_index=True, disabled=['Nombre', 'Descripción', 'Estado'],
                                     key='request_leads_' + str(rid), width='stretch',
                                     column_config={c: t(c) for c in frame.columns})
-            selected = [l['id'] for l, checked in zip(leads, edited['Seleccionar']) if checked and l['status'] == 'nueva']
+            selected = [l['id'] for l, checked in zip(leads, edited['Seleccionar']) if checked and l['status'] == 'new']
         else:
             st.caption(t('No hay leads nuevas extraídas de imágenes.'))
         backend = backend_select(t('Investigador de leads'), ['claude', 'codex', 'agy'], web=True, key='lead_backend')

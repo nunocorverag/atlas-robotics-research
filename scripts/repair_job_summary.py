@@ -25,13 +25,13 @@ def prepare(job_id):
             raise ValueError('Unknown job')
         path = ROOT / 'research_inbox/jobs' / f'{job_id}.json'
         batch = json.loads(path.read_text()) if path.exists() else {}
-        vision = 'vision computacional' in norm(job['prompt'])
+        vision = 'computer vision' in norm(job['prompt'])
         for company in batch.get('companies', []):
             eid = find_entity(db, company['name'])
             if eid is None:
                 continue
             if vision:
-                db.execute("UPDATE entities SET segment='vision computacional' WHERE id=? AND segment='software para robots'", (eid,))
+                db.execute("UPDATE entities SET segment='computer vision' WHERE id=? AND segment='robot software'", (eid,))
             for fact in company.get('facts', []):
                 row = db.execute('SELECT id FROM facts WHERE entity_id=? AND field=? AND value=? AND url IS ?',
                                  (eid, fact['field'], str(fact['value']), fact.get('url'))).fetchone()
@@ -39,7 +39,7 @@ def prepare(job_id):
                     db.execute('INSERT OR IGNORE INTO job_facts VALUES(?,?)', (job_id, row['id']))
         if vision:
             for table in ('facts', 'voices', 'gaps', 'segment_summaries'):
-                db.execute(f"UPDATE {table} SET segment='vision computacional' WHERE origin=? AND segment='software para robots'", (job_id,))
+                db.execute(f"UPDATE {table} SET segment='computer vision' WHERE origin=? AND segment='robot software'", (job_id,))
         db.commit()
         print('Scope:', segment_for_job(db, job_id), flush=True)
 

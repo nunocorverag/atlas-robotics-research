@@ -30,7 +30,7 @@ COMPANY = obj({
     'products': array(obj({'name': TEXT, 'price_usd': NUMBER,
                            'price_fact_id': OPTIONAL_TEXT, 'notes': OPTIONAL_TEXT})),
     'grid': obj({key: OPTIONAL_TEXT for key in
-                 ('q1_plazo', 'q2_venta_repetida', 'q3_sustituto', 'q4_margen', 'verdict', 'verdict_class')}),
+                 ('q1_time', 'q2_repeat_sale', 'q3_substitute', 'q4_margin', 'verdict', 'verdict_class')}),
     'method_ids': array({'type': ['integer', 'string']}),
     'facts': array(FACT),
     'relations': array(obj({'type': TEXT, 'target': TEXT, 'fact_id': OPTIONAL_TEXT})),
@@ -58,7 +58,7 @@ ANALYSIS_SCHEMA = obj({
     'title': TEXT, 'deck': TEXT, 'opening': array(TEXT),
     'parts': array(obj({'heading': TEXT, 'paragraphs': array(TEXT)})),
     'grid_rows': array(obj({key: TEXT for key in
-        ('company', 'plazo', 'venta_repetida', 'sustituto', 'margen', 'veredicto', 'verdict_class')})),
+        ('company', 'time', 'repeat_sale', 'substitute', 'margin', 'verdict', 'verdict_class')})),
     'lessons': array(obj({'lesson': TEXT, 'evidence': TEXT})),
     'missing': array(TEXT), 'questions': array(TEXT),
     'cited_fact_ids': array({'type': 'integer'}),
@@ -67,11 +67,11 @@ ANALYSIS_SCHEMA['properties']['opening'].update(minItems=2, maxItems=2)
 ANALYSIS_SCHEMA['properties']['parts'].update(minItems=3, maxItems=6)
 # A fresh dict: TEXT is shared by every text field, and mutating it would put this enum on all of them.
 ANALYSIS_SCHEMA['properties']['grid_rows']['items']['properties']['verdict_class'] = {
-    'type': 'string', 'enum': ['pasa', 'parcial', 'no pasa', 'sin base']}
+    'type': 'string', 'enum': ['pass', 'partial', 'fail', 'insufficient']}
 
 # Evaluation schemas own every mutable leaf, including enum fields.
-EVALUATION_CLASSES = ['pasa', 'parcial', 'no pasa', 'sin base']
-QUESTION_KEYS = ('plazo', 'venta_repetida', 'sustituto', 'margen')
+EVALUATION_CLASSES = ['pass', 'partial', 'fail', 'insufficient']
+QUESTION_KEYS = ('time', 'repeat_sale', 'substitute', 'margin')
 
 
 def evaluation_class():
@@ -92,8 +92,8 @@ EVALUATION_SCHEMA = obj({
     'time_method': {'anyOf': [obj({'id': {'type': 'string'}, 'why': {'type': 'string'}}), {'type': 'null'}]},
     'kill_criteria': {**array({'type': 'string'}), 'minItems': 3, 'maxItems': 3},
     'cheapest_test': {**array({'type': 'string'}), 'minItems': 1},
-    'crowding': obj({'layer': {'type': 'string', 'enum': ['robot_completo', 'componentes', 'datos',
-                    'modelos', 'software', 'servicio', 'no_robotica', 'sin_clasificar']},
+    'crowding': obj({'layer': {'type': 'string', 'enum': ['full_robot', 'components', 'data',
+                    'models', 'software', 'service', 'not_robotics', 'unclassified']},
                      'count': {'type': 'integer'}, 'names': array({'type': 'string'})}),
     'verdict_class': evaluation_class(), 'verdict': {'type': 'string'},
     'cited_fact_ids': fact_ids(), 'missing': array({'type': 'string'}),

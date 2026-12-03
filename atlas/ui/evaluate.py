@@ -12,7 +12,7 @@ from atlas.interface import heading
 from atlas.schemas import QUESTION_KEYS
 from atlas.store import rows
 
-COLORS = {'pasa': '#3f7d5a', 'parcial': '#d9a441', 'no pasa': '#b5523b', 'sin base': '#c9c9bf'}
+COLORS = {'pass': '#3f7d5a', 'partial': '#d9a441', 'fail': '#b5523b', 'insufficient': '#c9c9bf'}
 QUESTIONS = dict(zip(QUESTION_KEYS, ('Plazo', 'Venta repetida', 'Sustituto', 'Margen')))
 EXAMPLES = ('visión sobre cámaras ya instaladas', 'operación humana mientras no hay autonomía',
             'servicios sobre herramienta abierta')
@@ -97,7 +97,7 @@ def show_evaluate(db, launch, show_fact, progress):
         st.write(t(f'{t(i)}. {t(step)}'))
     crowd = data['crowding']
     st.caption(t(f'{t('Radar, capa ')}{t(tr_data(crowd['layer']))}: {t(crowd['count'])}{t(' entradas. ')}' + ', '.join(crowd['names'])))
-    if crowd['layer'] == 'sin_clasificar':
+    if crowd['layer'] == 'unclassified':
         st.caption(t('Sin capa determinada; no se estima saturación.'))
     st.subheader(t('Lo que falta'))
     for missing in data['missing']:

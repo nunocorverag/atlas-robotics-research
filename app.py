@@ -3,6 +3,7 @@
 Every page reads the same SQLite base. A fact appears only when its source checked out
 (see atlas.store.VISIBLE); what failed verification stays visible in Review, never in the map.
 """
+from atlas.codes import to_code
 import json
 import os
 import ast
@@ -51,13 +52,15 @@ STATUS = {
     'quote_not_found': 'no aparece en la fuente', 'fetch_failed': 'fuente inaccesible', 'unverified': 'sin verificar',
 }
 LAYER_BLOCKS = [
-    ('Registro auditado o folleto', ['registro']), ('Lo que dice la empresa', ['empresa']),
-    ('Lo que reportan prensa y analistas', ['prensa', 'analista']), ('Lo que ve quien lo opera', ['operador']),
-    ('De las notas de investigación', ['entregable']),
+    ('Registro auditado o folleto', ['filing']), ('Lo que dice la empresa', ['company']),
+    ('Lo que reportan prensa y analistas', ['press', 'analyst']), ('Lo que ve quien lo opera', ['operator']),
+    ('De las notas de investigación', ['research_notes']),
 ]
-PAGES = ['Inicio', 'Encargos', 'Radar', 'Panorama', 'Informe', 'Evaluar idea', 'Personas', 'Mapa', 'Empresa', 'Comparar', 'Rejilla', 'Preguntar', 'Trabajos', 'Revisión',
-         'Métodos', 'Simulador', 'Rentabilidad']
+PAGES = ['Home', 'Requests', 'Radar', 'Overview', 'Report', 'Evaluate idea', 'People', 'Map', 'Company', 'Compare', 'Grid', 'Ask', 'Jobs', 'Review',
+         'Methods', 'Simulator', 'Profitability']
 
+if 'atlas_page' in st.query_params:
+    st.query_params['atlas_page'] = to_code('page', st.query_params['atlas_page'])
 if 'view' not in st.session_state and st.query_params.get('atlas_page') in PAGES:
     st.session_state['view'] = st.query_params['atlas_page']
 if 'selected_request' not in st.session_state and st.query_params.get('atlas_request', '').isdigit():
@@ -124,27 +127,27 @@ if '_open_view' in st.session_state:  # navigation requested by a button, applie
     st.session_state['view'] = st.session_state.pop('_open_view')
 if '_open_job' in st.session_state:
     st.session_state['selected_job'] = st.session_state.pop('_open_job')
-    st.session_state['view'] = 'Trabajos'
+    st.session_state['view'] = 'Jobs'
 if '_open_company' in st.session_state:
     st.session_state['company'] = st.session_state.pop('_open_company')
-    st.session_state['view'] = 'Empresa'
+    st.session_state['view'] = 'Company'
 if '_open_person' in st.session_state:
     st.session_state['person'] = st.session_state.pop('_open_person')
-    st.session_state['view'] = 'Personas'
+    st.session_state['view'] = 'People'
 page = st.sidebar.radio(t('Explorar y trabajar'), PAGES, key='view', label_visibility='collapsed', format_func=localized_format())
 # Keep the current place in the address so a reload lands on the same page, company, person or segment.
 _qp = st.query_params
 if _qp.get('atlas_page') != page:
     _qp['atlas_page'] = page
-for _key, _param, _page in (('company', 'atlas_company', 'Empresa'), ('person', 'atlas_person', 'Personas'),
-                            ('panorama_segment', 'atlas_segment', 'Panorama'), ('selected_request', 'atlas_request', 'Encargos')):
+for _key, _param, _page in (('company', 'atlas_company', 'Company'), ('person', 'atlas_person', 'People'),
+                            ('panorama_segment', 'atlas_segment', 'Overview'), ('selected_request', 'atlas_request', 'Requests')):
     _value = st.session_state.get(_key)
     if page == _page and _value:
         if _qp.get(_param) != str(_value):
             _qp[_param] = str(_value)
     elif _param in _qp:
         del _qp[_param]
-if page != 'Mapa' and 'atlas_panel' in _qp:
+if page != 'Map' and 'atlas_panel' in _qp:
     del _qp['atlas_panel']
 st.sidebar.markdown(t('<div class="sidebar-foot"><strong>Quién paga y quién espera</strong>Un archivo de empresas, fuentes<br>y preguntas abiertas.</div>'), unsafe_allow_html=True)
 
@@ -362,25 +365,25 @@ def continue_job(db, job):
 with connect() as db:
     counts = archive_counts(db, database_mtime(db))
     entities = counts['entities']
-    segments = sorted({e['segment'] for e in entities}, key=lambda s: (s != 'vision computacional', seg_label(s)))
+    segments = sorted({e['segment'] for e in entities}, key=lambda s: (s != 'computer vision', seg_label(s)))
     total, visible, literal, flagged, running = (counts[k] for k in ('total', 'visible', 'literal', 'flagged', 'running'))
     masthead(page, len(entities), len(segments))
     with st.sidebar.expander(t('Estado del archivo')):
         st.caption(t(f'{t(visible)}{t(' registros visibles de ')}{t(total)}\n\n{t(literal)}{t(' con cita literal\n\n')}{t(flagged)}{t(' por revisar\n\n')}{t(running)}{t(' trabajos en curso')}'))
 
-    if page == 'Inicio':
+    if page == 'Home':
         show_home(db, entities, segments, counts['numeric'], show_result, show_fact, ask, open_job)
 
-    elif page == 'Encargos':
+    elif page == 'Requests':
         show_requests(db, launch_request_research)
 
     elif page == 'Radar':
         show_radar(db, launch_radar_research)
 
-    elif page == 'Evaluar idea':
+    elif page == 'Evaluate idea':
         show_evaluate(db, launch_evaluation, show_fact, analysis_progress)
 
-    elif page == 'Informe':
+    elif page == 'Report':
         heading(t('Informe'), t('Un análisis de la evidencia verificada, con la rejilla aplicada.'), t('Mesa de escritura'))
         request = st.text_area(t('Pedido de análisis'), placeholder=t('Dame un análisis sobre cuadrúpedos'))
         a, b = st.columns(2)
@@ -397,10 +400,10 @@ with connect() as db:
                 st.rerun()
             show_analysis(db, next(j for j in history if j['id'] == chosen))
 
-    elif page == 'Personas':
+    elif page == 'People':
         show_people(db, show_fact)
 
-    elif page == 'Preguntar':
+    elif page == 'Ask':
         heading(t('Abrir una investigación.'), t('Consulta lo que sabemos o empieza una investigación con fuentes nuevas.'),
                 t('Mesa de investigación'))
         prompt = st.text_area(t('Pregunta o pedido'), key='question',
@@ -444,7 +447,7 @@ with connect() as db:
             st.info(t(f'{t('En curso (')}{t(j['backend'])}): {t(j['prompt'])}'))
             st.code((j['log'] or '').strip()[-1500:] or 'arrancando')
 
-    elif page == 'Mapa':
+    elif page == 'Map':
         heading(t('Las relaciones del sector.'), t('Explora empresas, personas, eventos y compradores. Selecciona un nodo para abrir su evidencia.'), t('Mapa de robótica'))
         if st.button(t('Enfocar panel IROS'), key='map_iros'):
             st.session_state['map_panel'] = True
@@ -457,7 +460,7 @@ with connect() as db:
         components.html(html, height=740, scrolling=False)
         st.download_button(t('Descargar mapa sin conexión'), html, file_name='atlas_mapa.html', mime='text/html')
 
-    elif page == 'Panorama':
+    elif page == 'Overview':
         selector, _ = st.columns([1, 2])
         with selector:
             segment = st.selectbox(t('Segmento'), segments, format_func=localized_format(seg_label), key='panorama_segment')
@@ -548,12 +551,12 @@ with connect() as db:
                 else:
                     st.caption(t('Aún no se han registrado preguntas abiertas. Esto no significa que la investigación esté completa.'))
 
-    elif page == 'Rejilla':
+    elif page == 'Grid':
         heading(t('La misma pregunta, empresa por empresa.'), t('Plazo, venta repetida, sustituto y margen.'), t('Rejilla de análisis'))
         segment = st.selectbox(t('Segmento'), ['Todos'] + segments, format_func=localized_format(lambda s: s if s == 'Todos' else seg_label(s)))
         verdict_filter = st.selectbox(t('Clase de veredicto'), ['Todas'] + list(CLASSES), format_func=localized_format())
-        q = ("SELECT e.id,e.name AS Empresa,e.segment AS Segmento,g.q1_plazo AS Plazo,g.q2_venta_repetida AS 'Venta repetida',"
-             "g.q3_sustituto AS Sustituto,g.q4_margen AS Margen,g.verdict AS Veredicto,g.verdict_class AS Clase FROM entities e LEFT JOIN grid g ON g.entity_id=e.id "
+        q = ("SELECT e.id,e.name AS Empresa,e.segment AS Segmento,g.q1_time AS Plazo,g.q2_repeat_sale AS 'Venta repetida',"
+             "g.q3_substitute AS Sustituto,g.q4_margin AS Margen,g.verdict AS Veredicto,g.verdict_class AS Clase FROM entities e LEFT JOIN grid g ON g.entity_id=e.id "
              "AND g.review!='rejected' WHERE e.segment IS NOT NULL AND e.segment!=''")
         args = []
         if segment != 'Todos':
@@ -564,12 +567,12 @@ with connect() as db:
             args.append(verdict_filter)
         grid_rows = rows(db, q + ' ORDER BY e.segment,e.name', args)
         for r in grid_rows:
-            r['Clase'] = r['Clase'] if r['Clase'] in CLASSES else 'sin base'
-        df = pd.DataFrame(grid_rows).fillna('sin dato')
+            r['Clase'] = r['Clase'] if r['Clase'] in CLASSES else 'insufficient'
+        df = pd.DataFrame(grid_rows).fillna('no_data')
         if 'Segmento' in df:
             df['Segmento'] = df['Segmento'].map(seg_label)
         for r in grid_rows:
-            r['Clase'] = r['Clase'] if r['Clase'] in CLASSES else 'sin base'
+            r['Clase'] = r['Clase'] if r['Clase'] in CLASSES else 'insufficient'
         if grid_rows:
             # One stacked bar per segment: how many companies pass, partially pass, fail or lack evidence.
             counts = pd.DataFrame([{'Segmento': seg_label(r['Segmento']), 'Clase': r['Clase']} for r in grid_rows])
@@ -577,17 +580,17 @@ with connect() as db:
             order = counts.groupby('Segmento')['Empresas'].sum().sort_values().index.tolist()
             fig = px.bar(counts, y='Segmento', x='Empresas', color='Clase', orientation='h',
                          category_orders={'Clase': list(CLASSES), 'Segmento': order},
-                         color_discrete_map={'pasa': '#3f7d5a', 'parcial': '#d9a441', 'no pasa': '#b5523b', 'sin base': '#c9c9bf'})
+                         color_discrete_map={'pass': '#3f7d5a', 'partial': '#d9a441', 'fail': '#b5523b', 'insufficient': '#c9c9bf'})
             fig.update_layout(paper_bgcolor='#f6f4ee', plot_bgcolor='#f6f4ee', height=max(220, 34 * len(order) + 90),
                               margin=dict(l=10, r=10, t=10, b=10), legend_title_text='', legend_orientation='h',
                               legend_y=-0.15, xaxis_title='Empresas', yaxis_title='', bargap=0.35)
             st.plotly_chart(display_figure(fig), width='stretch')
             total = len(grid_rows)
-            passed = sum(r['Clase'] == 'pasa' for r in grid_rows)
-            empresa = 'empresa' if total == 1 else 'empresas'
-            st.caption(t(f'{passed} {t('de')} {total} {t(empresa)}{t(' pasan la rejilla. "Sin base" es un blanco honesto: falta evidencia para juzgar.')}'))
+            passed = sum(r['Clase'] == 'pass' for r in grid_rows)
+            company = 'empresa' if total == 1 else 'empresas'
+            st.caption(t(f'{passed} {t('de')} {total} {t(company)}{t(' pasan la rejilla. "Sin base" es un blanco honesto: falta evidencia para juzgar.')}'))
         if not df.empty:
-            class_colors = {'pasa': '#d6eedf', 'parcial': '#f9edc9', 'no pasa': '#f7d8d1', 'sin base': '#e7e8e2'}
+            class_colors = {'pass': '#d6eedf', 'partial': '#f9edc9', 'fail': '#f7d8d1', 'insufficient': '#e7e8e2'}
             styled = df.drop(columns=['id']).style.map(lambda value: 'background-color: ' + class_colors.get(value, '#e7e8e2'), subset=['Clase'])
             st.dataframe(display_frame(styled), hide_index=True, width='stretch', height=600,
                          column_config={t(c): st.column_config.TextColumn(t(c), width='small', help=t('Abre la ficha para leer la respuesta completa')) for c in ('Plazo', 'Venta repetida', 'Sustituto', 'Margen')})
@@ -599,7 +602,7 @@ with connect() as db:
                 st.write(t('**' + t(field) + '.** ' + (tr_data(item[field]) or t('sin dato'))))
         st.caption(t('"sin dato" es un blanco honesto: se buscó y no hay fuente.'))
 
-    elif page == 'Empresa':
+    elif page == 'Company':
         eyebrow(t('Directorio de empresas'))
         profiles = entities
         selected_name = st.session_state.get('company')
@@ -640,7 +643,7 @@ with connect() as db:
             st.write(t('**Modelo.** ') + tr_data(e['business_model']))
         g = db.execute('SELECT * FROM grid WHERE entity_id=?', (e['id'],)).fetchone()
         if g:
-            st.markdown(t(f'{t('**Plazo que exige la unidad.** ')}{t(tr_data(g['q1_plazo']) or t('sin dato'))}{t('  \n**La venta se repite.** ')}{t(tr_data(g['q2_venta_repetida']) or t('sin dato'))}{t('  \n**Sustituto.** ')}{t(tr_data(g['q3_sustituto']) or t('sin dato'))}{t('  \n**Margen.** ')}{t(tr_data(g['q4_margen']) or t('sin dato'))}{t('  \n**Veredicto.** ')}{t(tr_data(g['verdict']) or t('sin dato'))}'))
+            st.markdown(t(f'{t('**Plazo que exige la unidad.** ')}{t(tr_data(g['q1_time']) or t('sin dato'))}{t('  \n**La venta se repite.** ')}{t(tr_data(g['q2_repeat_sale']) or t('sin dato'))}{t('  \n**Sustituto.** ')}{t(tr_data(g['q3_substitute']) or t('sin dato'))}{t('  \n**Margen.** ')}{t(tr_data(g['q4_margin']) or t('sin dato'))}{t('  \n**Veredicto.** ')}{t(tr_data(g['verdict']) or t('sin dato'))}'))
         series = {}
         for f in good:
             year = re.search(r'(20\d{2})$', f['field'])
@@ -691,7 +694,7 @@ with connect() as db:
         products = rows(db, f'''SELECT name AS Producto, CASE WHEN price_fact_id IN (SELECT id FROM facts WHERE {VISIBLE}) THEN price_usd END AS "Precio USD",notes AS Notas FROM products WHERE entity_id=?''', (e['id'],))
         if products:
             st.markdown(t('#### Productos'))
-            st.dataframe(display_frame(pd.DataFrame(products).astype(object).where(pd.DataFrame(products).notna(), 'sin dato').astype(str)), hide_index=True)
+            st.dataframe(display_frame(pd.DataFrame(products).astype(object).where(pd.DataFrame(products).notna(), 'no_data').astype(str)), hide_index=True)
         rel = rows(db, f'SELECT r.type AS Relación,t.name AS Con FROM relations r JOIN entities t ON t.id=r.target_entity WHERE r.source_entity=? AND (r.fact_id IS NULL OR r.fact_id IN (SELECT id FROM facts WHERE {VISIBLE}))', (e['id'],))
         if rel:
             st.markdown(t('#### Dueños, compras y socios'))
@@ -700,7 +703,7 @@ with connect() as db:
         for x in gaps:
             st.caption(t(t('No se encontró: ') + tr_data(x['text'])))
 
-    elif page == 'Comparar':
+    elif page == 'Compare':
         heading(t('Poner los datos en perspectiva.'), t('Compara empresas a partir de cifras con fuente.'), t('Comparar'))
         picks = [('Universal Robots', 'Rethink Robotics'), ('Boston Dynamics', 'Unitree'),
                  ('ANYbotics', 'Deep Robotics')]
@@ -719,17 +722,17 @@ with connect() as db:
                 measures.setdefault(label, {}).setdefault(fact['name'], f"{fact_value(fact)} [f{fact['id']}]")
             if measures:
                 st.markdown(t('#### Cifras alineadas por medida'))
-                st.dataframe(display_frame(pd.DataFrame([{'Medida': label, **{name: values.get(name, 'sin dato') for name in selected}}
+                st.dataframe(display_frame(pd.DataFrame([{'Medida': label, **{name: values.get(name, 'no_data') for name in selected}}
                                            for label, values in measures.items()])), hide_index=True, width='stretch')
             cards = st.columns(len(selected))
             for col, name in zip(cards, selected):
                 company = next(e for e in entities if e['name'] == name)
                 with col, st.container(border=True):
                     st.subheader(t(name))
-                    st.caption(t(seg_label(company['segment']) + ' · ' + (tr_data(company['outcome']) or t('sin dato'))))
+                    st.caption(t(seg_label(company['segment']) + ' · ' + (t(tr_data(company['outcome'])) or t('sin dato'))))
                     grid = db.execute("SELECT * FROM grid WHERE entity_id=? AND review!='rejected'", (company['id'],)).fetchone()
                     if grid:
-                        for label, key in (('Plazo', 'q1_plazo'), ('Venta repetida', 'q2_venta_repetida'), ('Sustituto', 'q3_sustituto'), ('Margen', 'q4_margen'), ('Veredicto', 'verdict')):
+                        for label, key in (('Plazo', 'q1_time'), ('Venta repetida', 'q2_repeat_sale'), ('Sustituto', 'q3_substitute'), ('Margen', 'q4_margin'), ('Veredicto', 'verdict')):
                             st.markdown(t('**' + t(label) + '.** ' + (tr_data(grid[key]) or t('sin dato'))))
                     methods = rows(db, 'SELECT m.name FROM entity_methods em JOIN methods m ON m.id=em.method_id WHERE em.entity_id=?', (company['id'],))
                     st.write(t(t('**Método.** ') + ', '.join((tr_data(m['name']) for m in methods)) if methods else t('**Método.** sin dato')))
@@ -768,7 +771,7 @@ with connect() as db:
         else:
             st.write(t('No hay suficientes cifras comparables.'))
 
-    elif page == 'Revisión':
+    elif page == 'Review':
         heading(t('Volver a la fuente.'), t('Revisa qué sostiene cada cifra y decide qué entra al archivo.'), t('Revisión de evidencia'))
         st.caption(t('Aprobar registra tu revisión y conserva el resultado del verificador. Una cifra aislada en la página o un cálculo pendiente no entran al mapa ni a las respuestas.'))
         if st.button(t('Clasificar veredictos pendientes'), disabled=not ready(show_message=False)) and ready():
@@ -822,7 +825,7 @@ with connect() as db:
                 db.commit()
                 st.rerun()
 
-    elif page == 'Trabajos':
+    elif page == 'Jobs':
         eyebrow(t('Archivo de investigación'))
         jobs = rows(db, 'SELECT * FROM jobs ORDER BY started DESC')
         if not jobs:
@@ -897,7 +900,7 @@ with connect() as db:
                 elif job['kind'] == 'evaluation':
                     if st.button(t('Abrir evaluación y evidencia')):
                         st.session_state['selected_evaluation'] = result['evaluation']
-                        st.session_state['_open_view'] = 'Evaluar idea'
+                        st.session_state['_open_view'] = 'Evaluate idea'
                         st.rerun()
                 else:
                     show_result(db, result)
@@ -915,7 +918,7 @@ with connect() as db:
                     st.code(job['log'] or 'sin registro')
                     st.json(result)
 
-    elif page == 'Simulador':
+    elif page == 'Simulator':
         st.title(t('Simulador: economía unitaria de Agility'))
         st.caption(t('Supuestos ilustrativos del S-4 de Agility Robotics.'))
         a, b, c = st.columns(3)
@@ -935,7 +938,7 @@ with connect() as db:
         k3.metric(t('Repago de renta'), t(f'{t('mes ')}{t(pay)}' if pay else t('sin repago')))
         st.plotly_chart(display_figure(build_cash_figure(values)), width='stretch')
 
-    elif page == 'Métodos':
+    elif page == 'Methods':
         st.title(t('Métodos para comprar tiempo'))
         methods = rows(db, 'SELECT m.id AS Núm, m.name AS Método, m.requires AS "Qué pide", '
                            'CASE m.no_capital WHEN 1 THEN "no" ELSE "sí" END AS "Pide capital", '
@@ -943,7 +946,7 @@ with connect() as db:
                            'FROM methods m ORDER BY m.id')
         st.dataframe(display_frame(pd.DataFrame(methods).fillna('')), hide_index=True, width='stretch')
 
-    elif page == 'Rentabilidad':
+    elif page == 'Profitability':
         st.title(t('Rentabilidad de Universal Robots'))
         data = json.loads((ROOT / 'data/universal_robots.json').read_text())
         frame = pd.DataFrame(data['rows'], columns=data['columns'])

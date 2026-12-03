@@ -21,7 +21,7 @@
 \T{facts}{8.6,-3.6}{\pk{id}\\\fk{entity\_id}\\\cl{field, value, unit}\\\cl{as\_of}\\\cl{url, quote, publisher}\\\cl{verification, review}\\\cl{origin}}
 \T{job_facts}{12.9,-3.6}{\pk{job\_id} (FK)\\\pk{fact\_id} (FK)}
 % row 3
-\T{grid}{0,-7.5}{\pk{entity\_id} (FK)\\\cl{q1\_plazo}\\\cl{q2\_venta\_repetida}\\\cl{q3\_sustituto}\\\cl{q4\_margen}\\\cl{verdict\_class}\\\cl{origin, review}}
+\T{grid}{0,-7.5}{\pk{entity\_id} (FK)\\\cl{q1\_time}\\\cl{q2\_repeat\_sale}\\\cl{q3\_substitute}\\\cl{q4\_margin}\\\cl{verdict\_class}\\\cl{origin, review}}
 \T{radar_entries}{4.3,-7.5}{\pk{id}\\\fk{cohort\_id}\\\fk{entity\_id}\\\cl{name, layer, status}}
 \T{radar_entry_jobs}{8.6,-7.5}{\pk{entry\_id} (FK)\\\pk{job\_id} (FK)}
 \T{jobs}{12.9,-7.5}{\pk{id}\\\fk{parent\_job\_id}\\\cl{kind, prompt, status}\\\cl{result\_json}\\\cl{shared, owner}}

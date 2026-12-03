@@ -10,7 +10,7 @@ from .models import ResearchBackend, answer
 from .pipeline import research
 from .store import VISIBLE, find_entity, now, rows
 
-STATUSES = ('pendiente', 'en_curso', 'respondido', 'descartado')
+STATUSES = ('pending', 'in_progress', 'answered', 'discarded')
 STAMP = re.compile(r'^(\d{1,2}/\d{1,2}/\d{2,4}), (\d{1,2}:\d{2}(?: ?[AP]M)?) - (.*)$', re.I)
 MEDIA = re.compile(r'^<(imagen|documento|audio|video|llamada|mensaje eliminado|tipo \d+)>\s*(.*)', re.S)
 LOG = logging.getLogger(__name__)
@@ -163,7 +163,7 @@ def refresh_matches(db):
     for lead in rows(db, 'SELECT * FROM leads'):
         eid = find_entity(db, lead['name'])
         if eid:
-            db.execute("UPDATE leads SET status='en_base',entity_id=? WHERE id=?", (eid, lead['id']))
+            db.execute("UPDATE leads SET status='in_database',entity_id=? WHERE id=?", (eid, lead['id']))
             db.execute('INSERT OR IGNORE INTO request_entities VALUES(?,?)', (lead['request_id'], eid))
     return (db.execute('SELECT COUNT(*) FROM leads').fetchone()[0] - leads_before,
             db.execute('SELECT COUNT(*) FROM request_entities').fetchone()[0] - before)
@@ -199,14 +199,14 @@ def ingest_chat(db, path, media=None, ocr=False, model=None):
             rid = existing['id']
         else:
             rid = db.execute('''INSERT INTO requests(opened_ts,title,status,created_at,updated_at)
-                VALUES(?,?,?,?,?)''', (first['ts'], make_title(first['body'], model), 'pendiente', now(), now())).lastrowid
+                VALUES(?,?,?,?,?)''', (first['ts'], make_title(first['body'], model), 'pending', now(), now())).lastrowid
             new_requests += 1
         for message in group:
             db.execute('INSERT OR IGNORE INTO request_messages VALUES(?,?)', (rid, message['id']))
         closed = groups[i + 1][0]['ts'] if i + 1 < len(groups) else None
         db.execute('''UPDATE requests SET closed_ts=?,updated_at=?,
             status=CASE WHEN status_manual=0 THEN ? ELSE status END WHERE id=?''',
-            (closed, now(), 'pendiente' if last['from_advisor'] else 'en_curso', rid))
+            (closed, now(), 'pending' if last['from_advisor'] else 'in_progress', rid))
     leads, matches = refresh_matches(db)
     db.commit()
     return {'new_messages': new_messages, 'new_requests': new_requests, 'leads': leads, 'matches': matches}
@@ -216,7 +216,7 @@ def research_leads(db, request_id, backend='claude', max_entities=None, lead_ids
     messages = request_messages(db, request_id)
     if not messages:
         raise ValueError('Encargo inexistente')
-    leads = rows(db, "SELECT * FROM leads WHERE request_id=? AND status='nueva' ORDER BY id", (request_id,))
+    leads = rows(db, "SELECT * FROM leads WHERE request_id=? AND status='new' ORDER BY id", (request_id,))
     if lead_ids is not None:
         leads = [lead for lead in leads if lead['id'] in lead_ids]
     if not leads:
@@ -225,7 +225,7 @@ def research_leads(db, request_id, backend='claude', max_entities=None, lead_ids
     prompt += '\nInvestiga estas entidades:\n' + '\n'.join(l['name'] + ': ' + (l['tagline'] or '') for l in leads)
     def link(jid):
         for lead in leads:
-            db.execute("UPDATE leads SET status='investigando',job_id=? WHERE id=? AND status='nueva'", (jid, lead['id']))
+            db.execute("UPDATE leads SET status='researching',job_id=? WHERE id=? AND status='new'", (jid, lead['id']))
         db.commit()
     return research_selected(db, prompt, backend, max_entities, link)
 

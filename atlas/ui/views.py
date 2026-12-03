@@ -14,12 +14,12 @@ from atlas.export import LABELS
 from atlas.interface import coverage, eyebrow, field_label, heading, unit_label
 from atlas.store import ROOT, VISIBLE, rows
 
-FOUNDER_TYPES = {'fundo', 'cofundo', 'dirige'}
+FOUNDER_TYPES = {'founded', 'cofounded', 'leads'}
 RELATION_LABELS = {
-    'fundo': 'Fundó', 'cofundo': 'Cofundó', 'dirige': 'Dirige',
-    'profesor_en': 'Enseña en', 'investiga_en': 'Investiga en', 'invierte_en': 'Invierte en',
-    'consejo_de': 'Consejo de', 'asesora': 'Asesora', 'modera': 'Modera',
-    'panelista_en': 'Panelista en', 'alumno_de': 'Estudió en', 'trabajo_en': 'Trabajó en',
+    'founded': 'Fundó', 'cofounded': 'Cofundó', 'leads': 'Dirige',
+    'professor_at': 'Enseña en', 'researches_at': 'Investiga en', 'invests_in': 'Invierte en',
+    'board_member_of': 'Consejo de', 'advises': 'Asesora', 'moderates': 'Modera',
+    'panelist_at': 'Panelista en', 'alumnus_of': 'Estudió en', 'worked_at': 'Trabajó en',
 }
 
 
@@ -148,7 +148,7 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
                     st.rerun()
             if cols[-1].button(t('Ver segmento →'), key=f'finding_segment_{i}', type='tertiary'):
                 st.session_state['panorama_segment'] = finding['segment']
-                st.session_state['_open_view'] = 'Panorama'
+                st.session_state['_open_view'] = 'Overview'
                 st.rerun()
     st.divider()
     eyebrow(t('Pregunta al archivo'))
@@ -179,7 +179,7 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
                 except (TypeError, ValueError):
                     pass
             summary = db.execute("SELECT summary FROM segment_summaries WHERE segment=? AND origin='sintesis'", (segment,)).fetchone()
-            passed = db.execute("SELECT COUNT(*) FROM entities e JOIN grid g ON g.entity_id=e.id WHERE e.segment=? AND g.review!='rejected' AND g.verdict_class='pasa'", (segment,)).fetchone()[0]
+            passed = db.execute("SELECT COUNT(*) FROM entities e JOIN grid g ON g.entity_id=e.id WHERE e.segment=? AND g.review!='rejected' AND g.verdict_class='pass'", (segment,)).fetchone()[0]
             with col, st.container(border=True):
                 st.markdown(t(f'#### {t(LABELS.get(segment, segment))}'))
                 st.caption(t(f'{t(len(members))}{t(' empresas · ')}{t(count)}{t(' cifras verificadas · ')}{t(passed)}{t(' pasan la rejilla')}'))
@@ -190,7 +190,7 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
                     st.caption(t('Síntesis pendiente. Abre el segmento para revisar sus fuentes.'))
                 if st.button(t('Abrir panorama →'), key='tile_' + segment, type='tertiary'):
                     st.session_state['panorama_segment'] = segment
-                    st.session_state['_open_view'] = 'Panorama'
+                    st.session_state['_open_view'] = 'Overview'
                     st.rerun()
     st.divider()
     eyebrow(t('Investigaciones recientes'))
@@ -209,7 +209,7 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
     else:
         st.info(t('Los perfiles aparecerán cuando se incorporen los participantes de la investigación.'))
     if st.button(t('Explorar personas →'), key='go_people'):
-        st.session_state['_open_view'] = 'Personas'
+        st.session_state['_open_view'] = 'People'
         st.rerun()
 
 
@@ -260,10 +260,10 @@ def show_people(db, show_fact):
         highlights = [f for f in good if f['field'] in {'h_index', 'citations', 'papers', 'companies_founded', 'capital_raised_by_companies_musd'}]
         relations = visible_relations(db, person['id'])
         companies = []
-        for r in relations:  # one card per company even when two relations point to it (cofundo and dirige)
+        for r in relations:  # one card per company even when two relations point to it (cofounded and leads)
             if r['kind'] == 'company' and r['type'] in FOUNDER_TYPES and r['other_id'] not in {c['other_id'] for c in companies}:
                 companies.append(r)
-        founded = [r for r in companies if r['type'] in {'fundo', 'cofundo'}]
+        founded = [r for r in companies if r['type'] in {'founded', 'cofounded'}]
         capital_facts = []
         for company in companies:
             figures = ui_rows(db, f'''SELECT * FROM facts WHERE entity_id=? AND {VISIBLE}

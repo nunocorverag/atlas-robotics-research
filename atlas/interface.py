@@ -96,9 +96,9 @@ UNIT_LABELS = {
     'CNY': 'yuanes', 'EUR': 'euros', 'KRW': 'wones', 'pct': '%', '%': '%',
     'percent': '%', 'year': 'año', 'years': 'años', 'weeks': 'semanas',
     'projects': 'proyectos', 'clients': 'clientes', 'capability': '',
-    'citas': 'citas', 'indice': '', 'anios': 'años', 'empresas': 'empresas',
+    'citations': 'citas', 'index': '', 'years': 'años', 'companies': 'empresas',
     'BRL': 'reales brasileños', 'USD_per_12_month_deployment': 'dólares por despliegue de 12 meses',
-    'anio': 'año', 'anio_inicio': 'año de inicio', 'dias': 'días',
+    'year': 'año', 'start_year': 'año de inicio', 'days': 'días',
     'machines': 'máquinas', 'peaches/minute': 'duraznos por minuto',
     'peaches_per_minute': 'duraznos por minuto', 'use_cases': '', 'x': 'veces',
 }

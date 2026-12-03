@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / 'data/cache/accents.json'
 TEXT_KEYS = {'summary', 'who_pays', 'business_model', 'notes', 'bio', 'influence', 'role', 'claim',
-             'q1_plazo', 'q2_venta_repetida', 'q3_sustituto', 'verdict', 'derivation', 'country'}
+             'q1_time', 'q2_repeat_sale', 'q3_substitute', 'verdict', 'derivation', 'country'}
 LIST_KEYS = {'gaps'}
 ACCENTED = re.compile('[áéíóúñüÁÉÍÓÚÑÜ¿¡]')
 # Words that in this corpus almost always need an accent; a text with none of them is left alone.
@@ -120,7 +120,7 @@ def main(dry=False):
     db = sqlite3.connect(ROOT / 'data/atlas.db')
     columns = {'entities': ['who_pays', 'business_model', 'notes', 'bio', 'influence', 'role', 'country'],
                'facts': ['claim', 'derivation'], 'voices': ['claim'], 'gaps': ['text'],
-               'grid': ['q1_plazo', 'q2_venta_repetida', 'q3_sustituto', 'verdict'],
+               'grid': ['q1_time', 'q2_repeat_sale', 'q3_substitute', 'verdict'],
                'segment_summaries': ['summary']}
     for table, cols in columns.items():
         key = 'entity_id' if table == 'grid' else 'rowid'

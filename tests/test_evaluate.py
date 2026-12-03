@@ -13,7 +13,7 @@ from atlas.store import connect, entity, add_fact
 def fixture(db, count=3):
     scope, facts = [], []
     for i in range(count):
-        eid = entity(db, f'Synthetic Vision {i}', segment='vision computacional', business_model='Vende visión')
+        eid = entity(db, f'Synthetic Vision {i}', segment='computer vision', business_model='Vende visión')
         add_fact(db, {'field': 'clients', 'value': 10, 'quote': '10 clients',
                       'url': 'https://example.test/company'}, eid, verification='verified')
         add_fact(db, {'field': 'clients', 'value': 900, 'quote': '900 clients',
@@ -26,22 +26,22 @@ def fixture(db, count=3):
 def candidate(scope, facts):
     data = evaluation.fallback_evaluation('Visión para compradores', scope, facts)
     for question in data['questions'].values():
-        question.update(answer=f"Hay 10 clientes [f{facts[0]['id']}].", verdict_class='pasa', fact_ids=[facts[0]['id']])
-    data.update(verdict_class='pasa', verdict='Requiere prueba comercial.', cited_fact_ids=[facts[0]['id']])
+        question.update(answer=f"Hay 10 clientes [f{facts[0]['id']}].", verdict_class='pass', fact_ids=[facts[0]['id']])
+    data.update(verdict_class='pass', verdict='Requiere prueba comercial.', cited_fact_ids=[facts[0]['id']])
     return data
 
 
 def test_evaluation_schema_does_not_leak_enums():
     assert TEXT == {'type': 'string'}
     assert 'enum' not in EVALUATION_SCHEMA['properties']['idea_restated']
-    assert 'enum' not in EVALUATION_SCHEMA['properties']['questions']['properties']['plazo']['properties']['answer']
+    assert 'enum' not in EVALUATION_SCHEMA['properties']['questions']['properties']['time']['properties']['answer']
     assert 'enum' not in ANALYSIS_SCHEMA['properties']['title']
     assert set(EVALUATION_SCHEMA['properties']['questions']['required']) == set(QUESTION_KEYS)
     with TemporaryDirectory() as tmp, connect(Path(tmp) / 'test.db') as db:
         scope, facts = fixture(db)
         evaluation.validate(candidate(scope, facts))
         bad = candidate(scope, facts)
-        bad['questions']['plazo']['verdict_class'] = 'invented'
+        bad['questions']['time']['verdict_class'] = 'invented'
         try:
             evaluation.validate(bad)
         except ValueError:
@@ -54,27 +54,27 @@ def test_evaluation_empty_fact_ids_and_overall_rule():
     with TemporaryDirectory() as tmp, connect(Path(tmp) / 'test.db') as db:
         scope, facts = fixture(db)
         data = candidate(scope, facts)
-        data['questions']['plazo']['fact_ids'] = []
-        data['questions']['margen']['fact_ids'] = [99999]
+        data['questions']['time']['fact_ids'] = []
+        data['questions']['margin']['fact_ids'] = [99999]
         flags = evaluation.guard_evaluation(data, facts, scope, [], [])
-        assert data['questions']['plazo']['verdict_class'] == 'sin base'
-        assert data['questions']['margen']['verdict_class'] == 'sin base'
-        assert data['verdict_class'] == 'sin base'
-        assert flags['question_margen'] == [99999]
+        assert data['questions']['time']['verdict_class'] == 'insufficient'
+        assert data['questions']['margin']['verdict_class'] == 'insufficient'
+        assert data['verdict_class'] == 'insufficient'
+        assert flags['question_margin'] == [99999]
         data = candidate(scope, facts)
-        data['questions']['plazo']['verdict_class'] = 'no pasa'
+        data['questions']['time']['verdict_class'] = 'fail'
         evaluation.guard_evaluation(data, facts, scope, [], [])
-        assert data['verdict_class'] != 'pasa'
+        assert data['verdict_class'] != 'pass'
 
 
 def test_evaluation_fewer_than_three_visible_companies():
     with TemporaryDirectory() as tmp, connect(Path(tmp) / 'test.db') as db:
         scope, facts = fixture(db, 2)
         data = candidate(scope, facts)
-        hidden = entity(db, 'Hidden vision', segment='vision computacional')
+        hidden = entity(db, 'Hidden vision', segment='computer vision')
         scope.append(dict(db.execute('SELECT * FROM entities WHERE id=?', (hidden,)).fetchone()))
         flags = evaluation.guard_evaluation(data, facts, scope, [], [])
-        assert data['verdict_class'] == 'sin base'
+        assert data['verdict_class'] == 'insufficient'
         assert '2 empresas' in flags['coverage']
         assert '2 empresas' in data['verdict']
 
@@ -110,7 +110,7 @@ def test_evaluation_persists_exports_with_fake_writer_and_visible_pack():
         with patch('atlas.evaluate.shutil.which', return_value=None):
             result = evaluation.evaluate(db, 'visión', writer=writer, output_dir=tmp)
         saved = db.execute('SELECT * FROM idea_evaluations').fetchone()
-        assert saved['verdict_class'] == 'pasa'
+        assert saved['verdict_class'] == 'pass'
         assert Path(saved['md_path']).is_file()
         assert Path(result['json']).is_file()
         assert db.execute('SELECT status FROM jobs WHERE id=?', (result['job'],)).fetchone()[0] == 'done'
@@ -128,7 +128,7 @@ def test_evaluation_writer_failure_and_empty_retrieval_fallback():
         with patch('atlas.evaluate.shutil.which', return_value=None):
             result = evaluation.evaluate(db, 'An unmatched idea', writer=writer, output_dir=tmp)
         saved = db.execute('SELECT * FROM idea_evaluations').fetchone()
-        assert saved['verdict_class'] == 'sin base'
+        assert saved['verdict_class'] == 'insufficient'
         payload = json.loads(saved['json'])
         assert 'writer' in payload['guards'] and 'coverage' in payload['guards']
         assert payload['output']['comparables'] == []

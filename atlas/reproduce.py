@@ -1,4 +1,5 @@
 """Restore and count the public snapshot without models or network access."""
+from .codes import normalize, to_code
 import argparse
 import hashlib
 import json
@@ -33,6 +34,7 @@ def restore(snapshot, destination):
             for table in TABLES:
                 columns = [r['name'] for r in db.execute(f'PRAGMA table_info({table})')]
                 for record in data[table]:
+                    record = normalize(record, table)
                     if not set(record) <= set(columns):
                         raise ValueError(f'Unexpected columns in {table}')
                     names = list(record)
@@ -117,10 +119,10 @@ def headline(db, metadata):
     verdicts = dict(db.execute("SELECT verdict_class, COUNT(*) FROM grid g JOIN entities e "
                               "ON e.id=g.entity_id WHERE e.kind='company' AND g.review!='rejected' "
                               "GROUP BY verdict_class"))
-    for english, stored in [('pass', 'pasa'), ('partial', 'parcial'), ('fail', 'no pasa'),
-                            ('insufficient', 'sin base')]:
+    for english, stored in [('pass', 'pass'), ('partial', 'partial'), ('fail', 'fail'),
+                            ('insufficient', 'insufficient')]:
         lines.append(f'Grid {english}: {verdicts.get(stored, 0)}')
-    if set(verdicts) - {'pasa', 'parcial', 'no pasa', 'sin base'}:
+    if set(verdicts) - {'pass', 'partial', 'fail', 'insufficient'}:
         raise ValueError('Unclassified grid rows')
     lines.append('Companies with gross margin (all stored facts): ' + str(count(
         "SELECT COUNT(DISTINCT f.entity_id) FROM facts f JOIN entities e ON e.id=f.entity_id "

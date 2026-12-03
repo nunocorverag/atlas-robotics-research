@@ -1,4 +1,5 @@
 """Evidence-bound Spanish analysis reports."""
+from .codes import normalize, to_code
 import json
 import re
 import shutil
@@ -19,7 +20,7 @@ from .schemas import ANALYSIS_SCHEMA
 from .store import ROOT, VISIBLE, norm, rows
 from .verify import unsupported_numbers
 
-CLASSES = ('pasa', 'parcial', 'no pasa', 'sin base')
+CLASSES = ('pass', 'partial', 'fail', 'insufficient')
 RULES = ('Escribe en español, breve y concreto. Sin rayas largas ni medias. Cifras en dígitos. '
          'Sin verbos de reporte como dijo que o mencionó. Analiza, no describas fuentes. '
          'Nada de frases infladas. Cada cifra y afirmación factual lleva [fID] de la evidencia. '
@@ -28,45 +29,46 @@ RULES = ('Escribe en español, breve y concreto. Sin rayas largas ni medias. Cif
 
 
 CLASS_RULES = (
-    'pasa: la empresa ya cerró el plazo con ventas propias que se repiten; es rentable o se sostiene sola. '
-    'parcial: hay venta repetida real o éxito en un nicho, pero no alcanza a pagar la empresa, depende todavía de '
+    'pass: la empresa ya cerró el plazo con ventas propias que se repiten; es rentable o se sostiene sola. '
+    'partial: hay venta repetida real o éxito en un nicho, pero no alcanza a pagar la empresa, depende todavía de '
     'capital externo, o el veredicto pone una salvedad fuerte (pero, aunque, solo en un nicho, parcialmente). '
-    'no pasa: el plazo no se cerró: quiebra, cierre, venta forzada, adquirida antes de demostrar venta repetida, '
+    'fail: el plazo no se cerró: quiebra, cierre, venta forzada, adquirida antes de demostrar venta repetida, '
     'o depende por completo de capital o subsidio. '
-    'sin base: no hay evidencia suficiente para juzgar, no aplica (distribuidor, vitrina de marca, pivote) o el texto es nulo.')
+    'insufficient: no hay evidencia suficiente para juzgar, no aplica (distribuidor, vitrina de marca, pivote) o el texto es nulo.')
 
 
 def verdict_class(text, model=None, context=''):
     """Classify a grid verdict. Obvious cases by rule; the rest by the local model with explicit definitions."""
     if not text:
-        return 'sin base'
-    clean = norm(text)
-    if clean.startswith(('null', 'no aplica', 'no hay base', 'sin dato', 'sin base')):
-        return 'sin base'
-    explicit = clean.startswith(('no pasa', 'pasa', 'parcial'))  # the verdict states itself first
-    if clean.startswith('no pasa'):
-        return 'no pasa'
+        return 'insufficient'
+    clean = to_code('verdict_classes', norm(text))
+    if clean.startswith(('null', 'no aplica', 'no hay base', 'no_data', 'insufficient')):
+        return 'insufficient'
+    explicit = clean.startswith(('fail', 'pass', 'partial'))  # the verdict states itself first
+    if clean.startswith('fail'):
+        return 'fail'
     if not explicit and any(x in clean for x in ('no hay base suficiente', 'no se puede cerrar', 'no se puede calificar',
                                                   'falta evidencia', 'sin base suficiente')):
-        return 'sin base'
+        return 'insufficient'
     if model:
         try:
-            answer = norm(model('Clasifica el veredicto de la rejilla en una sola etiqueta exacta: pasa, parcial, '
-                                'no pasa o sin base. Definiciones: ' + CLASS_RULES + ' Responde solo la etiqueta.\n'
+            answer = norm(model('Clasifica el veredicto de la rejilla en una sola etiqueta exacta: pass, partial, '
+                                'fail o insufficient. Definiciones: ' + CLASS_RULES + ' Responde solo la etiqueta.\n'
                                 + (f'Contexto: {context}\n' if context else '') + 'Veredicto: ' + text)).strip(' .')
-            for label in ('no pasa', 'sin base', 'parcial', 'pasa'):  # longest first: "no pasa" contains "pasa"
+            answer = to_code('verdict_classes', answer)
+            for label in ('fail', 'insufficient', 'partial', 'pass'):
                 if answer.startswith(label):
                     return label
         except (OSError, ValueError):
             pass
     contrast = re.search(r'\b(pero|aunque|sin embargo|solo en|parcialmente)\b', clean)
     if re.search(r'\bno pasa\b|\bno supera\b|\bfracasa\b|\bquiebra\b|\binsolvencia\b', clean):
-        return 'no pasa'
+        return 'fail'
     if re.search(r'\bparcial', clean) or (contrast and re.search(r'\bpasa\b', clean)):
-        return 'parcial'
+        return 'partial'
     if re.search(r'\bpasa\b|\bsupera\b|\bsostenible\b|\brentable\b', clean):
-        return 'pasa'
-    return 'sin base'
+        return 'pass'
+    return 'insufficient'
 
 
 def fill_verdict_classes(db, model=None):
@@ -74,7 +76,7 @@ def fill_verdict_classes(db, model=None):
     count = 0
     for g in rows(db, "SELECT g.*, e.name, e.outcome FROM grid g JOIN entities e ON e.id=g.entity_id "
                       "WHERE g.verdict_class IS NULL OR g.verdict_class=''"):
-        context = f"{g['name']}; resultado: {g['outcome'] or 'sin dato'}; venta repetida: {g.get('q2_venta_repetida') or 'sin dato'}"
+        context = f"{g['name']}; resultado: {g['outcome'] or 'no_data'}; venta repetida: {g.get('q2_repeat_sale') or 'no_data'}"
         db.execute('UPDATE grid SET verdict_class=? WHERE entity_id=?',
                    (verdict_class(g['verdict'], model, context), g['entity_id']))
         count += 1
@@ -139,8 +141,8 @@ def evidence_pack(db, scope):
               f'CITA: {short(f.get("quote"), 200)}; resumen: {short(f.get("claim"), 140)}' for f in facts]
     lines += ['Perfiles (no sostienen cifras):']
     for e in scope:
-        lines.append(f'[e{e["id"]}] {e["name"]}: {short(e.get("who_pays"))}; {short(e.get("business_model"))}; resultado: {e.get("outcome") or "sin dato"}')
-    lines += ['Rejilla:'] + [f'{g["name"]}: ' + '; '.join(f'{k}: {short(g.get(k), 130) or "sin dato"}' for k in ('q1_plazo', 'q2_venta_repetida', 'q3_sustituto', 'q4_margen', 'verdict', 'verdict_class')) for g in grids]
+        lines.append(f'[e{e["id"]}] {e["name"]}: {short(e.get("who_pays"))}; {short(e.get("business_model"))}; resultado: {e.get("outcome") or "no_data"}')
+    lines += ['Rejilla:'] + [f'{g["name"]}: ' + '; '.join(f'{k}: {short(g.get(k), 130) or "no_data"}' for k in ('q1_time', 'q2_repeat_sale', 'q3_substitute', 'q4_margin', 'verdict', 'verdict_class')) for g in grids]
     lines += ['Voces verificadas:'] + [f'{short(v["claim"])} ({short(v["publisher"], 50)}; {v["url"]})' for v in voices]
     lines += ['Huecos:'] + [short(g['text'], 120) for g in gaps[:30]]
     if len(gaps) > 30:
@@ -152,6 +154,7 @@ def evidence_pack(db, scope):
 
 
 def validate(data):
+    data = normalize(data)
     def walk(value, schema, path='root'):
         kind = schema['type']
         if kind == 'object':
@@ -173,7 +176,7 @@ def validate(data):
         raise ValueError('Analysis needs two opening paragraphs and 3 to 6 parts')
     for row in data['grid_rows']:
         if row['verdict_class'] not in CLASSES:
-            row['verdict_class'] = verdict_class(row['verdict_class'] + ' ' + row['veredicto'])
+            row['verdict_class'] = verdict_class(row['verdict_class'] + ' ' + row['verdict'])
     return data
 
 
@@ -183,7 +186,7 @@ def paragraphs(data):
         refs.append((f'heading.{i}', None))
         refs += [(f'parts.{i}', j) for j in range(len(part['paragraphs']))]
     for i, row in enumerate(data['grid_rows']):
-        refs += [(f'grid_rows.{i}', key) for key in ('plazo', 'venta_repetida', 'sustituto', 'margen', 'veredicto')]
+        refs += [(f'grid_rows.{i}', key) for key in ('time', 'repeat_sale', 'substitute', 'margin', 'verdict')]
     for i, _ in enumerate(data['lessons']):
         refs += [(f'lessons.{i}', key) for key in ('lesson', 'evidence')]
     refs += [('missing', i) for i in range(len(data['missing']))]
@@ -318,7 +321,7 @@ def sources(facts, ids):
             where = parsed.netloc + ('/' + path if path and not title and len(path) < 60 else '')
             entry = '. '.join(x for x in (f.get('publisher'), title, f.get('published'), where) if x) + '.'
         entries.append(entry)
-        if f.get('layer') in ('empresa', 'prensa'):
+        if f.get('layer') in ('company', 'press'):
             weak.append(f.get('name') or f.get('publisher') or 'fuente')
     caveat = ('Algunas cifras de ' + ', '.join(dict.fromkeys(weak)) +
               ' provienen de declaraciones de la propia empresa o de prensa y no tienen verificación independiente.') if weak else ''
@@ -341,7 +344,7 @@ def render(data, facts, flagged, cited=True):
         lines += [clean(p) + '\n' for p in part['paragraphs']]
     lines += ['## Rejilla', '', '| Empresa | Plazo | Venta repetida | Sustituto | Margen | Veredicto | Clase |', '|---|---|---|---|---|---|---|']
     for row in data['grid_rows']:
-        lines.append('| ' + ' | '.join(clean(str(row[k])).replace('|', '/') for k in ('company', 'plazo', 'venta_repetida', 'sustituto', 'margen', 'veredicto', 'verdict_class')) + ' |')
+        lines.append('| ' + ' | '.join(clean(str(row[k])).replace('|', '/') for k in ('company', 'time', 'repeat_sale', 'substitute', 'margin', 'verdict', 'verdict_class')) + ' |')
     lines += ['', '## Observaciones y conclusiones', '']
     for item in data['lessons']:
         lines.append(f'**{clean(item["lesson"])}** {clean(item["evidence"])}\n')
@@ -376,12 +379,12 @@ def fallback_analysis(db, scope, facts, request):
     grid_rows = []
     for entity in scope:
         grid = grids.get(entity['id'], {})
-        grid_rows.append({'company': entity['name'], 'plazo': grid.get('q1_plazo') or 'sin dato',
-                          'venta_repetida': grid.get('q2_venta_repetida') or 'sin dato',
-                          'sustituto': grid.get('q3_sustituto') or 'sin dato',
-                          'margen': grid.get('q4_margen') or 'sin dato',
-                          'veredicto': grid.get('verdict') or 'sin dato',
-                          'verdict_class': grid.get('verdict_class') if grid.get('verdict_class') in CLASSES else 'sin base'})
+        grid_rows.append({'company': entity['name'], 'time': grid.get('q1_time') or 'no_data',
+                          'repeat_sale': grid.get('q2_repeat_sale') or 'no_data',
+                          'substitute': grid.get('q3_substitute') or 'no_data',
+                          'margin': grid.get('q4_margin') or 'no_data',
+                          'verdict': grid.get('verdict') or 'no_data',
+                          'verdict_class': grid.get('verdict_class') if grid.get('verdict_class') in CLASSES else 'insufficient'})
     single_segment = len({e['segment'] for e in scope}) == 1 and len(scope) > 3
     return {'title': strip_markup(request) if not single_segment else 'Análisis de ' + scope[0]['segment'],
             'deck': 'La evidencia permite comparar casos y deja abierta la prueba del margen.',
@@ -403,7 +406,7 @@ def low_quality(data, scope, facts):
     rows_match = {norm(r['company']) for r in data['grid_rows']} == names and len(data['grid_rows']) == len(scope)
     narrative = [data['title'], data['deck'], *data['opening']]
     narrative += [p for part in data['parts'] for p in part['paragraphs']]
-    label_only = sum(norm(p) in CLASSES or norm(p) == 'sin dato' for p in narrative) > len(narrative) // 2
+    label_only = sum(norm(p) in CLASSES or norm(p) == 'no_data' for p in narrative) > len(narrative) // 2
     return not rows_match or label_only or (bool(facts) and not cited_fact_ids('\n'.join(narrative)))
 
 
@@ -456,7 +459,7 @@ def analyze(db, request, backend='claude', segment=None, companies=None, writer=
                 return structured_local(repair_prompt, {'type': 'object', 'properties': {'text': {'type': 'string'}}, 'required': ['text'], 'additionalProperties': False}, timeout=300)['text']
             return ResearchBackend(backend, timeout=300).run(repair_prompt, {'type': 'object', 'properties': {'text': {'type': 'string'}}, 'required': ['text'], 'additionalProperties': False}, writing=True)['text']
         archive_class = {norm(g['name']): g['verdict_class'] for g in rows(db,
-            "SELECT e.name, g.verdict_class FROM grid g JOIN entities e ON e.id=g.entity_id WHERE g.verdict_class IN ('pasa','parcial','no pasa','sin base')")}
+            "SELECT e.name, g.verdict_class FROM grid g JOIN entities e ON e.id=g.entity_id WHERE g.verdict_class IN ('pass','partial','fail','insufficient')")}
         for row in data['grid_rows']:
             row['verdict_class'] = archive_class.get(norm(row['company']), row['verdict_class'])
         flagged = guard_report(data, facts, scope, None if used_fallback else repair)

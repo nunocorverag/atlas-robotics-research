@@ -19,14 +19,14 @@ def cohort_file(tmp, items):
 def test_radar_reimport_preserves_revision_and_alias_link():
     with TemporaryDirectory() as tmp, connect(Path(tmp) / 'test.db') as db:
         eid = entity(db, 'Synthetic Company', aliases=['Sample'])
-        path = cohort_file(tmp, [{'name': 'Sample', 'tagline': 'Robot completo', 'layer': 'robot_completo'}])
+        path = cohort_file(tmp, [{'name': 'Sample', 'tagline': 'Robot completo', 'layer': 'full_robot'}])
         assert radar.import_cohort(db, path) == 1
         item = radar.entries(db)[0]
-        assert item['entity_id'] == eid and item['status'] == 'en_base'
+        assert item['entity_id'] == eid and item['status'] == 'in_database'
         radar.correct_layer(db, item['id'], 'software', 'Human review')
         radar.import_cohort(db, path)
         item = radar.entries(db)[0]
-        assert item['layer'] == 'software' and item['layer_origin'] == 'revision'
+        assert item['layer'] == 'software' and item['layer_origin'] == 'review'
         assert item['layer_reason'] == 'Human review'
         assert len(radar.entries(db)) == 1
         assert radar.counts(db)['synthetic']['software'] == 1
@@ -36,25 +36,25 @@ def test_radar_reimport_preserves_revision_and_alias_link():
 
 def test_radar_no_tagline_no_classification_and_closed_output():
     with TemporaryDirectory() as tmp, connect(Path(tmp) / 'test.db') as db:
-        path = cohort_file(tmp, [{'name': 'Name Only', 'tagline': '', 'layer': 'robot_completo'},
+        path = cohort_file(tmp, [{'name': 'Name Only', 'tagline': '', 'layer': 'full_robot'},
                                  {'name': 'Described', 'tagline': 'Vende software'},
                                  {'name': 'Reviewed', 'tagline': 'Ambiguous'}])
         radar.import_cohort(db, path)
         reviewed = radar.entries(db)[2]
-        radar.correct_layer(db, reviewed['id'], 'sin_clasificar', 'Needs review')
+        radar.correct_layer(db, reviewed['id'], 'unclassified', 'Needs review')
         model = Mock(return_value={'layer': 'software', 'reason': 'Vende software\npor licencia.'})
         assert radar.classify_entries(db, writer=model) == 1
         assert model.call_count == 1
         assert 'Name Only' not in model.call_args.args[0]
         assert model.call_args.args[1]['properties']['layer']['enum'] == list(radar.LAYERS)
         items = {e['name']: e for e in radar.entries(db)}
-        assert items['Name Only']['layer'] == 'sin_clasificar'
-        assert items['Described']['layer_origin'] == 'modelo'
+        assert items['Name Only']['layer'] == 'unclassified'
+        assert items['Described']['layer_origin'] == 'model'
         radar.import_cohort(db, path)
         assert next(e for e in radar.entries(db) if e['name'] == 'Described')['layer'] == 'software'
         assert '\n' not in items['Described']['layer_reason']
         assert radar.classify_entries(db, cohort='absent', writer=model) == 0
-        db.execute("UPDATE radar_entries SET layer='sin_clasificar' WHERE name='Described'")
+        db.execute("UPDATE radar_entries SET layer='unclassified' WHERE name='Described'")
         try:
             radar.classify_entries(db, writer=lambda p, s: {'layer': 'invalid', 'reason': 'Invalid'})
         except ValueError:
@@ -78,7 +78,7 @@ def test_radar_promotes_later_and_links_research_before_work():
             return {'job': 'radar-demo'}
         with patch('atlas.requests.research', side_effect=fake):
             radar.research_entries(db, [selected['id']], 'codex')
-        assert next(e for e in radar.entries(db) if e['id'] == selected['id'])['status'] == 'en_base'
+        assert next(e for e in radar.entries(db) if e['id'] == selected['id'])['status'] == 'in_database'
         assert len(list(db.execute('SELECT * FROM radar_entry_jobs'))) == 1
 
 
@@ -96,5 +96,5 @@ def test_radar_failed_research_can_retry_and_records_selection():
             except RuntimeError:
                 pass
         radar.refresh_links(db)
-        assert radar.entries(db)[0]['status'] == 'nueva'
+        assert radar.entries(db)[0]['status'] == 'new'
         assert db.execute('SELECT job_id FROM radar_entry_jobs').fetchone()[0] == 'radar-fail'

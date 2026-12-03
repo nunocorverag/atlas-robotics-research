@@ -1,4 +1,5 @@
 """Session language, UI translations and optional English data overlays."""
+from .codes import CODE_LABELS_ES, CODE_LABELS_EN
 import hashlib
 import json
 from functools import lru_cache
@@ -8,6 +9,7 @@ from pathlib import Path
 import streamlit as st
 
 TRANSLATIONS = {
+    'Construcción': 'Construction',
     'cita verificada': 'verified quotation',
     'cifra en la página': 'number on the page',
     'la cita no trae la cifra': 'quotation does not contain the number',
@@ -157,7 +159,6 @@ TRANSLATIONS = {
     'Cada registro mantiene su fuente, cita y estado de verificación.': 'Each record keeps its source, quotation and verification status.',
     'Clase': 'Class',
     'sin base': 'insufficient evidence',
-    'no pasa': 'does not pass',
     'Abrir respuestas de': 'Open answers for',
     'Plazo': 'Time to self-support',
     'Venta repetida': 'Repeated sale',
@@ -511,8 +512,6 @@ TRANSLATIONS = {
     ' empresas <i>·</i> ': ' companies <i>·</i> ',
     'Investigación': 'Research',
     'Evaluación de idea': 'Idea evaluation',
-    'pasa': 'pass',
-    'parcial': 'partial',
     'plazo': 'time to self-support',
     'venta repetida': 'repeated sale',
     'sustituto': 'substitute',
@@ -580,15 +579,6 @@ TRANSLATIONS = {
     '  \n**Margen.** ': '  \n**Margin.** ',
     '  \n**Veredicto.** ': '  \n**Verdict.** ',
     ' entradas. ': ' entries. ',
-    'sin_clasificar': 'unclassified',
-    'sostenida': 'self-supporting',
-    'abierta': 'open',
-    'adquirida': 'acquired',
-    'cerrada': 'closed',
-    'registro': 'filing',
-    'prensa': 'press',
-    'analista': 'analyst',
-    'operador': 'operator',
     'semanas': 'weeks',
     'proyectos': 'projects',
     'clientes': 'customers',
@@ -604,9 +594,6 @@ TRANSLATIONS = {
     'entradas': 'entries',
     'datos': 'data',
     'estado': 'status',
-    'nueva': 'new',
-    'investigando': 'researching',
-    'en_base': 'in the database',
 }
 
 DATA_PATH = Path(__file__).resolve().parents[1] / 'data/translations_en.json'
@@ -631,9 +618,11 @@ def language_selector():
 
 def t(key_or_spanish_text):
     """Translate a UI label without changing internal widget or database values."""
-    if not isinstance(key_or_spanish_text, str) or language() == 'es':
+    if not isinstance(key_or_spanish_text, str):
         return key_or_spanish_text
-    return TRANSLATIONS.get(key_or_spanish_text, key_or_spanish_text)
+    if language() == 'es':
+        return CODE_LABELS_ES.get(key_or_spanish_text, key_or_spanish_text)
+    return CODE_LABELS_EN.get(key_or_spanish_text, TRANSLATIONS.get(key_or_spanish_text, key_or_spanish_text))
 
 
 @lru_cache(maxsize=8)
@@ -656,6 +645,8 @@ def load_translations(path=None):
 
 def tr_data(text):
     """Overlay authored database prose. Source quotations and URLs bypass this helper."""
+    if isinstance(text, str) and text in CODE_LABELS_EN:
+        return t(text)
     if not isinstance(text, str) or language() == 'es':
         return text
     key = hashlib.sha1(text.strip().encode()).hexdigest()[:16]

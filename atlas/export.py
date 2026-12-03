@@ -17,19 +17,20 @@ PAIRS = [
     ('ANYbotics', 'Deep Robotics', 'Cuadrúpedo industrial de inspección, Suiza contra China'),
 ]
 LABELS = {
-    'vision computacional': 'Visión computacional',
-    'cuadrupedos': 'Cuadrúpedos', 'humanoides': 'Humanoides', 'inspeccion y campo': 'Inspección y campo',
-    'componentes': 'Componentes', 'software para robots': 'Software para robots', 'defensa': 'Defensa',
-    'conduccion autonoma': 'Conducción autónoma', 'sensores y lidar': 'Sensores y lidar',
-    'brazos colaborativos': 'Brazos colaborativos', 'robotica de consumo': 'Robótica de consumo',
-    'logistica y almacen': 'Logística y almacén', 'herramientas para robotica': 'Herramientas para robótica',
-    'protesis roboticas': 'Prótesis robóticas',
+    'construction': 'Construcción',
+    'computer vision': 'Visión computacional',
+    'quadrupeds': 'Cuadrúpedos', 'humanoids': 'Humanoides', 'inspection and field': 'Inspección y campo',
+    'components': 'Componentes', 'robot software': 'Software para robots', 'defense': 'Defensa',
+    'autonomous driving': 'Conducción autónoma', 'sensors and lidar': 'Sensores y lidar',
+    'collaborative arms': 'Brazos colaborativos', 'consumer robotics': 'Robótica de consumo',
+    'logistics and warehousing': 'Logística y almacén', 'robotics tools': 'Herramientas para robótica',
+    'robotic prosthetics': 'Prótesis robóticas',
 }
 INVERSE_RELATIONS = {
-    'fundo': 'Fundada por', 'cofundo': 'Cofundada por', 'dirige': 'Dirigida por',
-    'profesor_en': 'Profesor', 'investiga_en': 'Investigador', 'invierte_en': 'Inversionista',
-    'consejo_de': 'Consejero', 'asesora': 'Asesor', 'modera': 'Moderador',
-    'panelista_en': 'Panelista', 'alumno_de': 'Exalumno', 'trabajo_en': 'Colaborador',
+    'founded': 'Fundada por', 'cofounded': 'Cofundada por', 'leads': 'Dirigida por',
+    'professor_at': 'Profesor', 'researches_at': 'Investigador', 'invests_in': 'Inversionista',
+    'board_member_of': 'Consejero', 'advises': 'Asesor', 'moderates': 'Moderador',
+    'panelist_at': 'Panelista', 'alumnus_of': 'Exalumno', 'worked_at': 'Colaborador',
 }
 
 

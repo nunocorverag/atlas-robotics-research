@@ -127,9 +127,11 @@ def test_local_mode_bypasses_access_and_cloud_requires_it():
                 before_call()
             finally:
                 RUNTIME.set(None)
-    with patch.object(cloud, 'st') as ui, patch.object(cloud, 'local_backends', return_value=[]), \
+    with TemporaryDirectory() as usage_tmp, patch('atlas.access.ROOT', Path(usage_tmp)), \
+            patch.object(cloud, 'st') as ui, patch.object(cloud, 'local_backends', return_value=[]), \
             patch.dict('os.environ', {'ATLAS_ACCESS_CODES': json.dumps(CODES)}, clear=True):
         ui.secrets = {'GEMINI_API_KEY': 'fake-key'}
+        ui.session_state = {}
         ui.sidebar.text_input.return_value = 'wrong'
         runtime = cloud.configure()
         try:

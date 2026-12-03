@@ -7,6 +7,7 @@ into the local SQLite files at startup. Without those settings nothing changes.
 The research base itself is never copied: it always comes from the public snapshot.
 Only the Python standard library is used (Turso's HTTP API).
 """
+from .codes import normalize, to_code
 import json
 import os
 import sqlite3
@@ -207,6 +208,7 @@ def restore(main_db=None, usage_db=None, force=False):
     try:
         for row in rows:
             table, data = row['tbl'], json.loads(row['data'])
+            data = normalize(data, table)
             if table in MAIN_TABLES:
                 if table == 'jobs' and data.get('status') == 'running':
                     data['status'] = 'failed'  # its worker died with the previous process

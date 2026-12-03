@@ -34,25 +34,25 @@ def test_chat_grouping_status_and_newer_export():
         assert counts['new_messages'] == 10 and counts['new_requests'] == 2
         requests = list(reversed(inbox.list_requests(db)))
         first, second = requests
-        assert first['status'] == 'en_curso' and second['status'] == 'pendiente'
+        assert first['status'] == 'in_progress' and second['status'] == 'pending'
         assert first['closed_ts'] == second['opened_ts']
         assert len(inbox.request_messages(db, first['id'])) == 8
         assert ingest(db) == {'new_messages': 0, 'new_requests': 0, 'leads': 0, 'matches': 0}
-        inbox.set_status(db, first['id'], 'respondido')
+        inbox.set_status(db, first['id'], 'answered')
         newer = Path(tmp) / 'newer.txt'
         newer.write_text(FIXTURE.read_text() + '10/25/26, 1:30 PM - Alex: Va, profe.\n')
         assert ingest(db, newer)['new_messages'] == 1
-        assert db.execute('SELECT status FROM requests WHERE id=?', (second['id'],)).fetchone()[0] == 'en_curso'
+        assert db.execute('SELECT status FROM requests WHERE id=?', (second['id'],)).fetchone()[0] == 'in_progress'
         newer.write_text(FIXTURE.read_text() + '10/25/26, 1:30 PM - Alex: Va, profe.\n'
                          '10/25/26, 7:00 PM - Dr. Rivera: Otra cosa\n'
                          '10/26/26, 1:01 AM - Dr. Rivera: Nuevo encargo\n')
         counts = ingest(db, newer)
         assert counts['new_messages'] == 2 and counts['new_requests'] == 1
-        assert db.execute('SELECT status FROM requests WHERE id=?', (first['id'],)).fetchone()[0] == 'respondido'
-        assert db.execute('SELECT status FROM requests WHERE id=?', (second['id'],)).fetchone()[0] == 'pendiente'
+        assert db.execute('SELECT status FROM requests WHERE id=?', (first['id'],)).fetchone()[0] == 'answered'
+        assert db.execute('SELECT status FROM requests WHERE id=?', (second['id'],)).fetchone()[0] == 'pending'
         assert ingest(db, newer)['new_messages'] == 0
         assert len(inbox.list_requests(db)) == 3
-        assert len(inbox.list_requests(db, 'respondido')) == 1
+        assert len(inbox.list_requests(db, 'answered')) == 1
         assert inbox.make_title('Texto inicial', Mock(side_effect=OSError())) == 'Texto inicial'
 
 
@@ -73,12 +73,12 @@ def test_chat_lead_matching_promotion_and_ocr_cache():
             ingest(db, media=tmp, ocr=True)
             assert model.call_count == 1
         lead = dict(db.execute('SELECT * FROM leads').fetchone())
-        assert lead['name'] == 'Seed Demo' and lead['status'] == 'nueva'
+        assert lead['name'] == 'Seed Demo' and lead['status'] == 'new'
         assert db.execute('SELECT COUNT(*) FROM request_entities WHERE entity_id=?', (eid,)).fetchone()[0] == 1
         promoted = entity(db, 'Seed Demo')
         ingest(db)
         lead = db.execute('SELECT * FROM leads').fetchone()
-        assert lead['entity_id'] == promoted and lead['status'] == 'en_base'
+        assert lead['entity_id'] == promoted and lead['status'] == 'in_database'
         assert db.execute('SELECT COUNT(*) FROM leads').fetchone()[0] == 1
 
 
@@ -99,7 +99,7 @@ def test_request_research_links_before_network_and_selection():
             return {'job': 'demo'}
         with patch.object(inbox, 'research', side_effect=fake_research):
             inbox.research_leads(db, rid, 'codex', 2, [leads[0][0]])
-        assert [r[0] for r in db.execute('SELECT status FROM leads ORDER BY id')] == ['investigando', 'nueva']
+        assert [r[0] for r in db.execute('SELECT status FROM leads ORDER BY id')] == ['researching', 'new']
         def fail(db, prompt, backend, max_entities, on_start):
             db.execute("INSERT INTO jobs(id,status) VALUES('failed-demo','failed')")
             on_start('failed-demo')

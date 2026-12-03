@@ -80,7 +80,7 @@ def profiles(db, question, limit=12):
     q = norm(question)
     tokens = {t for t in re.findall(r'\w+', q) if len(t) > 3}
     found = []
-    candidates = rows(db, "SELECT e.*,g.q1_plazo,g.q2_venta_repetida,g.q3_sustituto,g.q4_margen,g.verdict,g.verdict_class FROM entities e "
+    candidates = rows(db, "SELECT e.*,g.q1_time,g.q2_repeat_sale,g.q3_substitute,g.q4_margin,g.verdict,g.verdict_class FROM entities e "
                       "LEFT JOIN grid g ON g.entity_id=e.id AND g.review!='rejected' WHERE e.segment IS NOT NULL")
     for e in rank(db, question, candidates, 'entity', lambda e: ' '.join(str(e.get(k) or '') for k in ('name', 'segment', 'country', 'who_pays', 'business_model')), limit=limit):
         names = [e['name'], *json.loads(e['aliases'] or '[]')]
@@ -94,8 +94,8 @@ def profiles(db, question, limit=12):
     lines = []
     for e in found[:limit]:
         parts = [f"quién paga: {e['who_pays']}" if e['who_pays'] else '', f"modelo: {e['business_model']}" if e['business_model'] else '',
-                 f"plazo: {e['q1_plazo']}" if e['q1_plazo'] else '', f"venta repetida: {e['q2_venta_repetida']}" if e['q2_venta_repetida'] else '',
-                 f"sustituto: {e['q3_sustituto']}" if e['q3_sustituto'] else '', f"margen: {e['q4_margen']}" if e['q4_margen'] else '', f"veredicto: {e['verdict']}" if e['verdict'] else '']
+                 f"plazo: {e['q1_time']}" if e['q1_time'] else '', f"venta repetida: {e['q2_repeat_sale']}" if e['q2_repeat_sale'] else '',
+                 f"sustituto: {e['q3_substitute']}" if e['q3_substitute'] else '', f"margen: {e['q4_margin']}" if e['q4_margin'] else '', f"veredicto: {e['verdict']}" if e['verdict'] else '']
         lines.append(f"[e{e['id']}] {e['name']} ({e['segment']}, {e['outcome'] or 's/r'}): " + '; '.join(p for p in parts if p))
     return lines
 
@@ -270,7 +270,7 @@ def refresh_job_summary(db, job_id, model=answer, summary_source='model'):
 
 
 def report(db, segment):
-    entities = rows(db, 'SELECT e.*,g.q1_plazo,g.q2_venta_repetida,g.q3_sustituto,g.q4_margen,g.verdict,g.verdict_class FROM entities e '
+    entities = rows(db, 'SELECT e.*,g.q1_time,g.q2_repeat_sale,g.q3_substitute,g.q4_margin,g.verdict,g.verdict_class FROM entities e '
                         "LEFT JOIN grid g ON g.entity_id=e.id AND g.review!='rejected' WHERE e.segment=? ORDER BY e.name", (segment,))
     summaries = rows(db, "SELECT summary FROM segment_summaries WHERE segment=? AND origin='sintesis'", (segment,))
     visible_ids = {f['id'] for f in rows(db, f'SELECT id FROM facts WHERE {VISIBLE}')}
@@ -278,8 +278,8 @@ def report(db, segment):
     lines = [f'# {segment}', ''] + [s['summary'] + '\n' for s in summaries] + [
         '| Empresa | Plazo | Venta repetida | Sustituto | Margen | Veredicto | Clase |', '|---|---|---|---|---|---|---|']
     for e in entities:
-        lines.append('| ' + ' | '.join(str(e[k] or 'sin dato').replace('|', '/')
-                                       for k in ('name', 'q1_plazo', 'q2_venta_repetida', 'q3_sustituto', 'q4_margen', 'verdict', 'verdict_class')) + ' |')
+        lines.append('| ' + ' | '.join(str(e[k] or 'no_data').replace('|', '/')
+                                       for k in ('name', 'q1_time', 'q2_repeat_sale', 'q3_substitute', 'q4_margin', 'verdict', 'verdict_class')) + ' |')
     lines += ['', '## Cifras y fuentes', '']
     for f in rows(db, 'SELECT f.*,e.name FROM facts f LEFT JOIN entities e ON e.id=f.entity_id '
                       f'WHERE (e.segment=? OR f.segment=?) AND f.{VISIBLE.replace(" review", " f.review")} ORDER BY e.name',
