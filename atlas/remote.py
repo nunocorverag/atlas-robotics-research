@@ -49,7 +49,11 @@ def settings():
 
 
 def enabled():
-    return _send is not None or settings() is not None
+    if _send is not None:
+        return True
+    if os.environ.get('ATLAS_REMOTE_OFF'):  # set by the test runners
+        return False
+    return settings() is not None
 
 
 def _arg(value):

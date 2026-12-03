@@ -6,6 +6,8 @@ import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
+# never let a test copy rows to a real durable store, even if local secrets exist
+os.environ['ATLAS_REMOTE_OFF'] = '1'
 
 
 class MonkeyPatch:
