@@ -155,7 +155,7 @@ SQLite is the working store. JSON is the portable release artifact. The main tab
 | `gaps` | Unanswered research questions and evidence limitations |
 | `cohorts`, `radar_entries` | Public startup lists and stored layer classifications |
 
-Stable IDs preserve evidence citations such as `[f132]`. The schema also supports embeddings, jobs, summaries, evaluations, and a local request inbox. Those working tables start empty after public restoration. The Requests page (`Encargos`) remains in the UI, but no real messages, media, reply drafts, or request-derived cohort lists ship with this release. Inbox tests use invented participants and synthetic messages.
+Stable IDs preserve evidence citations such as `[f132]`. The schema also supports embeddings, jobs, summaries, evaluations, and a local request inbox. Those working tables start empty after public restoration; on the public instance, rows created by visitors are restored from durable storage when it is configured (see *Durable storage*). The Requests page (`Encargos`) remains in the UI, but no real messages, media, reply drafts, or request-derived cohort lists ship with this release. Inbox tests use invented participants and synthetic messages.
 
 ## Optional model and online features
 

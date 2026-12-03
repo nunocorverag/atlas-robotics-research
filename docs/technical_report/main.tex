@@ -138,6 +138,8 @@ Ollama provides optional local text generation and embeddings. External research
 
 The UI launches work through local daemon threads, including \code{launch_research()}, \code{launch_evaluation()}, and \code{launch_analysis()} in \code{app.py}. A job row persists its status and log, but the worker itself is not a durable queue. Restarting the application can interrupt active work. Database persistence therefore does not imply automatic job recovery.
 
+The public instance runs on Streamlit Community Cloud, which can wipe local files when the application restarts. To keep what visitors create, \src{atlas/remote.py}{save()} copies the rows of \code{jobs}, \code{job_facts}, \code{summary_versions}, \code{segment_summaries}, \code{idea_evaluations} and the quota counters to a Turso (libSQL) database after each finished job or counted request, and \code{restore()} loads them back into the local SQLite files when the application starts. A job that was still running when the process stopped is restored as failed, because its worker no longer exists. The copy uses Turso's HTTP interface through the standard library and is enabled only when \code{TURSO_DATABASE_URL} and \code{TURSO_AUTH_TOKEN} are set; without them Atlas keeps local files only, and a failed copy is logged without interrupting the page. The research base is never copied: it is always rebuilt from the public snapshot, so the reproduced results do not depend on this storage. No visitor identity is stored. Access codes are kept only as SHA-256 digests with per-day call counts, failed code entries only as a daily count, and a saved evaluation records the idea, date, model and result.
+
 \chapter{Data model}
 \section{Storage conventions and identity}
 \src{atlas/store.py}{connect()} opens SQLite, enables foreign-key enforcement, creates missing tables, and adds columns needed by older databases. Rows are exposed as dictionaries through \code{rows()}. Time values use UTC ISO strings from \code{now()}. Application state, exported reading files, and the evidence archive have different lifecycles.
@@ -405,7 +407,7 @@ The audit rechecked 232 web-backed fact and voice records against cached page sn
 Failure cases explain why testing must examine trust rules: approximate matching had accepted altered digits; bare quantities had supported monetary scales; review had changed source states; stale or failed synthesis could replace a reading; and total research failure could appear successful. Regression tests now target those boundaries. The dated audit also notes mixed financial periods in comparisons and interruptible local workers. Rendering success alone would not detect either limitation.
 
 \section{Verification performed for this report}
-From a fresh clone of the public repository, \code{scripts/run_tests.py} passes 95 tests on the current version and 61 on tag \code{v1.0-paper}, and \code{scripts/smoke_test.py} passes. \code{scripts/reproduce.py} prints the totals in Section~\ref{sec:release} and Chapter~\ref{ch:followup} for each tag. All 17 pages of the public instance load without exceptions, and the screenshots in Chapter 6 were taken from it. Source verification against live web pages and the language-model services were not run for this report.
+From a fresh clone of the public repository, \code{scripts/run_tests.py} passes 97 tests on the current version and 61 on tag \code{v1.0-paper}, and \code{scripts/smoke_test.py} passes. \code{scripts/reproduce.py} prints the totals in Section~\ref{sec:release} and Chapter~\ref{ch:followup} for each tag. All 17 pages of the public instance load without exceptions, and the screenshots in Chapter 6 were taken from it. Source verification against live web pages and the language-model services were not run for this report.
 
 \chapter{Results reproduction}\label{ch:reproduce}
 \section{Freeze the observation boundary first}
@@ -733,6 +735,7 @@ atlas/
   radar.py                  cohort imports and layer analysis
   requests.py               request inbox parsing
   reproduce.py              snapshot restore and startup bootstrap
+  remote.py                 optional durable copy of visitor-created rows
   access.py                 access codes and model-use quotas
   config.py                 settings loader
   i18n.py                   English interface and data overlay
