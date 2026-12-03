@@ -2,7 +2,7 @@
 
 The interface defaults to English, with a Spanish toggle in the sidebar.
 
-Atlas is a Streamlit and SQLite research platform for comparing robotics businesses through their buyers, repeat sales, substitutes, and margins. It supports Gustavo Alexander Nuño Corvera's research internship at Tec de Monterrey with Dr. Alberto Muñoz, August to December 2026.
+Atlas is a Streamlit and SQLite research platform for comparing robotics businesses through their buyers, repeat sales, substitutes, and margins. It supports Gustavo Alexander Nuño Corvera's research internship at Tec de Monterrey with Dr. Luis Alberto Muñoz, August to December 2026.
 
 The research question is: **who pays for a robotics business, and who finances the wait before repeat customer revenue can sustain it?** Atlas connects company cases, sourced figures, public industry participants, and a four-question screening grid. Some research records, such as biographies, remain in Spanish.
 
@@ -30,7 +30,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Installation requires access to the packages or a prepopulated local package cache. No package installation, model download, or network connection is needed to restore the database, count the results, or run the core tests: those operations use the Python standard library. The web interface requires the installed dependencies above.
+Installation requires access to the packages or a prepopulated local package cache. No package installation, model download, or network connection is needed to restore the database or count the results: `scripts/reproduce.py` uses only the Python standard library. The tests, the command line and the web interface require the installed dependencies above.
 
 ## Quick start
 
@@ -42,7 +42,7 @@ python scripts/reproduce.py --rebuild
 python -m streamlit run app.py
 ```
 
-Open the local address printed by Streamlit, normally `http://localhost:8501`. Browse Panorama, Empresa, Personas, Rejilla, Comparar, Mapa, Radar, Métodos, Simulador, and Rentabilidad without a model. The simulator is a scenario model, not an estimate of an individual company's actual cash flow.
+Open the local address printed by Streamlit, normally `http://localhost:8501`. Browse Overview, Company, People, Grid, Compare, Map, Radar, Methods, Simulator, and Profitability without a model. The simulator is a scenario model, not an estimate of an individual company's actual cash flow.
 
 Restoration refuses to overwrite an existing database. To create a separate copy:
 
@@ -83,7 +83,7 @@ Run the following from a clean checkout. It restores into a temporary SQLite dat
 python scripts/reproduce.py
 ```
 
-Exact output on `main` (tag `v1.3-reviewed`, after the full manual review and consistency pass of December 1, 2026):
+Exact output on `main` (tag `v1.3-reviewed`, after the full manual review):
 
 ```text
 Snapshot date: 2026-11-30
@@ -99,7 +99,7 @@ Companies with gross margin (all stored facts): 2
 Companies with gross margin (visible evidence): 1
 ```
 
-The paper's tag `v1.0-paper` prints the earlier totals (6 pass, 15 partial, 31 fail, 37 insufficient) because 52 of its 89 profiles were still pending review. On December 1, 2026 all 89 profiles were reviewed under the clarified rules (pass only if all four questions pass); no company passes all four, and the six earlier passes become partial. Before and after values for every company are in `data/followup/grid_review_2026-12-01.json`.
+The paper's tag `v1.0-paper` prints the earlier totals (6 pass, 15 partial, 31 fail, 37 insufficient) because 52 of its 89 profiles were still pending review. In the full review, all 89 profiles were reviewed under the clarified rules (pass only if all four questions pass); no company passes all four, and the six earlier passes become partial. Before and after values for every company are in `data/followup/grid_review_2026-12-01.json`.
 
 Counting rules are implemented in `atlas/reproduce.py`:
 
@@ -108,7 +108,7 @@ Counting rules are implemented in `atlas/reproduce.py`:
 - Grid totals count company rows whose review is not rejected. Spanish classes map to pass (`pasa`), partial (`parcial`), fail (`no pasa`), and insufficient (`sin base`). There are 90 stored grid rows, but one belongs to an actor; the company total is 89. Since tag `v1.3-reviewed` every profile is manually reviewed; the totals still describe research judgments, not independently validated outcomes.
 - Gross-margin coverage counts distinct companies with a `gross_margin_pct` fact. The evidence-visible version additionally requires verification to be `verified` or `internal_source`, and review not to be `rejected`. Coverage is not an average margin, and a product price does not establish gross margin.
 
-Older working counts of 81 companies at week 9 and 73 later cannot be reconciled to a dated archived dataset in this release. The code normalizes company names and aliases, and separates entity kinds and segmented companies, so scope and deduplication can affect counts. There is no retained change log proving which changes caused those two historical counts. They must not be substituted for the release results above. `data/cases.json` is a separate 37-case legacy input retained for tests and the original economic views; importing it alone does not reproduce the current research base.
+Older working counts of 81 companies in the first screen and 73 later cannot be reconciled to a dated archived dataset in this release. The code normalizes company names and aliases, and separates entity kinds and segmented companies, so scope and deduplication can affect counts. There is no retained change log proving which changes caused those two historical counts. They must not be substituted for the release results above. `data/cases.json` is a separate 37-case legacy input retained for tests and the original economic views; importing it alone does not reproduce the current research base.
 
 This repository reproduces the numerical summary and stored screening evidence used to inspect the research. Historical narrative reports and private working documents are excluded. It does not claim to regenerate an identical paper narrative or recover earlier unpublished datasets.
 
@@ -219,7 +219,7 @@ python scripts/run_tests.py
 python scripts/smoke_test.py
 ```
 
-Release validation: **89 tests passed, offline** (the paper release tag `v1.0-paper` passes 61). Coverage includes import idempotency, evidence checks, numeric and citation guards, report generation, request parsing with synthetic data, cohort review preservation, evaluation fallbacks, snapshot round trips, empty private tables, broken-reference rejection, overwrite protection, startup restoration, mocked Gemini requests, schema fallbacks, access codes, per-code quotas and the daily cap.
+Release validation: **95 tests passed, offline** (the paper release tag `v1.0-paper` passes 61). Coverage includes import idempotency, evidence checks, numeric and citation guards, report generation, request parsing with synthetic data, cohort review preservation, evaluation fallbacks, snapshot round trips, empty private tables, broken-reference rejection, overwrite protection, startup restoration, mocked Gemini requests, schema fallbacks, access codes, per-code quotas and the daily cap.
 
 With the UI dependencies installed and the working database rebuilt, an additional Streamlit interaction check is available:
 
@@ -252,7 +252,7 @@ LICENSE                   MIT license for project code
 
 Suggested citation:
 
-> Nuño Corvera, Gustavo Alexander. (2026). *Atlas: Who pays and who waits in robotics businesses?* Research internship, Tec de Monterrey, August to December 2026. Advisor: Dr. Alberto Muñoz. Public data snapshot: November 30, 2026.
+> Nuño Corvera, Gustavo Alexander. (2026). *Atlas: Who pays and who waits in robotics businesses?* Research internship, Tec de Monterrey, August to December 2026. Advisor: Dr. Luis Alberto Muñoz. Public data snapshot: November 30, 2026.
 
 License: **MIT**. See [LICENSE](LICENSE). Quoted research material remains attributable to its linked sources. Bundled D3 retains its separate ISC license in `vendor/LICENSE`.
 
