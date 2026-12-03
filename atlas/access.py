@@ -102,6 +102,9 @@ class AccessBudget:
                 raise RuntimeError(reason)
             db.execute('INSERT INTO model_usage VALUES (?,?,1) ON CONFLICT(code_hash,utc_day) DO UPDATE SET calls=calls+1',
                        (self.identity, day))
+        from . import remote
+        if remote.enabled() and self.path == remote.USAGE_DB:
+            remote.save(wait=True)
 
 
 MAX_SESSION_FAILURES = 5
@@ -140,6 +143,9 @@ class FailedAttempts:
         with self._connect() as db:
             db.execute('INSERT INTO failed_codes VALUES (?,1) ON CONFLICT(utc_day) DO UPDATE SET failures=failures+1',
                        (self._day(),))
+        from . import remote
+        if remote.enabled() and self.path == remote.USAGE_DB:
+            remote.save()
 
     def locked(self):
         return self.count() >= self.daily_limit

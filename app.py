@@ -4,6 +4,7 @@ Every page reads the same SQLite base. A fact appears only when its source check
 (see atlas.store.VISIBLE); what failed verification stays visible in Review, never in the map.
 """
 import json
+import os
 import ast
 import re
 import threading
@@ -18,6 +19,7 @@ from atlas.i18n import localized_format, t, tr_data, display_frame, display_figu
 import streamlit.components.v1 as components
 
 from atlas.reproduce import bootstrap
+from atlas import remote
 from atlas.ui.cloud import configure, backend_select, ready
 from atlas.export import LABELS, export_map
 from atlas.pipeline import ask as pipeline_ask, report, research, synthesize, refresh_job_summary
@@ -97,7 +99,14 @@ def archive_counts(_db, mtime):
         'running': _db.execute("SELECT COUNT(*) FROM jobs WHERE status='running'").fetchone()[0],
     }
 
+try:
+    for _name in ('TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN'):
+        if _name in st.secrets:
+            os.environ.setdefault(_name, str(st.secrets[_name]))
+except Exception:  # no secrets file: local use without durable storage
+    pass
 bootstrap()
+remote.restore()
 runtime = configure()
 
 with connect() as db:

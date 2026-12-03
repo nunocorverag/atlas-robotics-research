@@ -196,7 +196,11 @@ max_calls = 10
 
 Never commit `.streamlit/secrets.toml`. Environment variables also work: `GEMINI_API_KEY`, `ATLAS_ACCESS_CODES` as JSON such as `{"fake-guest": {"name": "Guest", "max_calls": 10}}`, and `ATLAS_DAILY_CAP` (default 100 across all codes per UTC day). Add or revoke a code by editing secrets and rebooting the app. Share codes privately. Cloud users enter only an access code, with no option to supply an API key. Without a valid code, the database remains freely browsable and model features are disabled. Local backends require no code.
 
-Each actual model request, including retries and background jobs, consumes the code's total allowance and the global daily allowance atomically. Counts live in `data/model_usage.db` and survive normal process restarts, but Streamlit Cloud may wipe this storage on restart and reset the counts. Google's API quotas also apply. Set `GEMINI_MODEL` to override `gemini-flash-latest`. Web research requires local authenticated `claude`, `codex` or `agy`; cloud Gemini retrieval uses keyword ranking.
+Each actual model request, including retries and background jobs, consumes the code's total allowance and the global daily allowance atomically. Counts live in `data/model_usage.db`. Streamlit Cloud may wipe local files on restart; see *Durable storage* below. Google's API quotas also apply. Set `GEMINI_MODEL` to override `gemini-flash-latest`. Web research requires local authenticated `claude`, `codex` or `agy`; cloud Gemini retrieval uses keyword ranking.
+
+### Durable storage (optional)
+
+Visitor-created rows (analyses, jobs, idea evaluations and the quota counters) can be kept across restarts in a free [Turso](https://turso.tech) database. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the environment or in the Streamlit secrets. After each finished job or counted request, `atlas/remote.py` copies those rows to Turso through its HTTP API (standard library only), and at startup it restores them into the local SQLite files. The research base is never copied: it always comes from the public snapshot, so the reproduced results do not depend on Turso. No visitor identity is stored: access codes are kept only as SHA-256 digests, and a saved evaluation records the idea, date, model and result. Without the two settings, Atlas works as before with local files only.
 
 The [Gemini free tier may use prompts and responses to improve Google products](https://ai.google.dev/gemini-api/docs/pricing). Send only public research data and public questions. Do not import private requests or messages into the public deployment.
 
@@ -219,7 +223,7 @@ python scripts/run_tests.py
 python scripts/smoke_test.py
 ```
 
-Release validation: **95 tests passed, offline** (the paper release tag `v1.0-paper` passes 61). Coverage includes import idempotency, evidence checks, numeric and citation guards, report generation, request parsing with synthetic data, cohort review preservation, evaluation fallbacks, snapshot round trips, empty private tables, broken-reference rejection, overwrite protection, startup restoration, mocked Gemini requests, schema fallbacks, access codes, per-code quotas and the daily cap.
+Release validation: **97 tests passed, offline** (the paper release tag `v1.0-paper` passes 61). Coverage includes import idempotency, evidence checks, numeric and citation guards, report generation, request parsing with synthetic data, cohort review preservation, evaluation fallbacks, snapshot round trips, empty private tables, broken-reference rejection, overwrite protection, startup restoration, mocked Gemini requests, schema fallbacks, access codes, per-code quotas and the daily cap.
 
 With the UI dependencies installed and the working database rebuilt, an additional Streamlit interaction check is available:
 

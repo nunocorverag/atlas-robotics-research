@@ -53,6 +53,10 @@ def finish(db, jid, result=None, error=None):
     if error:
         log(db, jid, f'error: {error}')
     db.commit()
+    from . import remote
+    if remote.enabled():
+        path = db.execute('PRAGMA database_list').fetchone()[2]
+        remote.save(main_db=path or None)
 
 
 def relevant(db, question, limit=40):
