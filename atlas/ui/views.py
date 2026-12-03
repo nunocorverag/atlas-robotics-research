@@ -66,6 +66,8 @@ def fact_value(f):
             if language() == 'en':
                 return f'{text} billion {label.replace("million ", "", 1)}'
             return f'{text} {t("mil")} {label}'
+        if str(f.get('field') or '').endswith('_year') and number.is_integer():
+            return f'{number:.0f}'  # a year is not a quantity: no thousands separator
         value = f'{number:,.0f}' if number.is_integer() else f'{number:,.2f}'.rstrip('0').rstrip('.')
     except (TypeError, ValueError):
         value = str(f['value'])
@@ -133,7 +135,7 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
             st.markdown(t(f'### {t(tr_data(finding['title']))}'))
             if finding_supported(tr_data(finding['body']), visible):
                 st.write(t(tr_data(finding['body'])))
-                st.caption(t('Conclusión de los entregables. Abajo, las cifras y fuentes que la sostienen.'))
+                st.caption(t('Conclusión de las notas de investigación. Abajo, las cifras y fuentes que la sostienen.'))
                 with st.expander(t(f'{t('Fuentes verificadas relacionadas (')}{t(len(visible))})')):
                     for f in visible:
                         show_fact(f)

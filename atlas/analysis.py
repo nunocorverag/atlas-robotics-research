@@ -308,7 +308,7 @@ def sources(facts, ids):
         seen.add(dedupe_key)
         internal = re.search(r'semana_(\d+)\.md', url)
         if internal:
-            entry = f'semana_{int(internal.group(1))}.docx. Nuño, Gustavo.'
+            entry = 'Nuño, Gustavo. Notas de investigación internas de la estancia, no públicas.'
         elif url and not url.startswith('http'):
             entry = 'Material de trabajo de la estancia, ' + Path(url).stem.replace('_', ' ') + '.'
         else:

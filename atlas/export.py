@@ -9,12 +9,12 @@ from .context import cited_fact_ids
 from .store import ROOT, VISIBLE, find_entity, rows
 
 PAIRS = [
-    ('Universal Robots', 'Rethink Robotics', 'Par de brazos colaborativos, semana 4'),
-    ('Rethink Robotics', 'Robust AI', 'Mismo fundador, mismo mercado, semana 4'),
-    ('Mobileye', 'Mentee Robotics', 'Compra por 900 millones, semana 3'),
-    ('Mobileye', 'Waymo', 'Estructura de costos primero contra 13 años sin cerrarla, semana 2'),
-    ('Boston Dynamics', 'Unitree', 'Mismo producto, precio de 2 a 5 por ciento, semana 7'),
-    ('ANYbotics', 'Deep Robotics', 'Cuadrúpedo industrial de inspección, Suiza contra China, semana 7'),
+    ('Universal Robots', 'Rethink Robotics', 'Par de brazos colaborativos'),
+    ('Rethink Robotics', 'Robust AI', 'Mismo fundador, mismo mercado'),
+    ('Mobileye', 'Mentee Robotics', 'Compra por 900 millones'),
+    ('Mobileye', 'Waymo', 'Estructura de costos primero contra 13 años sin cerrarla'),
+    ('Boston Dynamics', 'Unitree', 'Mismo producto, precio de 2 a 5 por ciento'),
+    ('ANYbotics', 'Deep Robotics', 'Cuadrúpedo industrial de inspección, Suiza contra China'),
 ]
 LABELS = {
     'vision computacional': 'Visión computacional',
@@ -179,6 +179,9 @@ def export_map(db, path=ROOT / 'map.html', lang='en'):
                     node[key] = prose(value)
         for node in nodes:
             localize(node)
+        for link in links:
+            if link.get('kind') == 'pair':
+                link['label'] = prose(link['label'])
         methods = {key: prose(value) for key, value in methods.items()}
     payload = json.dumps({'nodes': nodes, 'links': links, 'methods': methods,
                           'panel_event': panel_events[0] if panel_events else None,

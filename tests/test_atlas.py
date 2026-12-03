@@ -84,7 +84,7 @@ def test_analysis_guards_sources_and_scope():
     assert analysis.guard_text('50 robots [f999]', facts)['missing_ids'] == [999]
     assert analysis.guard_text('Texto \u2014 largo', facts)['dash']
     entries, caveat = analysis.sources(facts + [facts[0]], {3, 4})
-    assert len(entries) == 2 and 'semana_2.docx' in entries[1] and 'empresa' in caveat
+    assert len(entries) == 2 and 'Notas de investigación internas' in entries[1] and 'empresa' in caveat
     with TemporaryDirectory() as tmp:
         with connect(Path(tmp) / 'db.sqlite') as db:
             import_batch(db, {'companies': [{'name': 'A', 'segment': 'cuadrupedos'},

@@ -87,7 +87,7 @@ TEMPLATE = r"""<!doctype html>
     <option value="prensa">prensa</option>
     <option value="analista">analistas</option>
     <option value="operador">quien lo opera</option>
-    <option value="entregable">entregables semanales</option>
+    <option value="entregable">notas de investigación</option>
   </select>
 </div>
 <div id="stats"></div>
@@ -231,14 +231,14 @@ const UNIT = { MUSD: "millones de dólares", MCNY: "millones de yuanes", MHKD: "
 const WORD = {net:"neta",loss:"pérdida",revenue:"ingresos",share:"porcentaje",humanoid:"humanoides",ipo:"salida a bolsa",raise:"capital obtenido",unit:"unidad",price:"precio",capital:"capital",raised:"recaudado",customer:"cliente",research:"investigación",funding:"financiamiento",gov:"público",sold:"vendidas",units:"unidades",market:"mercado",size:"tamaño",growth:"crecimiento",employees:"empleados",countries:"países",citations:"citas académicas",papers:"publicaciones"};
 const fieldLabel = f => FIELD[f] || f.replace(/_(musd|mcny|mhkd|mkrw|meur|usd|cny|mxn|pct)(_|$)/g, "$2").replace(/_20\d{2}$/, "").split("_").map(w => WORD[w] || w).join(" ").replace(/^./, c => c.toUpperCase());
 const valueLabel = f => { const n = Number(f.value); const v = isNaN(n) ? esc(f.value) : d3.format(",")(n); const u = UNIT[f.unit] ?? esc(f.unit || ""); return u === "%" ? `${v}%` : `${v} ${u}`; };
-const BADGE = { verified: ["cita verificada", true], number_on_page: ["cifra en la página", true], derived: ["derivada", false], internal_source: ["entregable", true] };
+const BADGE = { verified: ["cita verificada", true], number_on_page: ["cifra en la página", true], derived: ["derivada", false], internal_source: ["nota de investigación", true] };
 const badge = f => { const b = BADGE[f.verification] || [f.verification, false]; return `<span class="badge ${b[1] ? "ok" : ""}" title="${esc(f.derivation || "")}">${b[0]}</span>`; };
 const LAYERS = [["registro", "Registro auditado o folleto"], ["empresa", "Lo que dice la empresa"], ["prensa", "Lo que reporta la prensa"],
-  ["analista", "Lo que dicen analistas"], ["operador", "Lo que ve quien lo opera"], ["entregable", "De los entregables semanales"]];
+  ["analista", "Lo que dicen analistas"], ["operador", "Lo que ve quien lo opera"], ["entregable", "De las notas de investigación"]];
 const REL = {fundo:"Fundó",cofundo:"Cofundó",dirige:"Dirige",profesor_en:"Enseña en",investiga_en:"Investiga en",invierte_en:"Invierte en",consejo_de:"Consejo de",asesora:"Asesora",modera:"Modera",panelista_en:"Panelista en",alumno_de:"Estudió en",trabajo_en:"Trabajó en"};
 function factsTable(fs) {
   return `<table class="facts">${fs.map(f => `<tr><td>${esc(fieldLabel(f.field))}${f.as_of ? ` <span style="color:#a4ae9c">(${esc(f.as_of)})</span>` : ""}${badge(f)}
-    ${f.url && f.url.startsWith("http") ? `<details><summary>fuente: ${esc(f.publisher || new URL(f.url).hostname)}</summary><p class="quote">"${esc(f.quote)}"</p><a href="${esc(f.url)}" target="_blank">abrir</a></details>` : `<div class="quote">${esc(f.url || "")}</div>`}</td>
+    ${f.url && f.url.startsWith("http") ? `<details><summary>fuente: ${esc(f.publisher || new URL(f.url).hostname)}</summary><p class="quote">"${esc(f.quote)}"</p><a href="${esc(f.url)}" target="_blank">abrir</a></details>` : `<div class="quote">${(/semana_\d+\.md/.test(f.url || "") && "notas de investigación internas, no públicas") || esc(f.url || "")}</div>`}</td>
     <td class="v">${valueLabel(f)}</td></tr>`).join("")}</table>`;
 }
 function layerBlocks(d) {
@@ -492,7 +492,10 @@ MAP_LABELS = {'Atlas: quién paga y quién espera': 'Atlas: who pays and who wai
  'prensa': 'press',
  'analistas': 'analysts',
  'quien lo opera': 'operators',
- 'entregables semanales': 'weekly deliverables',
+ 'notas de investigación': 'research notes',
+ 'nota de investigación': 'research note',
+ 'De las notas de investigación': 'From the research notes',
+ 'notas de investigación internas, no públicas': 'internal research notes, not public',
  'Cómo leer el mapa': 'How to read the map',
  'Tamaño: capital verificado.': 'Size: verified capital.',
  'Borde punteado: capital sin dato.': 'Dotted border: capital unknown.',

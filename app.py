@@ -48,7 +48,7 @@ STATUS = {
 LAYER_BLOCKS = [
     ('Registro auditado o folleto', ['registro']), ('Lo que dice la empresa', ['empresa']),
     ('Lo que reportan prensa y analistas', ['prensa', 'analista']), ('Lo que ve quien lo opera', ['operador']),
-    ('De los entregables semanales', ['entregable']),
+    ('De las notas de investigación', ['entregable']),
 ]
 PAGES = ['Inicio', 'Encargos', 'Radar', 'Panorama', 'Informe', 'Evaluar idea', 'Personas', 'Mapa', 'Empresa', 'Comparar', 'Rejilla', 'Preguntar', 'Trabajos', 'Revisión',
          'Métodos', 'Simulador', 'Rentabilidad']
@@ -159,6 +159,8 @@ def show_fact(f):
             st.caption(t(meta))
         if str(f['url']).startswith('http'):
             st.link_button(t('Abrir fuente'), f['url'])
+        elif re.search(r'semana_\d+\.md', str(f['url'])):
+            st.caption(t('Fuente: notas de investigación internas, no públicas'))
         elif f['url']:
             st.caption(t(t('Fuente: ') + f['url']))
         if f.get('fetch_failed_at'):
