@@ -1,0 +1,56 @@
+% Entity-relationship diagram of the research and history tables (atlas/store.py, connect()).
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  tbl/.style={draw=atlasgreen,rectangle split,rectangle split parts=2,rectangle split part fill={atlasgreen,white},text width=3.25cm,align=left,inner sep=2.5pt,anchor=north,font=\scriptsize},
+  fk/.style={-{Stealth[length=2mm]},atlasgreen,thick},
+  app/.style={-{Stealth[length=2mm]},atlasgreen!70,thick,dashed},
+  lab/.style={font=\tiny,fill=white,inner sep=1pt,text=black!70}]
+\newcommand{\T}[3]{\node[tbl] (#1) at (#2) {\textcolor{white}{\textbf{\texttt{\detokenize{#1}}}}\nodepart{two}#3};}
+\newcommand{\pk}[1]{\textbf{PK} \texttt{#1}}
+\newcommand{\fk}[1]{\textbf{FK} \texttt{#1}}
+\newcommand{\cl}[1]{\phantom{PK} \texttt{#1}}
+% row 1
+\T{methods}{0,0}{\pk{id}\\\cl{name, requires}\\\cl{no\_capital}}
+\T{entity_methods}{4.3,0}{\pk{entity\_id}\\\pk{method\_id}}
+\T{relations}{8.6,0}{\cl{source\_entity}\\\cl{type}\\\cl{target\_entity}\\\cl{fact\_id}}
+\T{products}{12.9,0}{\pk{id}\\\cl{entity\_id}\\\cl{name, price\_usd}\\\cl{price\_fact\_id}}
+% row 2
+\T{gaps}{0,-3.6}{\pk{id}\\\cl{entity\_id, segment}\\\cl{text, origin}}
+\T{entities}{4.3,-3.6}{\pk{id}\\\cl{name (unique)}\\\cl{aliases, kind}\\\cl{segment, country}\\\cl{status, outcome}\\\cl{who\_pays}\\\cl{business\_model}}
+\T{facts}{8.6,-3.6}{\pk{id}\\\fk{entity\_id}\\\cl{field, value, unit}\\\cl{as\_of}\\\cl{url, quote, publisher}\\\cl{verification, review}\\\cl{origin}}
+\T{job_facts}{12.9,-3.6}{\pk{job\_id} (FK)\\\pk{fact\_id} (FK)}
+% row 3
+\T{grid}{0,-7.5}{\pk{entity\_id} (FK)\\\cl{q1\_plazo}\\\cl{q2\_venta\_repetida}\\\cl{q3\_sustituto}\\\cl{q4\_margen}\\\cl{verdict\_class}\\\cl{origin, review}}
+\T{radar_entries}{4.3,-7.5}{\pk{id}\\\fk{cohort\_id}\\\fk{entity\_id}\\\cl{name, layer, status}}
+\T{radar_entry_jobs}{8.6,-7.5}{\pk{entry\_id} (FK)\\\pk{job\_id} (FK)}
+\T{jobs}{12.9,-7.5}{\pk{id}\\\fk{parent\_job\_id}\\\cl{kind, prompt, status}\\\cl{result\_json}\\\cl{shared, owner}}
+% row 4
+\T{voices}{0,-10.8}{\pk{id}\\\cl{entity\_id}\\\cl{stance, claim}\\\cl{url, quote}\\\cl{verification, review}}
+\T{cohorts}{4.3,-10.8}{\pk{id}\\\cl{key (unique), name}\\\cl{program, event\_date}}
+\T{idea_evaluations}{8.6,-10.8}{\pk{id}\\\cl{idea, verdict\_class}\\\cl{md\_path, docx\_path}\\\cl{shared}}
+\T{summary_versions}{12.9,-10.8}{\pk{id}\\\cl{job\_id, segment}\\\cl{result\_json}}
+% declared foreign keys
+\draw[fk] (facts.west) -- (entities.east);
+\draw[fk] (grid.north east) -- (entities.south west);
+\draw[fk] (job_facts.west) -- (facts.east);
+\draw[fk] (job_facts.south) -- (jobs.north);
+\draw[fk] (radar_entries.north) -- (entities.south);
+\draw[fk] (radar_entries.south) -- (cohorts.north);
+\draw[fk] (radar_entry_jobs.west) -- (radar_entries.east);
+\draw[fk] (radar_entry_jobs.east) -- (jobs.west);
+\draw[fk] (jobs.south east) -- ++(0.35,0) |- ([yshift=-3pt]jobs.north east) node[lab,pos=0.25,right]{parent};
+% links kept by application code
+\draw[app] (entity_methods.south) -- (entities.north);
+\draw[app] (entity_methods.west) -- (methods.east);
+\draw[app] (gaps.east) -- (entities.west);
+\draw[app] (voices.north east) -- ++(0.4,0) |- ([yshift=-14pt]entities.west);
+\draw[app] (relations.south west) -- node[lab]{source, target} (entities.north east);
+\draw[app] (relations.south) -- (facts.north);
+\draw[app] (products.south west) -- (facts.north east);
+\draw[app] (products.north) -- ++(0,0.35) -| node[lab,pos=0.25,above]{entity\_id} (entities.north west);
+\draw[app] (summary_versions.north) -- (jobs.south);
+\draw[app] (idea_evaluations.north east) -- node[lab,sloped,above]{result\_json} (jobs.south west);
+\end{tikzpicture}
+\caption[Entity-relationship diagram of the research and history tables.]{Entity-relationship diagram of the research and history tables created by \code{atlas/store.py}, \code{connect()}. Arrows run from the referencing column to the referenced key. Solid arrows are foreign keys declared in SQLite; dashed arrows are links kept by application code, without a declared constraint. Not drawn: \code{segment\_summaries}, \code{embeddings} and the optional request tables.}\label{fig:er}
+\end{figure}
