@@ -3,6 +3,13 @@
 Every page reads the same SQLite base. A fact appears only when its source checked out
 (see atlas.store.VISIBLE); what failed verification stays visible in Review, never in the map.
 """
+import sys as _sys
+
+# Streamlit reruns app.py after a deploy but keeps imported modules; drop them when the package source changed.
+_loaded = _sys.modules.get('atlas')
+if _loaded is not None and (not hasattr(_loaded, 'source_stamp') or _loaded.LOADED_STAMP != _loaded.source_stamp()):
+    for _name in [m for m in _sys.modules if m == 'atlas' or m.startswith('atlas.')]:
+        del _sys.modules[_name]
 from atlas.codes import to_code
 import json
 import os
