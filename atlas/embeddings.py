@@ -54,7 +54,7 @@ def cosine(a, b):
 
 
 def rank(db, query, items, kind, text_fn, limit=40, embedder=embed_texts):
-    tokens = {x for x in norm(query).split() if len(x) > 3} - {'como', 'para', 'sobre', 'analisis', 'dame'}
+    tokens = {x for x in norm(query).split() if len(x) > 3} - {'como', 'para', 'sobre', 'analisis', 'dame', 'which', 'what', 'that', 'with', 'from', 'have', 'does', 'their', 'there', 'about', 'company', 'companies', 'empresa', 'empresas'}
     model = load()['models']['embedding']
     vectors = {r['ref_id']: json.loads(r['vector']) for r in rows(db, 'SELECT ref_id,vector FROM embeddings WHERE kind=? AND model=?', (kind, model))}
     try:
@@ -66,7 +66,7 @@ def rank(db, query, items, kind, text_fn, limit=40, embedder=embed_texts):
     semantic_weight = cfg.get('semantic_weight', 0.35)
     def score(item):
         hay = norm(text_fn(item))
-        kw = sum(t in hay for t in tokens) / max(1, len(tokens))
+        kw = sum(t[:max(5, len(t) - 3)] in hay for t in tokens) / max(1, len(tokens))  # stem: plurals and inflections still match
         semantic = max(0, cosine(query_vector, vectors[item['id']])) if query_vector and item['id'] in vectors else 0
         return kw_weight * kw + semantic_weight * semantic
     return [item for item in sorted(items, key=score, reverse=True) if score(item) > 0][:limit]

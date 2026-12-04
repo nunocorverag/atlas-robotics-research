@@ -10,7 +10,7 @@ import json
 import re
 import uuid
 
-from .i18n import model_language
+from .i18n import english_text, model_language
 from .config import load
 from .context import FACT_SELECT, cited_fact_ids, conversation_context, job_chain, scoped_facts, segment_for_job
 from .models import ResearchBackend, answer, gemini, RUNTIME
@@ -66,7 +66,7 @@ def relevant(db, question, limit=40):
     tokens -= {'como', 'cual', 'cuales', 'para', 'sobre', 'panorama', 'analisis', 'dame', 'tiene', 'quien'}
 
     facts = rows(db, FACT_SELECT)
-    return rank(db, question, facts, 'fact', lambda f: ' '.join(str(f.get(k) or '') for k in ('name', 'segment', 'entity_segment', 'field', 'claim', 'publisher')), limit)
+    return rank(db, question, facts, 'fact', lambda f: ' '.join(str(f.get(k) or '') + ' ' + english_text(f.get(k)) for k in ('name', 'segment', 'entity_segment', 'field', 'claim', 'publisher')), limit)
 
 
 def _fact_line(f):
@@ -82,12 +82,14 @@ def profiles(db, question, limit=12):
     found = []
     candidates = rows(db, "SELECT e.*,g.q1_time,g.q2_repeat_sale,g.q3_substitute,g.q4_margin,g.verdict,g.verdict_class FROM entities e "
                       "LEFT JOIN grid g ON g.entity_id=e.id AND g.review!='rejected' WHERE e.segment IS NOT NULL")
-    for e in rank(db, question, candidates, 'entity', lambda e: ' '.join(str(e.get(k) or '') for k in ('name', 'segment', 'country', 'who_pays', 'business_model')), limit=limit):
+    for e in rank(db, question, candidates, 'entity', lambda e: ' '.join(str(e.get(k) or '') + ' ' + english_text(e.get(k)) for k in ('name', 'segment', 'country', 'who_pays', 'business_model')), limit=limit):
         names = [e['name'], *json.loads(e['aliases'] or '[]')]
         if any(norm(n).split(' (')[0] in q for n in names):
             found.insert(0, e)  # named explicitly: first
         elif (e['segment'] and norm(e['segment']) in q) or (e['country'] and norm(e['country']) in q):
             found.append(e)
+        elif len(found) < limit // 2:
+            found.append(e)  # best keyword matches on who pays and business model, for questions that name no company
     # companies from the named country first, then the rest of the segment
     found.sort(key=lambda e: 0 if any(norm(n).split(' (')[0] in q for n in [e['name']]) else
                1 if e['country'] and norm(e['country']) in q else 2)
@@ -130,7 +132,7 @@ def ask(db, question, deep=False, backend=None, model=answer, parent_job_id=None
         result['job'] = jid
         for f in result['facts']:
             db.execute('INSERT OR IGNORE INTO job_facts VALUES(?,?)', (jid, f['id']))
-        if deep and (not result['facts'] or 'no hay dato en la base' in result['answer'].casefold()):
+        if deep and (not result['facts'] or any(p in result['answer'].casefold() for p in ('no hay dato en la base', 'no data in the database'))):
             result['research_job'] = research(db, question, None if backend == 'gemini' else backend, max_entities=1, model=model)
         finish(db, jid, {k: v for k, v in result.items() if k != 'facts'})
         return result

@@ -645,6 +645,13 @@ def load_translations(path=None):
     return _load_overlay(str(path), mtime)
 
 
+def english_text(text):
+    """English rendering of authored database prose, whatever the interface language; empty when none is stored."""
+    if not isinstance(text, str) or not text.strip():
+        return ''
+    return load_translations().get(hashlib.sha1(text.strip().encode()).hexdigest()[:16], '')
+
+
 def tr_data(text):
     """Overlay authored database prose. Source quotations and URLs bypass this helper."""
     if isinstance(text, str) and text in CODE_LABELS_EN:
@@ -708,7 +715,7 @@ def display_figure(figure):
 def model_language(prompt, lang):
     """Change prose language while keeping schema keys and enum values stable."""
     if lang == 'en':
-        prompt = prompt.replace('en español', 'in English', 1)
+        prompt = prompt.replace('en español', 'in English', 1).replace('"no hay dato en la base"', '"there is no data in the database"')
     return prompt + ('\nWrite all free-text answers in English.' if lang == 'en' else
                      '\nEscribe todas las respuestas de texto libre en español.') + \
         ' Keep schema keys, identifiers, verbatim source quotations and enum values unchanged.'
