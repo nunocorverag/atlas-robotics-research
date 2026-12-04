@@ -112,7 +112,7 @@ def test_map_english_labels_and_verbatim_quotes():
             assert '<html lang="es">' in spanish and 'Buscar nodo' in spanish
 
 
-def test_ui_quotes_bypass_data_overlay():
+def test_ui_quotes_show_marked_translation():
     from streamlit.testing.v1 import AppTest
     import atlas.store as store
     from atlas.store import entity, add_fact
@@ -133,8 +133,10 @@ def test_ui_quotes_bypass_data_overlay():
             at.run()
             assert not at.exception, at.exception
             rendered = '\n'.join(m.value for m in [*at.markdown, *at.caption])
-            assert quote in rendered and 'Translated claim' in rendered
-            assert 'Wrong quote' not in rendered
+            # English view: the quote's English rendering is shown and marked; the stored quote is unchanged
+            assert '“Wrong quote” (translated)' in rendered and 'Translated claim' in rendered
+        with connect(path) as db:
+            assert db.execute('SELECT quote FROM facts').fetchone()[0] == quote
 
 
 def test_model_language_instructions_keep_schema_values():

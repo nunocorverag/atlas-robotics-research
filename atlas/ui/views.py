@@ -70,7 +70,7 @@ def fact_value(f):
             return f'{number:.0f}'  # a year is not a quantity: no thousands separator
         value = f'{number:,.0f}' if number.is_integer() else f'{number:,.2f}'.rstrip('0').rstrip('.')
     except (TypeError, ValueError):
-        value = str(f['value'])
+        value = tr_data(str(f['value']))
     unit = unit_label(f.get('unit'))
     return value + ('%' if unit == '%' else f' {unit}' if unit else '')
 

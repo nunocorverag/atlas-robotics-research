@@ -170,7 +170,7 @@ Examples for an already configured local model server:
 ```bash
 python -m atlas embed
 python -m atlas analyze quadrupeds --backend ollama
-python -m atlas evaluate "inspección industrial recurrente" --backend ollama
+python -m atlas evaluate "recurring industrial inspection" --backend ollama
 ```
 
 Evidence IDs and numeric guards help check generated reports, but review each claim against its sources before using it as a finding. Keep private imports and generated outputs out of a public release.

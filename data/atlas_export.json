@@ -1262,7 +1262,7 @@
     },
     {
       "id": 64,
-      "name": "Dogotix (ex fabricante de cuadrupedos, ahora unidad de XPeng)",
+      "name": "Dogotix (former quadruped maker, now a unit of XPeng)",
       "aliases": "[\"逐际动力 (posible confusion de nombre)\", \"XPeng Robotics\", \"XPeng\"]",
       "segment": "quadrupeds",
       "country": "China",
@@ -10461,7 +10461,7 @@
     },
     {
       "entity_id": 34,
-      "q1_time": "Insufficient evidence. No payer or timeline information; payer is 'sin dato'.",
+      "q1_time": "Insufficient evidence. No payer or timeline information; no payer is documented.",
       "q2_repeat_sale": "Insufficient evidence. Revenue grew 76% to 13,056 USD thousands in 2023 (filing), but no evidence of repeat buyers.",
       "q3_substitute": "Insufficient evidence. No substitute information.",
       "verdict": "Only margin figures exist; repetition, substitute and financing are unsupported. Outcome: acquired.",

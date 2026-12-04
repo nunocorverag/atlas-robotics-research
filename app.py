@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from atlas.i18n import localized_format, t, tr_data, display_frame, display_figure, language, language_selector
+from atlas.i18n import localized_format, t, tr_data, display_frame, display_figure, styled_frame, quote_text, language, language_selector
 import streamlit.components.v1 as components
 
 from atlas.reproduce import bootstrap
@@ -172,15 +172,15 @@ def show_fact(f):
             claim = field_label(f['field']) + claim[len(f['field']):]
         st.write(t(claim))
         if f['quote']:
-            st.caption(t(f'“{f['quote']}”'))
+            st.caption(t(quote_text(f['quote'])))
         if f.get('derivation'):
-            st.caption(t(t('Derivada: ') + f['derivation']))
-        meta = ' · '.join(x for x in (f['publisher'], f['published'], f['as_of'] and f'{t("dato a ")}{f["as_of"]}') if x)
+            st.caption(t(t('Derivada: ') + tr_data(f['derivation'])))
+        meta = ' · '.join(x for x in (tr_data(f['publisher']), f['published'], f['as_of'] and f'{t("dato a ")}{f["as_of"]}') if x)
         if meta:
             st.caption(t(meta))
         if str(f['url']).startswith('http'):
             st.link_button(t('Abrir fuente'), f['url'])
-        elif re.search(r'semana_\d+\.md', str(f['url'])):
+        elif re.search(r'(semana_\d+|MAPA)\.md', str(f['url'])):
             st.caption(t('Fuente: notas de investigación internas, no públicas'))
         elif f['url']:
             st.caption(t(t('Fuente: ') + f['url']))
@@ -529,7 +529,7 @@ with connect() as db:
                             st.rerun()
                     fs = [f for f in segment_good if f['entity_id'] == e['id']]
                     count_col.caption(t(f'{t(len(fs))}{t(' evidencias')}'))
-                    st.caption(t(' · '.join((x for x in (e['country'], t(tr_data(e['status']))) if x))))
+                    st.caption(t(' · '.join((x for x in (tr_data(e['country']), t(tr_data(e['status']))) if x))))
                     st.write(t(tr_data(e['who_pays']) or t('Comprador aún sin documentar.')))
                     st.divider()
             with sources_tab:
@@ -543,7 +543,7 @@ with connect() as db:
                 if voices:
                     st.subheader(t('Voces de fuera'))
                     for v in voices:
-                        st.markdown(t(f'**{t(v['name'] or v['publisher'] or '')}** · {t(tr_data(v['layer']))}\n\n{t(tr_data(v['claim']))}{t(' [Fuente](')}{v['url']})'))
+                        st.markdown(t(f'**{t(v['name'] or tr_data(v['publisher']) or '')}** · {t(tr_data(v['layer']))}\n\n{t(tr_data(v['claim']))}{t(' [Fuente](')}{v['url']})'))
             with gaps_tab:
                 if gaps:
                     for i, g in enumerate(gaps, 1):
@@ -592,8 +592,8 @@ with connect() as db:
             st.caption(t(f'{passed} {t('de')} {total} {t(company)}{t(' pasan la rejilla')}.'))
         if not df.empty:
             class_colors = {'pass': '#d6eedf', 'partial': '#f9edc9', 'fail': '#f7d8d1', 'insufficient': '#e7e8e2'}
-            styled = df.drop(columns=['id']).style.map(lambda value: 'background-color: ' + class_colors.get(value, '#e7e8e2'), subset=['Clase'])
-            st.dataframe(display_frame(styled), hide_index=True, width='stretch', height=600,
+            styled = styled_frame(df.drop(columns=['id']), class_colors, ['Clase'], default='#e7e8e2')
+            st.dataframe(styled, hide_index=True, width='stretch', height=600,
                          column_config={t(c): st.column_config.TextColumn(t(c), width='small', help=t('Abre la ficha para leer la respuesta completa')) for c in ('Plazo', 'Venta repetida', 'Sustituto', 'Margen')})
         if grid_rows:
             selected_grid = st.selectbox(t('Abrir respuestas de'), [r['Empresa'] for r in grid_rows], format_func=localized_format())
@@ -613,7 +613,7 @@ with connect() as db:
         selected = st.selectbox(t('Empresa'), names, index=default if 'company' not in st.session_state else None, key='company', format_func=localized_format())
         e = next(x for x in profiles if x['name'] == selected)
         heading(t(selected))
-        st.caption(t(' · '.join((x for x in (seg_label(e['segment']), t(tr_data(e['outcome'])), e['country'], t(tr_data(e['status']))) if x))))
+        st.caption(t(' · '.join((x for x in (seg_label(e['segment']), t(tr_data(e['outcome'])), tr_data(e['country']), t(tr_data(e['status']))) if x))))
         facts = rows(db, 'SELECT * FROM facts WHERE entity_id=? ORDER BY id', (e['id'],))
         voices = rows(db, 'SELECT * FROM voices WHERE entity_id=? ORDER BY id', (e['id'],))
         good = [f for f in facts if f['verification'] in GOOD_VERIFICATION and f['review'] != 'rejected']
@@ -685,7 +685,7 @@ with connect() as db:
             for f in fs:
                 show_fact(f)
             for v in vs:
-                st.markdown(t(f'> {t(tr_data(v['claim']))}  \n> *{t(v['publisher'] or '')}{t('* · [fuente](')}{v['url']})'))
+                st.markdown(t(f'> {t(tr_data(v['claim']))}  \n> *{t(tr_data(v['publisher']) or '')}{t('* · [fuente](')}{v['url']})'))
         bad = [f for f in facts if f not in good]
         if bad:
             with st.expander(t(f'{t('Cifras que no pasaron la verificación (')}{t(len(bad))})')):
@@ -815,7 +815,7 @@ with connect() as db:
             with cols[0]:
                 review = {'pending': 'pendiente', 'approved': 'aprobada', 'rejected': 'rechazada'}.get(f['review'], f['review'])
                 st.markdown(t(f'**{t(f['name'] or seg_label(f['segment']))}** · {t(fact_label(f))} · *{t(STATUS.get(f['verification']))}* · {t(review)}'))
-                st.caption(t(f'“{t(f['quote'] or '')}” {t(f['url'] or '')}'))
+                st.caption(t(f'{quote_text(f['quote'] or '')} {t(f['url'] or '')}'))
             if cols[1].button(t('Aprobar'), key=f"ok{f['id']}"):
                 db.execute("UPDATE facts SET review='approved' WHERE id=?", (f['id'],))
                 db.commit()

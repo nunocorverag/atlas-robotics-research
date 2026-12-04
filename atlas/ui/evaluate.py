@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from atlas.i18n import localized_format, t, tr_data, display_frame
+from atlas.i18n import localized_format, t, tr_data, display_frame, styled_frame
 
 from atlas.ui.cloud import backend_select, ready
 
@@ -18,8 +18,27 @@ EXAMPLES = ('visión sobre cámaras ya instaladas', 'operación humana mientras 
             'servicios sobre herramienta abierta')
 
 
+def legacy_markers(value):
+    """Older stored evaluations use the Spanish missing-data marker inside their prose; show it in the UI language."""
+    if isinstance(value, dict):
+        return {k: legacy_markers(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [legacy_markers(v) for v in value]
+    if isinstance(value, str) and 'sin dato' in value:
+        return value.replace('sin dato', t('sin dato'))
+    return value
+
+
+def no_data_marker(answer):
+    """Older model answers start with the legacy Spanish missing-data marker; show it in the UI language."""
+    for marker in ('sin dato', 'no_data'):
+        if isinstance(answer, str) and answer.startswith(marker):
+            return t('sin dato') + answer[len(marker):]
+    return answer
+
+
 def colored(frame, columns):
-    return frame.style.map(lambda x: 'background-color: ' + COLORS.get(x, '#ffffff'), subset=columns)
+    return styled_frame(frame, COLORS, columns)
 
 
 def show_evaluate(db, launch, show_fact, progress):
@@ -50,7 +69,7 @@ def show_evaluate(db, launch, show_fact, progress):
                              format_func=localized_format(lambda i: next((f'{h['idea']} · {h['created_at']}' for h in history if h['id'] == i))))
     record = next(h for h in history if h['id'] == selected)
     payload = json.loads(record['json'])
-    data = payload['output']
+    data = legacy_markers(payload['output'])
     from atlas.sharing import job_for_evaluation
     from atlas.ui.share import decision
     job = job_for_evaluation(db, record['id'])
@@ -62,9 +81,9 @@ def show_evaluate(db, launch, show_fact, progress):
         st.subheader(t(data['verdict_class']).upper())
         st.write(t(data['idea_restated']))
         st.write(t(tr_data(data['verdict'])))
-    frame = pd.DataFrame([{'Pregunta': QUESTIONS[k], 'Respuesta': q['answer'], 'Clase': q['verdict_class']}
+    frame = pd.DataFrame([{'Pregunta': QUESTIONS[k], 'Respuesta': no_data_marker(q['answer']), 'Clase': q['verdict_class']}
                           for k, q in data['questions'].items()])
-    st.dataframe(display_frame(colored(frame, ['Clase'])), hide_index=True, width='stretch')
+    st.dataframe(colored(frame, ['Clase']), hide_index=True, width='stretch')
     def evidence(ids):
         for fid in ids:
             fact = db.execute('SELECT * FROM facts WHERE id=?', (fid,)).fetchone()
@@ -94,7 +113,9 @@ def show_evaluate(db, launch, show_fact, progress):
     st.subheader(t('Prueba más barata'))
     for i, step in enumerate(data['cheapest_test'], 1):
         st.write(t(f'{t(i)}. {t(step)}'))
-    crowd = data['crowding']
+    crowd = dict(data['crowding'])
+    from atlas.codes import to_code
+    crowd['layer'] = to_code('radar_layer', crowd['layer'])
     st.caption(t(f'{t('Radar, capa ')}{t(tr_data(crowd['layer']))}: {t(crowd['count'])}{t(' entradas. ')}' + ', '.join(crowd['names'])))
     if crowd['layer'] == 'unclassified':
         st.caption(t('Sin capa determinada; no se estima saturación.'))
@@ -116,4 +137,4 @@ def show_evaluate(db, launch, show_fact, progress):
         board.append({'Idea': record['idea'], 'Fecha': record['created_at'],
                       **{QUESTIONS[k]: output['questions'][k]['verdict_class'] for k in QUESTION_KEYS},
                       'Veredicto': output['verdict_class']})
-    st.dataframe(display_frame(colored(pd.DataFrame(board), [*QUESTIONS.values(), 'Veredicto'])), hide_index=True, width='stretch')
+    st.dataframe(colored(pd.DataFrame(board), [*QUESTIONS.values(), 'Veredicto']), hide_index=True, width='stretch')

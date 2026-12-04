@@ -672,6 +672,20 @@ def display_frame(frame):
     return result.rename(columns=t)
 
 
+def quote_text(quote):
+    """A source quotation in quotation marks; an English rendering of a foreign-language quote is marked as such."""
+    shown = tr_data(quote)
+    return f'“{shown}” (translated)' if isinstance(quote, str) and shown != quote else f'“{quote}”'
+
+
+def styled_frame(frame, colors, subset, default='#ffffff'):
+    """Translated copy of a frame, colored by its raw coded values (Streamlit ignores Styler relabels)."""
+    shown = display_frame(frame)
+    raw = frame.rename(columns=t)
+    return shown.style.apply(lambda col: ['background-color: ' + colors.get(v, default) for v in raw[col.name]],
+                             subset=[t(c) for c in subset])
+
+
 def display_figure(figure):
     """Translate chart titles and legends without changing plotted values."""
     for axis in ('xaxis', 'yaxis'):
