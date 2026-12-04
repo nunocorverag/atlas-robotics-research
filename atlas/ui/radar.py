@@ -42,7 +42,6 @@ def show_radar(db, launch):
     filtered = [e for e in items if (cohort_key == 'Todas' or e['cohort_key'] == cohort_key)
                 and (layer == 'Todas' or e['layer'] == layer)
                 and search.casefold() in (e['name'] + ' ' + (e['tagline'] or '')).casefold()]
-    st.caption(t('Las descripciones son texto de la lista publicada. Las capas de origen modelo son interpretaciones automáticas.'))
     frame = pd.DataFrame([{'Cohorte': e['cohort'], 'Capa': LABELS[e['layer']], 'Nombre': e['name'],
                            'Descripción': e['tagline'], 'Origen': {'list': 'Lista', 'model': 'Modelo', 'review': 'Revisión'}[e['layer_origin']], 'Razón': e['layer_reason'],
                            'Fuente': e['source_url'], 'Empresa': '?atlas_page=Company&atlas_company=' +

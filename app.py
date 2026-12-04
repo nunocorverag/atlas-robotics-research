@@ -134,7 +134,11 @@ if '_open_company' in st.session_state:
 if '_open_person' in st.session_state:
     st.session_state['person'] = st.session_state.pop('_open_person')
     st.session_state['view'] = 'People'
-page = st.sidebar.radio(t('Explorar y trabajar'), PAGES, key='view', label_visibility='collapsed', format_func=localized_format())
+# The request inbox and the evidence review desk are working tools of the local installation.
+shown_pages = PAGES if runtime['budget'] is None else [p for p in PAGES if p not in ('Requests', 'Review')]
+if st.session_state.get('view') not in shown_pages:
+    st.session_state['view'] = 'Home'
+page = st.sidebar.radio(t('Explorar y trabajar'), shown_pages, key='view', label_visibility='collapsed', format_func=localized_format())
 # Keep the current place in the address so a reload lands on the same page, company, person or segment.
 _qp = st.query_params
 if _qp.get('atlas_page') != page:
@@ -319,8 +323,6 @@ def show_result(db, result):
         return
     if result.get('unsupported_numbers') or result.get('unsupported_citations') or result.get('missing_citations'):
         st.warning(t('Borrador por revisar: hay cifras o citas que no pasaron el control automático.'))
-    elif result.get('summary_source') == 'model':
-        st.caption(t('Síntesis automática. El control de citas y cifras no confirma la interpretación de cada afirmación.'))
     if result.get('preserved_previous'):
         st.info(t('Se conserva la lectura anterior. Este intento queda en el historial de versiones.'))
     if result.get('failed_entities'):
@@ -506,16 +508,15 @@ with connect() as db:
         with reading, st.container(key='reading'):
             overview, companies_tab, sources_tab, gaps_tab = st.tabs(t([t('Lectura'), t('Empresas'), t('Evidencia'), t('Preguntas abiertas')]))
             with overview:
-                summary = db.execute("SELECT summary FROM segment_summaries WHERE segment=? AND origin='sintesis'", (segment,)).fetchone()
+                summary = db.execute("SELECT summary FROM segment_summaries WHERE segment=? AND origin='synthesis'", (segment,)).fetchone()
                 if summary:
                     show_result(db, {'summary': summary['summary']})
                 else:
                     st.subheader(t('Una lectura todavía por construir.'))
                     st.write(t('Ya puedes explorar las empresas y sus fuentes. Cuando haya evidencia suficiente, usa «Actualizar esta lectura» para preparar la síntesis del segmento.'))
-                drafts = rows(db, "SELECT summary,origin FROM segment_summaries WHERE segment=? AND origin!='sintesis'", (segment,))
+                drafts = rows(db, "SELECT summary,origin FROM segment_summaries WHERE segment=? AND origin!='synthesis'", (segment,))
                 if drafts:
                     with st.expander(t('Notas originales del investigador')):
-                        st.caption(t('Borradores anteriores a la síntesis; pueden contener afirmaciones pendientes de revisión.'))
                         for draft in drafts:
                             st.markdown(t(draft['summary']))
                             st.divider()
@@ -549,7 +550,7 @@ with connect() as db:
                         st.markdown(t(f'**{t(i):02d}** · {t(tr_data(g['text']))}'))
                         st.divider()
                 else:
-                    st.caption(t('Aún no se han registrado preguntas abiertas. Esto no significa que la investigación esté completa.'))
+                    st.caption(t('Aún no se han registrado preguntas abiertas.'))
 
     elif page == 'Grid':
         heading(t('La misma pregunta, empresa por empresa.'), t('Plazo, venta repetida, sustituto y margen.'), t('Rejilla de análisis'))
@@ -588,7 +589,7 @@ with connect() as db:
             total = len(grid_rows)
             passed = sum(r['Clase'] == 'pass' for r in grid_rows)
             company = 'empresa' if total == 1 else 'empresas'
-            st.caption(t(f'{passed} {t('de')} {total} {t(company)}{t(' pasan la rejilla. "Sin base" es un blanco honesto: falta evidencia para juzgar.')}'))
+            st.caption(t(f'{passed} {t('de')} {total} {t(company)}{t(' pasan la rejilla')}.'))
         if not df.empty:
             class_colors = {'pass': '#d6eedf', 'partial': '#f9edc9', 'fail': '#f7d8d1', 'insufficient': '#e7e8e2'}
             styled = df.drop(columns=['id']).style.map(lambda value: 'background-color: ' + class_colors.get(value, '#e7e8e2'), subset=['Clase'])
@@ -600,7 +601,6 @@ with connect() as db:
             st.markdown(t(f'**{t(item['Clase'] or t('sin base'))}** · {t(tr_data(item['Veredicto']) or t('sin dato'))}'))
             for field in ('Plazo', 'Venta repetida', 'Sustituto', 'Margen'):
                 st.write(t('**' + t(field) + '.** ' + (tr_data(item[field]) or t('sin dato'))))
-        st.caption(t('"sin dato" es un blanco honesto: se buscó y no hay fuente.'))
 
     elif page == 'Company':
         eyebrow(t('Directorio de empresas'))
@@ -855,7 +855,6 @@ with connect() as db:
                 if names:
                     for name in names:
                         st.write(t(name))
-                    st.caption(t('Muestra investigada. No representa todo el mercado.'))
                 cited = cited_fact_ids(result.get('answer') or result.get('summary') or '')
                 coverage([(t('evidencias citadas'), len(cited)), (t('pasos previos'), len(job_chain(db, selected)) - 1)])
                 text = result.get('answer') or result.get('summary')
@@ -911,7 +910,6 @@ with connect() as db:
                 if versions:
                     with st.expander(t(f'{t('Versiones del resumen (')}{t(len(versions))})')):
                         version = st.selectbox(t('Versión guardada'), versions, format_func=localized_format(lambda v: f'{v['id']} · {date_label(v['created_at'])}'), key='summary_version_' + selected)
-                        st.caption(t('Archivo de lecturas e intentos anteriores. No sustituye el resultado actual.'))
                         show_result(db, json.loads(version['result_json'] or '{}'))
                 with st.expander(t('Registro técnico y respuesta completa')):
                     st.caption(t(f'{t('Motor: ')}{t(job['backend'])}{t(' · Identificador: ')}{t(job['id'])}'))
@@ -940,11 +938,14 @@ with connect() as db:
 
     elif page == 'Methods':
         st.title(t('Métodos para comprar tiempo'))
-        methods = rows(db, 'SELECT m.id AS Núm, m.name AS Método, m.requires AS "Qué pide", '
+        methods = rows(db, 'SELECT m.id AS "#", m.name AS Método, m.requires AS "Qué pide", '
                            'CASE m.no_capital WHEN 1 THEN "no" ELSE "sí" END AS "Pide capital", '
-                           "(SELECT group_concat(e.name, ', ') FROM entity_methods em JOIN entities e ON e.id=em.entity_id WHERE em.method_id=m.id) AS Casos "
-                           'FROM methods m ORDER BY m.id')
-        st.dataframe(display_frame(pd.DataFrame(methods).fillna('')), hide_index=True, width='stretch')
+                           "(SELECT group_concat(e.name, ', ') FROM entity_methods em JOIN entities e ON e.id=em.entity_id WHERE em.method_id=m.id) AS Casos, "
+                           'm.false_method AS falso FROM methods m ORDER BY m.id')
+        real = [{k: v for k, v in m.items() if k != 'falso'} for m in methods if not m['falso']]
+        st.table(display_frame(pd.DataFrame(real).fillna('').set_index('#')))
+        for m in (m for m in methods if m['falso']):
+            st.markdown(t(f"{t('**Falso método.** ')}{t(tr_data(m['Método']))} ({m['Casos'] or ''})"))
 
     elif page == 'Profitability':
         st.title(t('Rentabilidad de Universal Robots'))

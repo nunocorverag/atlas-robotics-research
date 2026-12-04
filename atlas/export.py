@@ -74,7 +74,7 @@ def export_map(db, path=ROOT / 'map.html', lang='en'):
     products = rows(db, 'SELECT * FROM products')
     gaps = rows(db, 'SELECT * FROM gaps')
     summaries = {}
-    for row in rows(db, "SELECT * FROM segment_summaries WHERE origin='sintesis'"):
+    for row in rows(db, "SELECT * FROM segment_summaries WHERE origin='synthesis'"):
         if cited_fact_ids(row['summary']) <= visible_ids:
             summaries.setdefault(row['segment'], []).append(row['summary'])
     byid = {e['id']: e for e in entities}

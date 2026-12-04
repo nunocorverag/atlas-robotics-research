@@ -129,7 +129,7 @@ def evidence_pack(db, scope):
         AND (r.fact_id IS NULL OR r.fact_id IN (SELECT id FROM facts WHERE {VISIBLE}))''', ids + ids)
     methods = rows(db, f'''SELECT e.name company,m.name,m.requires FROM entity_methods em
         JOIN entities e ON e.id=em.entity_id JOIN methods m ON m.id=em.method_id WHERE e.id IN ({marks})''', ids)
-    summaries = rows(db, f"SELECT segment,summary FROM segment_summaries WHERE segment IN ({smarks}) AND origin='sintesis'", segments)
+    summaries = rows(db, f"SELECT segment,summary FROM segment_summaries WHERE segment IN ({smarks}) AND origin='synthesis'", segments)
     visible = {f['id'] for f in facts}
     summaries = [s for s in summaries if cited_fact_ids(s['summary']) <= visible]
     short = lambda value, length=170: re.sub(r'\s+', ' ', str(value or '')).strip()[:length]

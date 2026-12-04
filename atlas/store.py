@@ -246,7 +246,7 @@ def import_inbox(db, root=ROOT, approve=False):
     return count
 
 
-CODES_VERSION = 2  # PRAGMA user_version once stored codes are current
+CODES_VERSION = 3  # PRAGMA user_version once stored codes are current
 
 
 def migrate_codes(db):

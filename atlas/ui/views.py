@@ -178,7 +178,7 @@ def show_home(db, entities, segments, visible_count, show_result, show_fact, ask
                     count += 1
                 except (TypeError, ValueError):
                     pass
-            summary = db.execute("SELECT summary FROM segment_summaries WHERE segment=? AND origin='sintesis'", (segment,)).fetchone()
+            summary = db.execute("SELECT summary FROM segment_summaries WHERE segment=? AND origin='synthesis'", (segment,)).fetchone()
             passed = db.execute("SELECT COUNT(*) FROM entities e JOIN grid g ON g.entity_id=e.id WHERE e.segment=? AND g.review!='rejected' AND g.verdict_class='pass'", (segment,)).fetchone()[0]
             with col, st.container(border=True):
                 st.markdown(t(f'#### {t(LABELS.get(segment, segment))}'))

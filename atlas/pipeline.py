@@ -245,7 +245,7 @@ def synthesize(db, segment, model=answer, job_id=None, question=None, summary_so
     db.execute('INSERT INTO summary_versions(job_id,segment,result_json,created_at) VALUES(?,?,?,?)',
                (job_id, segment, json.dumps(result, ensure_ascii=False), now()))
     if not job_id and facts and not bad and not unknown and not missing_citations:
-        db.execute('INSERT OR REPLACE INTO segment_summaries VALUES(?,?,?)', (segment, text, 'sintesis'))
+        db.execute('INSERT OR REPLACE INTO segment_summaries VALUES(?,?,?)', (segment, text, 'synthesis'))
     db.commit()
     return result
 
@@ -272,7 +272,7 @@ def refresh_job_summary(db, job_id, model=answer, summary_source='model'):
 def report(db, segment):
     entities = rows(db, 'SELECT e.*,g.q1_time,g.q2_repeat_sale,g.q3_substitute,g.q4_margin,g.verdict,g.verdict_class FROM entities e '
                         "LEFT JOIN grid g ON g.entity_id=e.id AND g.review!='rejected' WHERE e.segment=? ORDER BY e.name", (segment,))
-    summaries = rows(db, "SELECT summary FROM segment_summaries WHERE segment=? AND origin='sintesis'", (segment,))
+    summaries = rows(db, "SELECT summary FROM segment_summaries WHERE segment=? AND origin='synthesis'", (segment,))
     visible_ids = {f['id'] for f in rows(db, f'SELECT id FROM facts WHERE {VISIBLE}')}
     summaries = [s for s in summaries if cited_fact_ids(s['summary']) <= visible_ids]
     lines = [f'# {segment}', ''] + [s['summary'] + '\n' for s in summaries] + [

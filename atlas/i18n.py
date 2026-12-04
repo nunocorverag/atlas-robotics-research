@@ -47,6 +47,8 @@ TRANSLATIONS = {
     '¿Guardar este resultado? Si lo guardas, queda en el archivo compartido y cualquiera que abra Atlas lo puede ver. Si no decides, desaparece cuando la aplicación se reinicia.': 'Keep this result? If you save it, it goes to the shared archive and anyone who opens Atlas can see it. If you do not decide, it disappears when the app restarts.',
     'Guardar en el archivo compartido': 'Save to shared archive',
     'Descartar': 'Discard',
+    '**Falso método.** ': '**False method.** ',
+    'Aún no se han registrado preguntas abiertas.': 'No open questions have been recorded yet.',
     'Par de brazos colaborativos': 'Collaborative arm pair',
     'Mismo fundador, mismo mercado': 'Same founder, same market',
     'Compra por 900 millones': 'Acquisition for 900 million',

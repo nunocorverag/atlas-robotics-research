@@ -1,5 +1,6 @@
 """Canonical codes and compatibility with historical research inputs."""
-LEGACY_TO_CODE = {'grid_columns': {'q1_plazo': 'q1_time',
+LEGACY_TO_CODE = {'summary_origin': {'sintesis': 'synthesis'},
+                  'grid_columns': {'q1_plazo': 'q1_time',
                   'q2_venta_repetida': 'q2_repeat_sale',
                   'q3_sustituto': 'q3_substitute',
                   'q4_margen': 'q4_margin'},
@@ -174,6 +175,8 @@ def normalize(data, table=None):
             value = normalize(value, key)
         elif key in LEGACY_TO_CODE['grid_columns'].values():
             value = to_code('verdict_classes', value)
+        elif key == 'origin':
+            value = to_code('summary_origin', value)
         elif key in FIELD_DOMAINS:
             domain = FIELD_DOMAINS[key]
             if key == 'outcome': domain = 'entity_status'
