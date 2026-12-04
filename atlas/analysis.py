@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
-from .i18n import model_language
+from .i18n import localize_document, model_language
 from .config import load
 from .interface import field_label
 from .context import FACT_SELECT, cited_fact_ids
@@ -468,8 +468,8 @@ def analyze(db, request, backend='claude', segment=None, companies=None, writer=
         slug = re.sub(r'[^a-z0-9_]+', '_', norm(segment or request).replace(' ', '_')).strip('_')[:48] or 'analisis'
         base = target / f'{slug}_{datetime.now().strftime("%Y%m%d_%H%M")}'
         md, cited = base.with_suffix('.md'), base.with_name(base.name + '_cited.md')
-        md.write_text(render(data, facts, flagged, False))
-        cited.write_text(render(data, facts, flagged, True))
+        md.write_text(localize_document(render(data, facts, flagged, False), lang))
+        cited.write_text(localize_document(render(data, facts, flagged, True), lang))
         raw = base.with_suffix('.json')
         raw.write_text(json.dumps({'output': data, 'guards': flagged, 'scope': [e['name'] for e in scope]}, ensure_ascii=False, indent=2))
         docx = None

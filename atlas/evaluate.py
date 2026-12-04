@@ -8,7 +8,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-from .i18n import model_language
+from .i18n import localize_document, model_language
 from .analysis import RULES, guard_text, evidence_pack, resolve_scope, sources
 from .config import load
 from .context import cited_fact_ids
@@ -270,7 +270,7 @@ def evaluate(db, idea, backend='claude', writer=None, output_dir=None, lang='es'
         base = target / f'idea_{slug}_{datetime.now():%Y%m%d_%H%M%S_%f}'
         md, raw = base.with_suffix('.md'), base.with_suffix('.json')
         docx = None
-        md.write_text(render(data, facts, flagged, methods))
+        md.write_text(localize_document(render(data, facts, flagged, methods), lang))
         if shutil.which('pandoc'):
             destination = base.with_suffix('.docx')
             command = ['pandoc', str(md), '-f', 'markdown-auto_identifiers', '-o', str(destination)]
@@ -284,7 +284,7 @@ def evaluate(db, idea, backend='claude', writer=None, output_dir=None, lang='es'
                 flagged['word_export'] = str(exc)
         else:
             flagged['word_export'] = 'Pandoc no está disponible; se conserva Markdown.'
-        md.write_text(render(data, facts, flagged, methods))
+        md.write_text(localize_document(render(data, facts, flagged, methods), lang))
         payload = {'output': data, 'guards': flagged, 'fact_ids': [f['id'] for f in facts],
                    'scope': [e['name'] for e in scope], 'radar_matches': radar}
         raw.write_text(json.dumps(payload, ensure_ascii=False, indent=2))

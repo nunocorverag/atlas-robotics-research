@@ -1,6 +1,7 @@
 """Session language, UI translations and optional English data overlays."""
 from .codes import CODE_LABELS_ES, CODE_LABELS_EN
 import hashlib
+import re
 import json
 from functools import lru_cache
 from contextvars import ContextVar
@@ -643,6 +644,43 @@ def load_translations(path=None):
     except OSError:
         return {}
     return _load_overlay(str(path), mtime)
+
+
+DOCUMENT_LABELS_EN = [
+    ('# Evaluación de idea', '# Idea evaluation'),
+    ('Lectura automática. Las interpretaciones siguientes requieren revisión; las citas se muestran aparte.',
+     'Automatic reading. The interpretations below need review; verified quotations are shown separately.'),
+    ('## Veredicto: ', '## Verdict: '),
+    ('| Pregunta | Respuesta | Clase | Evidencia |', '| Question | Answer | Class | Evidence |'),
+    ('| Plazo |', '| Time to self-support |'), ('| Venta repetida |', '| Repeated sale |'),
+    ('| Sustituto |', '| Substitute |'), ('| Margen |', '| Margin |'),
+    ('| Empresa | Time to self-support | Repeated sale | Substitute | Margin | Veredicto | Clase |',
+     '| Company | Time | Repeated sale | Substitute | Margin | Verdict | Class |'),
+    ('## Método para comprar tiempo', '## Method to buy time'), ('Sin método sustentado.', 'No supported method.'),
+    ('## Criterios para descartar', '## Criteria for rejecting the idea'), ('## Prueba más barata', '## Cheapest test'),
+    ('## Saturación del radar', '## Radar crowding'), (' entradas.', ' entries.'),
+    ('## Lo que todavía falta', '## What is still missing'), ('## Lo que falta', '## What is missing'),
+    ('## Citas verificadas', '## Verified quotations'), ('## Fuentes', '## Sources'),
+    ('## Revisión editorial', '## Editorial review'), ('## Rejilla', '## Grid'),
+    ('## Observaciones y conclusiones', '## Observations and conclusions'), ('## Preguntas abiertas', '## Open questions'),
+    ('Los siguientes pasajes requieren revisión antes de entregar este documento:',
+     'The following passages need review before this document is delivered:'),
+    ('Nuño, Gustavo. Notas de investigación internas de la estancia, no públicas.', 'Nuño, Gustavo. Internal research notes, not public.'),
+    ('Material de trabajo de la estancia, ', 'Internship working material, '),
+    ('Algunas cifras de ', 'Some figures from '),
+    (' provienen de declaraciones de la propia empresa o de prensa y no tienen verificación independiente.',
+     ' come from company statements or the press and have no independent verification.'),
+    ('sin dato', 'no data'),
+]
+
+
+def localize_document(text, lang):
+    """English headings and fixed phrases for generated Markdown; model prose is already written in the page language."""
+    if lang != 'en':
+        return text
+    for es, en in DOCUMENT_LABELS_EN:
+        text = text.replace(es, en)
+    return re.sub(r'^## Parte (\d+)\. ', r'## Part \1. ', text, flags=re.M)
 
 
 def english_text(text):
