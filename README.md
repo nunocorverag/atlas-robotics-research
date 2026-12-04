@@ -42,7 +42,7 @@ python scripts/reproduce.py --rebuild
 python -m streamlit run app.py
 ```
 
-Open the local address printed by Streamlit, normally `http://localhost:8501`. Browse Overview, Company, People, Grid, Compare, Map, Radar, Methods, Simulator, and Profitability without a model. The simulator is a scenario model, not an estimate of an individual company's actual cash flow.
+Open the local address printed by Streamlit, normally `http://localhost:8501`. Browse Overview, Company, People, Grid, Compare, Map, Radar, Methods, Simulator, and Profitability without a model. The simulator is a scenario model.
 
 Restoration refuses to overwrite an existing database. To create a separate copy:
 
@@ -71,11 +71,11 @@ python -m atlas radar
 python -m atlas export-json
 ```
 
-`export-json` writes `data/atlas_export.json` and includes local jobs and history. It is a general local export, not a privacy filter. Preserve the shipped snapshot and do not publish a replacement export without reviewing it. The public restoration tool accepts only the release's public table allowlist.
+`export-json` writes `data/atlas_export.json` and includes local jobs and history. Keep the shipped snapshot and review any replacement export before publishing it. The public restoration tool accepts only the release's public table allowlist.
 
 ## Reproduce the reported numbers
 
-The release snapshot is **2026-11-30**. Its latest entity update is **2026-11-06 UTC**. `data/atlas_export.json` contains the public research records extracted through the project's snapshot exporter from a read-only source database, plus the public cohort and its entries. Its `_meta` block records the date and provenance. No private database is needed.
+The release snapshot is **2026-11-30**. Its latest entity update is **2026-11-06 UTC**. `data/atlas_export.json` contains the public research records extracted through the project's snapshot exporter from a read-only source database, plus the public cohort and its entries. Its `_meta` block records the date and source. No private database is needed.
 
 Run the following from a clean checkout. It restores into a temporary SQLite database, validates foreign keys and database integrity, prints the results, and removes the temporary database. It never calls a model or fetches a source:
 
@@ -105,12 +105,12 @@ Counting rules are implemented in `atlas/reproduce.py`:
 
 - Company records have `entities.kind = 'company'`. Of 107 records, 89 have a nonempty research segment; the other 18 are related companies without a segment. People, institutions classified as actors, and events are excluded.
 - Segments are distinct nonempty segment values among company records. The snapshot contains 15, including construction. The older static segment list in the importer is not the denominator.
-- Grid totals count company rows whose review is not rejected. Stored classes are `pass`, `partial`, `fail`, and `insufficient`. There are 90 stored grid rows, but one belongs to an actor; the company total is 89. Since tag `v1.3-reviewed` every profile is manually reviewed; the totals still describe research judgments, not independently validated outcomes.
-- Gross-margin coverage counts distinct companies with a `gross_margin_pct` fact. The evidence-visible version additionally requires verification to be `verified` or `internal_source`, and review not to be `rejected`. Coverage is not an average margin, and a product price does not establish gross margin.
+- Grid totals count company rows whose review is not rejected. Stored classes are `pass`, `partial`, `fail`, and `insufficient`. There are 90 stored grid rows, but one belongs to an actor; the company total is 89. Since tag `v1.3-reviewed` every profile is manually reviewed.
+- Gross-margin coverage counts distinct companies with a `gross_margin_pct` fact. The evidence-visible version additionally requires verification to be `verified` or `internal_source`, and review not to be `rejected`. Coverage counts companies with a margin record; it is not an average margin.
 
-Older working counts of 81 companies in the first screen and 73 later cannot be reconciled to a dated archived dataset in this release. The code normalizes company names and aliases, and separates entity kinds and segmented companies, so scope and deduplication can affect counts. There is no retained change log proving which changes caused those two historical counts. They must not be substituted for the release results above. `data/cases.json` is a separate 37-case legacy input retained for tests and the original economic views; importing it alone does not reproduce the current research base.
+Older working counts of 81 companies in the first screen and 73 later cannot be matched to a dated archived dataset in this release. The code normalizes company names and aliases and separates entity kinds and segmented companies, so scope and deduplication can change counts, and no change log is kept. Use the release results above. `data/cases.json` is a separate 37-case legacy input retained for tests and the original economic views; importing it alone does not reproduce the current research base.
 
-This repository reproduces the numerical summary and stored screening evidence used to inspect the research. Historical narrative reports and private working documents are excluded. It does not claim to regenerate an identical paper narrative or recover earlier unpublished datasets.
+This repository reproduces the numerical summary and stored screening evidence. Historical narrative reports, private working documents, earlier unpublished datasets and the paper's exact wording are not included.
 
 ## Research method
 
@@ -123,11 +123,11 @@ The screening grid asks four questions for each company:
 
 A pass indicates that the stored assessment finds repeat customer revenue sustaining the business. Partial indicates a demonstrated niche or repeat sale with a substantial financing or sustainability caveat. Fail indicates that the waiting period has not closed, including failure, forced sale, or continuing dependence on outside funding. Insufficient means that the stored evidence cannot support a judgment. See `atlas/analysis.py` for the implemented classification rules.
 
-Facts preserve source URL, quotation, publisher, date, value, unit, and source layer. Layers distinguish filings and registries, company statements, press, analysts, operators, and other perspectives. Public people and institutions appear to explain industry relationships, not as a private contact directory.
+Facts preserve source URL, quotation, publisher, date, value, unit, and source layer. Layers distinguish filings and registries, company statements, press, analysts, operators, and other perspectives. Public profiles of people and institutions show industry relationships.
 
 The verifier in `atlas/verify.py` can fetch a page and compare normalized quotations and numbers. It distinguishes verified, number-on-page, derived, quote-not-found, number-not-in-quote, fetch-failed, unverified, and legacy internal-source records. Human review is stored separately from verification. The app's shared visibility rule admits `verified` and `internal_source` records unless rejected.
 
-Limits matter: quotation matching cannot prove a claim is true, independent, current, or relevant. Company marketing is not an audited result; matching a number does not establish units or context. Legacy `internal_source` records refer to earlier research inputs, not independently revalidated public pages. URLs may later change, fail, or become paywalled. The public release stores quotations and verification states rather than cached web pages. Reproducing the counts uses these frozen states; re-running `verify` or `recheck` requires network access and may change results. Stored grid assessments are interpretations and can have pending review status even when individual figures have been checked.
+Verification limits: quotation matching finds text; a reviewer still has to check accuracy, independence, date, relevance, and the units and context of each matched number. Company marketing claims are not audited results. Legacy `internal_source` records come from earlier research inputs and have not been rechecked against public pages. URLs may change, fail, or become paywalled, so the release stores quotations and verification states instead of cached web pages. Reproducing the counts uses these frozen states; re-running `verify` or `recheck` requires network access and may change results. Stored grid assessments are research judgments.
 
 ## Architecture and data model
 
@@ -142,7 +142,7 @@ Streamlit app.py
   -> atlas/export.py -> portable JSON / self-contained HTML map
 ```
 
-SQLite is the working store. JSON is the portable release artifact. The main tables are:
+SQLite is the working store. JSON is the portable release format. The main tables are:
 
 | Tables | Purpose |
 | --- | --- |
@@ -161,7 +161,7 @@ Stable IDs preserve evidence citations such as `[f132]`. The schema also support
 
 The core reproduction workflow above requires neither a paid model nor a model server. The following extensions are optional:
 
-- Local Ollama with models configured in `atlas.toml` enables grounded questions, embeddings, summaries, grid classification, and idea evaluation. The configured chat model is `qwen3.5:9b`; the embedding model is `embeddinggemma:300m`. These models must already be available on the local service at port 11434. Model responses and runtime depend on hardware and model versions.
+- Local Ollama with models configured in `atlas.toml` enables grounded questions, embeddings, summaries, grid classification, and idea evaluation. The configured chat model is `qwen3.5:9b`; the embedding model is `embeddinggemma:300m`. These models must already be available on the local service at port 11434. Response quality and speed vary with the hardware and model version.
 - Advanced web research and image OCR use optional external command-line backends configured in `atlas.toml`. They require a separately installed and authenticated backend, and web research requires internet access. They are not exercised by the offline reproduction commands.
 - Page verification requires internet access. Word report export additionally requires an installed `pandoc`; PDF text ingestion can use optional `pypdf`. Neither is required for browsing, testing the core, or reproducing counts.
 
@@ -173,9 +173,9 @@ python -m atlas analyze quadrupeds --backend ollama
 python -m atlas evaluate "inspección industrial recurrente" --backend ollama
 ```
 
-Evidence IDs and numeric guards constrain generated writing, but cannot establish semantic correctness. Review outputs before treating them as research findings. Keep private future imports and generated outputs out of a public release.
+Evidence IDs and numeric guards help check generated reports, but review each claim against its sources before using it as a finding. Keep private imports and generated outputs out of a public release.
 
-## Versión en línea
+## Public instance
 
 Deploy on Streamlit Community Cloud by selecting `nunocorverag/atlas-robotics-research`, your deployment branch, `app.py`, and Python 3.12. Dependencies come from the pinned `requirements.txt`. The first app session restores `data/atlas.db` from the bundled public snapshot; the `data/` directory must be writable. Cloud storage is temporary, so local edits and generated reports may disappear on restart.
 
@@ -200,7 +200,7 @@ Each actual model request, including retries and background jobs, consumes the c
 
 ### Durable storage (optional)
 
-A finished analysis, question or idea evaluation shows two buttons to the session that launched it: **Save to shared archive** and **Discard**. Saved results are kept across restarts in a free [Turso](https://turso.tech) database and are visible to everyone; discarded ones are deleted; results nobody decides on disappear when the platform restarts. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the environment or in the Streamlit secrets. `atlas/remote.py` copies only saved results, with their documents, plus the quota counters, to Turso through its HTTP API (standard library only), and at startup it restores them into the local SQLite files. The session that launched a job is recognized by a random token that never leaves the machine. The research base is never copied: it always comes from the public snapshot, so the reproduced results do not depend on Turso. No visitor identity is stored: access codes are kept only as SHA-256 digests, and a saved evaluation records the idea, date, model and result. Without the two settings, Atlas works as before with local files only.
+A finished analysis, question or idea evaluation shows two buttons to the session that launched it: **Save to shared archive** and **Discard**. Saved results are kept across restarts in a free [Turso](https://turso.tech) database and are visible to everyone; discarded ones are deleted; results nobody decides on disappear when the platform restarts. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in the environment or in the Streamlit secrets. `atlas/remote.py` copies only saved results, with their documents, plus the quota counters, to Turso through its HTTP API (standard library only), and at startup it restores them into the local SQLite files. The session that launched a job is recognized by a random token that never leaves the machine. The research base always comes from the public snapshot, so the reproduced results do not depend on Turso. No visitor identity is stored: access codes are kept only as SHA-256 digests, and a saved evaluation records the idea, date, model and result. Without the two settings, Atlas works as before with local files only.
 
 The [Gemini free tier may use prompts and responses to improve Google products](https://ai.google.dev/gemini-api/docs/pricing). Send only public research data and public questions. Do not import private requests or messages into the public deployment.
 
@@ -250,7 +250,7 @@ PUBLIC_RELEASE_NOTES.md   Removal and redaction inventory
 LICENSE                   MIT license for project code
 ```
 
-`mockup/` is retained because the active simulator imports its chart and economics functions. Generated HTML maps, databases, caches, reports, virtual environments, and private working notes are not release inputs.
+`mockup/` is retained because the active simulator imports its chart and economics functions. Generated HTML maps, databases, caches, reports, virtual environments, and private working notes are excluded from the release.
 
 ## Citation and license
 
@@ -264,4 +264,4 @@ License: **MIT**. See [LICENSE](LICENSE). Quoted research material remains attri
 
 The extended technical report (architecture, data model, evidence pipeline, screening method, interface, tests and reproduction) is in [`docs/technical_report/technical_report.pdf`](docs/technical_report/technical_report.pdf), with its LaTeX source in the same folder.
 
-Stored codes are defined in `atlas/codes.py`; imports normalize historical research inputs to them, and researcher prose is preserved verbatim.
+`atlas/codes.py` defines the stored codes. Imports standardize historical codes and keep the original research text.
