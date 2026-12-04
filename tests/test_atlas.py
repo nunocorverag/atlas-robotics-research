@@ -582,6 +582,7 @@ def test_legacy_code_migration_is_idempotent():
         db.execute("INSERT INTO entities(id,name,segment,status) VALUES(1,'Migration fixture','humanoides','privada')")
         db.execute("INSERT INTO grid(entity_id,verdict_class,q1_plazo) VALUES(1,'sin base','Researcher prose')")
         db.commit()
+        db.execute('PRAGMA user_version=0')  # a database written before the code version marker
         db.close()
         db = connect(path)
         assert db.execute('SELECT segment,status FROM entities').fetchone()[:] == ('humanoids', 'private')
@@ -609,6 +610,7 @@ def test_legacy_radar_constraints_and_snapshot_codes():
         legacy_layer = next(k for k,v in LEGACY_TO_CODE['radar_layer'].items() if v == 'full_robot')
         db.execute('INSERT INTO radar_entries(id,cohort_id,name,layer) VALUES(1,1,?,?)', ('Fixture',legacy_layer))
         db.commit()
+        db.execute('PRAGMA user_version=0')  # a database written before the code version marker
         db.close()
         db = connect(path)
         assert db.execute('SELECT layer,layer_origin,status FROM radar_entries').fetchone()[:] == ('full_robot','list','new')

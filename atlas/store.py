@@ -3,6 +3,7 @@ from .codes import LEGACY_TO_CODE, normalize, to_code
 import json
 import re
 import sqlite3
+import threading
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -38,8 +39,17 @@ def find_entity(db, name):
             return row['id']
     return None
 
+# Schema upgrades run under one lock so parallel page loads never see a half-renamed table.
+_SCHEMA_LOCK = threading.RLock()
+
+
 def connect(path=DB):
-    db = sqlite3.connect(path)
+    with _SCHEMA_LOCK:
+        return _connect(path)
+
+
+def _connect(path):
+    db = sqlite3.connect(path, timeout=30)
     db.row_factory = sqlite3.Row
     db.execute('PRAGMA foreign_keys=ON')
     db.executescript('''
@@ -236,8 +246,17 @@ def import_inbox(db, root=ROOT, approve=False):
     return count
 
 
+CODES_VERSION = 2  # PRAGMA user_version once stored codes are current
+
+
 def migrate_codes(db):
-    """Upgrade historical columns and constrained radar rows without changing prose."""
+    """Upgrade historical columns and constrained radar rows without changing prose.
+
+    Runs once per database: the scan is skipped when user_version says the codes are current,
+    so concurrent page loads do not rewrite tables at the same time.
+    """
+    if db.execute('PRAGMA user_version').fetchone()[0] >= CODES_VERSION:
+        return
     db.commit()
     db.execute('PRAGMA foreign_keys=OFF')
     try:
@@ -273,5 +292,6 @@ def migrate_codes(db):
                     changes = {k:v for k,v in normalized.items() if original.get(k) != v}
                     if changes:
                         db.execute(f'UPDATE "{table}" SET ' + ','.join(f'"{k}"=?' for k in changes) + ' WHERE rowid=?', [*changes.values(), original['_rowid_']])
+        db.execute(f'PRAGMA user_version={CODES_VERSION}')
     finally:
         db.execute('PRAGMA foreign_keys=ON')
