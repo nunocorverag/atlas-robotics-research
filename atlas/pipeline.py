@@ -219,11 +219,11 @@ def research(db, prompt, backend=None, max_entities=None, model=answer, backend_
         raise
 
 
-def synthesize(db, segment, model=answer, job_id=None, question=None, summary_source='model'):
+def synthesize(db, segment, model=answer, job_id=None, question=None, summary_source='model', lang='es'):
     """Summarize an exact scope. A job summary never overwrites the segment overview."""
     facts = scoped_facts(db, segment=segment, job_id=job_id)[-80:]
     context = '\n'.join(_fact_line(f) + f"; cita original: {f.get('quote') or 'sin cita'}" for f in facts)
-    text = model(
+    text = model(model_language(
         f'Escribe una síntesis en español del segmento "{segment}". Pregunta: {question or segment}. '
         'Extensión orientativa: 250 a 400 palabras, menos si la evidencia es escasa. '
         'Usa cuatro apartados Markdown: Qué muestra la evidencia; Quién paga y cómo se repite la venta; '
@@ -236,7 +236,7 @@ def synthesize(db, segment, model=answer, job_id=None, question=None, summary_so
         'No infieras compradores, renovación de contratos, ventas recurrentes o rentabilidad de una lista de '
         'capacidades o de una ronda de inversión. Si esos datos faltan, dilo. '
         'Distingue publicidad del proveedor de evidencia independiente. No inventes cifras ni hagas cuentas. '
-        f'Sin rayas largas.\n\n{context}') if facts else 'No hay evidencia verificada suficiente para resumir este alcance.'
+        f'Sin rayas largas.\n\n{context}', lang)) if facts else ('There is not enough verified evidence to summarize this scope.' if lang == 'en' else 'No hay evidencia verificada suficiente para resumir este alcance.')
     bad = unsupported_numbers(text, facts)
     unknown = sorted(cited_fact_ids(text) - {f['id'] for f in facts})
     missing_citations = bool(facts and not cited_fact_ids(text))
@@ -252,13 +252,13 @@ def synthesize(db, segment, model=answer, job_id=None, question=None, summary_so
     return result
 
 
-def refresh_job_summary(db, job_id, model=answer, summary_source='model'):
+def refresh_job_summary(db, job_id, model=answer, summary_source='model', lang='es'):
     job = job_chain(db, job_id)[-1]
     if job['kind'] != 'research' or job['status'] != 'done':
         raise ValueError('Only completed research can be summarized')
     old = json.loads(job['result_json'] or '{}')
     result = synthesize(db, segment_for_job(db, job_id) or job['prompt'], model,
-                        job_id=job_id, question=job['prompt'], summary_source=summary_source)
+                        job_id=job_id, question=job['prompt'], summary_source=summary_source, lang=lang)
     db.execute('INSERT INTO summary_versions(job_id,segment,result_json,created_at) VALUES(?,?,?,?)',
                (job_id, result['scope']['segment'], job['result_json'], now()))
     if result['unsupported_numbers'] or result['unsupported_citations'] or result['missing_citations'] or not result['has_evidence']:
@@ -271,28 +271,31 @@ def refresh_job_summary(db, job_id, model=answer, summary_source='model'):
     return result
 
 
-def report(db, segment):
+def report(db, segment, lang='es'):
+    en = lang == 'en'
+    tx = (lambda s: english_text(s) or s) if en else (lambda s: s)
     entities = rows(db, 'SELECT e.*,g.q1_time,g.q2_repeat_sale,g.q3_substitute,g.q4_margin,g.verdict,g.verdict_class FROM entities e '
                         "LEFT JOIN grid g ON g.entity_id=e.id AND g.review!='rejected' WHERE e.segment=? ORDER BY e.name", (segment,))
     summaries = rows(db, "SELECT summary FROM segment_summaries WHERE segment=? AND origin='synthesis'", (segment,))
     visible_ids = {f['id'] for f in rows(db, f'SELECT id FROM facts WHERE {VISIBLE}')}
     summaries = [s for s in summaries if cited_fact_ids(s['summary']) <= visible_ids]
-    lines = [f'# {segment}', ''] + [s['summary'] + '\n' for s in summaries] + [
+    lines = [f'# {segment}', ''] + [tx(s['summary']) + '\n' for s in summaries] + [
+        '| Company | Time | Repeated sale | Substitute | Margin | Verdict | Class |' if en else
         '| Empresa | Plazo | Venta repetida | Sustituto | Margen | Veredicto | Clase |', '|---|---|---|---|---|---|---|']
     for e in entities:
-        lines.append('| ' + ' | '.join(str(e[k] or 'no_data').replace('|', '/')
+        lines.append('| ' + ' | '.join(str(tx(e[k]) if e[k] else 'no_data').replace('|', '/')
                                        for k in ('name', 'q1_time', 'q2_repeat_sale', 'q3_substitute', 'q4_margin', 'verdict', 'verdict_class')) + ' |')
-    lines += ['', '## Cifras y fuentes', '']
+    lines += ['', '## Figures and sources' if en else '## Cifras y fuentes', '']
     for f in rows(db, 'SELECT f.*,e.name FROM facts f LEFT JOIN entities e ON e.id=f.entity_id '
                       f'WHERE (e.segment=? OR f.segment=?) AND f.{VISIBLE.replace(" review", " f.review")} ORDER BY e.name',
                   (segment, segment)):
         lines.append(f"- {f['name'] or segment}: {f['field']} = {f['value']} {f['unit'] or ''} ({f['layer']}). "
-                     f"[f{f['id']}] {f['url'] or 'fuente interna'} ({f['verification']})")
-    lines += ['', '## Voces', '']
+                     f"[f{f['id']}] {f['url'] or ('internal source' if en else 'fuente interna')} ({f['verification']})")
+    lines += ['', '## Voices' if en else '## Voces', '']
     for v in rows(db, 'SELECT v.*,e.name FROM voices v LEFT JOIN entities e ON e.id=v.entity_id '
                       f"WHERE (e.segment=? OR v.segment=?) AND v.{VISIBLE.replace(' review', ' v.review')}", (segment, segment)):
-        lines.append(f"- {v['name'] or v['publisher']} ({v['layer']}, {v['verification']}): {v['claim']} {v['url'] or ''}")
-    lines += ['', '## Lo que no se encontró', '']
+        lines.append(f"- {v['name'] or v['publisher']} ({v['layer']}, {v['verification']}): {tx(v['claim'])} {v['url'] or ''}")
+    lines += ['', '## What was not found' if en else '## Lo que no se encontró', '']
     for g in rows(db, 'SELECT text FROM gaps WHERE segment=?', (segment,)):
-        lines.append('- ' + g['text'])
+        lines.append('- ' + tx(g['text']))
     return '\n'.join(lines) + '\n'

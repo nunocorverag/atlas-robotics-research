@@ -505,13 +505,13 @@ with connect() as db:
                 if st.button(t('Generar o actualizar síntesis con la base'), disabled=not ready(show_message=False), key='summarize_segment') and ready():
                     try:
                         with st.spinner(t('Resumiendo la evidencia del segmento')):
-                            result = synthesize(db, segment)
+                            result = synthesize(db, segment, lang=language())
                         if result['unsupported_numbers'] or result['unsupported_citations'] or result.get('missing_citations'):
                             st.warning(t('La nueva síntesis necesita revisión. Se conserva la última versión publicada.'))
                             show_result(db, result)
                     except Exception as exc:
                         st.error(t(f'{t('No se pudo actualizar la síntesis: ')}{t(exc)}'))
-            st.download_button(t('Descargar reporte'), report(db, segment), file_name=f'atlas_{segment}.md', width='stretch')
+            st.download_button(t('Descargar reporte'), report(db, segment, language()), file_name=f'atlas_{segment}.md', width='stretch')
         with reading, st.container(key='reading'):
             overview, companies_tab, sources_tab, gaps_tab = st.tabs(t([t('Lectura'), t('Empresas'), t('Evidencia'), t('Preguntas abiertas')]))
             with overview:
@@ -874,7 +874,7 @@ with connect() as db:
                         if st.button(t('Regenerar resumen con su evidencia'), disabled=not ready(show_message=False)) and ready():
                             try:
                                 with st.spinner(t('Preparando resumen')):
-                                    refreshed = refresh_job_summary(db, selected)
+                                    refreshed = refresh_job_summary(db, selected, lang=language())
                                 if refreshed.get('preserved_previous'):
                                     show_result(db, refreshed)
                                 else:
